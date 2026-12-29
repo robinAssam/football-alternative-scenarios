@@ -5,8 +5,8 @@ somewhere else.
 
 ![The page: match video above a 2D pitch](docs/images/page.jpg)
 
-**Status:** The page plays a real clip above a 2D pitch, using the dataset's labels. There is no what-if or
-video tracking of our own yet. See the [notes](docs/methodology/README.md) for how it works.
+**Status:** The page plays a real clip above a 2D pitch, using the dataset's labels, and a tested model
+gives the chance of a pass arriving. The model is not in the page yet, and there is no video tracking of our own. See the [notes](docs/methodology/README.md) for how it works.
 
 ## Quick start
 Requires Python 3.11+, and Node.js 22.12+ to build the page.
@@ -45,9 +45,10 @@ Before pushing, run what GitHub runs: `python -m ruff check .`, `python -m ruff 
 
 ## Project structure
 ```
-src/football_no_options/   schema (format and validator), dataset (download), truth (labels), plotting, api
+src/football_no_options/   schema (format and validator), dataset (download), truth (labels), plotting, api,
+                           pass_model, metrica (its test data), scoring
 web/                       the page (React, TypeScript)
-scripts/                   find, build, validate and plot clips
+scripts/                   find, build, validate and plot clips; tune and test the pass model
 data/sample/               the sample clip
 tests/                     pytest
 docs/                      how it works, one short note per part, in methodology/
@@ -55,4 +56,5 @@ docs/                      how it works, one short note per part, in methodology
 
 ## Licence
 MIT, see [LICENSE](LICENSE). The sample clip is from SoccerTrack v2, CC BY 4.0: see
-[data/sample](data/sample/README.md).
+[data/sample](data/sample/README.md). The pass model is tuned and tested on
+[Metrica Sports' sample data](https://github.com/metrica-sports/sample-data), which is not included.

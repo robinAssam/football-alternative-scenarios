@@ -7,3 +7,4 @@ One short note per part of the project.
 | 1 | [Shared match format](01_match_format.md) |
 | 2 | [Clip and labels](02_clip_and_labels.md) |
 | 3 | [API and page](03_page.md) |
+| 4 | [Pass model](04_pass_model.md) |
