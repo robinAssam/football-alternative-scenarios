@@ -92,7 +92,7 @@ def save_clip(clip: Clip, folder: Path | str) -> None:
     folder = Path(folder)
     folder.mkdir(parents=True, exist_ok=True)
     text = json.dumps(asdict(clip.info), indent=2, ensure_ascii=False)
-    (folder / "clip.json").write_text(text + "\n", encoding="utf-8")
+    (folder / "clip.json").write_text(text + "\n", encoding="utf-8", newline="\n")
     clip.tracking[TRACKING_COLUMNS].to_csv(folder / "tracking.csv", index=False, lineterminator="\n")
     events = clip.events[EVENT_COLUMNS].copy()
     events["completed"] = events["completed"].map({True: "true", False: "false"})

@@ -1,0 +1,33 @@
+# 3. API and page
+
+The clip's video and the 2D pitch, playing together. It still shows the dataset's labels, not our own tracking.
+
+![The page, paused as #8 plays the pass that is lost](../images/page.jpg)
+
+## How they stay in sync
+There is one clock: the video. The browser reports each picture as it appears
+(`requestVideoFrameCallback`), and the pitch draws that same frame. Two separate clocks would drift apart.
+The code is in [`usePlayback.ts`](../../web/src/usePlayback.ts).
+
+- **Seeking** aims for the middle of a frame, so rounding cannot land on its neighbour.
+- **Pausing** settles both on the frame the video stopped at.
+- **Without a video**, a timer takes over and the pitch plays alone. The video is not in the repository, so this is
+  what a fresh clone shows.
+
+## API
+| Endpoint | Returns |
+|---|---|
+| `GET /clips/{id}` | Frame rate, number of frames, pitch size, credit, passes |
+| `GET /clips/{id}/tracking` | One series of positions per person and the ball, null where missing |
+| `GET /clips/{id}/video` | The clip's video, readable in parts so the browser can seek |
+
+The only clip for now is `sample`. Interactive API documentation is at `/docs` while the server runs.
+
+## Checks
+- **Sync:** in headless Edge on the laptop, over 24 seconds of playback, the pitch showed the same frame as the video on
+  all 600 pictures. It played at the full 25 pictures a second and dropped none.
+- **Controls:** play, pause, single steps, the slider, the pass list, the keyboard, and replaying from the end all left
+  both on the same frame.
+
+These browser checks were done by hand. The automatic tests cover the API and the frame arithmetic. Measure speed in a browser window
+that is in front: browsers slow down pages that are hidden, which looks like a slow page.

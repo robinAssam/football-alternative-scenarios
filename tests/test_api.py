@@ -1,0 +1,59 @@
+import pytest
+from fastapi.testclient import TestClient
+
+from football_no_options.api import create_app
+from football_no_options.schema import save_clip
+
+
+@pytest.fixture
+def folder(clip, tmp_path):
+    gap = (clip.tracking["track_id"] == "H5") & (clip.tracking["frame"] == 3)
+    clip.tracking = clip.tracking[~gap]
+    save_clip(clip, tmp_path / "clip")
+    return tmp_path / "clip"
+
+
+@pytest.fixture
+def client(folder, tmp_path):
+    return TestClient(create_app({"test": folder}, page=tmp_path / "no-page"))
+
+
+def test_details(client):
+    data = client.get("/clips/test").json()
+    assert (data["frames"], data["fps"], data["has_video"]) == (50, 25, False)
+    assert data["credit"] == "Invented data for tests"
+    assert [(p["from_id"], p["to_id"], p["completed"]) for p in data["passes"]] == [
+        ("H4", "H7", True),
+        ("H7", None, False),
+    ]
+
+
+def test_tracking_has_one_value_per_frame(client):
+    tracks = {t["id"]: t for t in client.get("/clips/test/tracking").json()}
+    assert len(tracks) == 24
+    assert all(len(t[name]) == 50 for t in tracks.values() for name in ("x", "y", "source"))
+    assert tracks["H5"]["x"][2:5] == [-19.992, None, -19.984]
+    assert tracks["H5"]["source"][3] is None
+    assert (tracks["ball"]["team"], tracks["H1"]["role"]) == (None, "goalkeeper")
+
+
+def test_video_can_be_read_in_parts(client, folder):
+    assert client.get("/clips/test/video").status_code == 404
+    (folder / "video.mp4").write_bytes(bytes(range(100)))
+    assert client.get("/clips/test").json()["has_video"] is True
+    part = client.get("/clips/test/video", headers={"Range": "bytes=10-19"})  # needed for seeking
+    assert part.status_code == 206
+    assert part.content == bytes(range(10, 20))
+
+
+@pytest.mark.parametrize("path", ["", "/tracking", "/video"])
+def test_unknown_clip(client, path):
+    assert client.get(f"/clips/other{path}").status_code == 404
+
+
+def test_page_is_served_once_built(folder, tmp_path):
+    (tmp_path / "dist").mkdir()
+    (tmp_path / "dist" / "index.html").write_text("<p>page</p>")
+    client = TestClient(create_app({"test": folder}, page=tmp_path / "dist"))
+    assert "page" in client.get("/").text
+    assert client.get("/clips/test").status_code == 200

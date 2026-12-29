@@ -1,7 +1,7 @@
 """Build a clip from the dataset's labels: python scripts/build_clip.py
 
 Writes clip.json, tracking.csv and events.csv. With --video it also cuts the
-matching piece of video to data/clips/, which is not committed.
+matching piece of video to video.mp4 in the same folder, which is not committed.
 """
 
 import argparse
@@ -30,7 +30,7 @@ def main() -> None:
     print(f"{args.output}: {len(clip.tracking)} positions, {len(clip.events)} passes")
 
     if args.video:
-        video = Path("data/clips") / f"{args.match}_{args.half}_{args.first}_{args.last}.mp4"
+        video = args.output / "video.mp4"
         cut_video(args.match, args.half, args.first, args.last, video)
         print(f"{video}: {video.stat().st_size / 1e6:.1f} MB")
 

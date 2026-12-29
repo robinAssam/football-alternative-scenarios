@@ -1,0 +1,261 @@
+:root {
+  --home: #1f5fbf;
+  --away: #c9480f;
+  --ink: #1d2420;
+  --muted: #5a665e;
+  --line: #d5dcd6;
+  --page: #ffffff;
+  --grass: #f1f5ef;
+  color-scheme: light;
+  font-family: system-ui, sans-serif;
+  color: var(--ink);
+  background: var(--page);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+}
+
+main {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 12px 20px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr); /* never wider than the window */
+  gap: 10px;
+}
+
+header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 4px 24px;
+}
+
+h1,
+h2,
+p {
+  margin: 0;
+}
+
+h1 {
+  font-size: 1.15rem;
+}
+
+h2 {
+  font-size: 0.95rem;
+  padding: 0 8px 6px;
+}
+
+header p,
+footer {
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+.message {
+  padding: 14px 16px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  color: var(--muted);
+}
+
+video {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4096 / 1080;
+  background: #000;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.controls input {
+  flex: 1;
+  min-width: 80px;
+  accent-color: var(--ink);
+}
+
+.controls output {
+  min-width: 7.5em;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  font-size: 0.9rem;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  min-height: 36px;
+  min-width: 36px;
+  cursor: pointer;
+}
+
+button:hover {
+  background: var(--grass);
+}
+
+:focus-visible {
+  outline: 2px solid var(--home);
+  outline-offset: 2px;
+}
+
+.play {
+  width: 5em;
+  color: #fff;
+  background: var(--ink);
+  border-color: var(--ink);
+}
+
+.play:hover {
+  background: #39443d;
+}
+
+.below {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 200px;
+  gap: 16px;
+}
+
+.pitch {
+  display: block;
+  width: 100%;
+  max-height: max(340px, calc(100vh - 440px));
+}
+
+.passes ol {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.passes button {
+  width: 100%;
+  min-height: 32px;
+  padding: 2px 8px;
+  text-align: left;
+  border-color: transparent;
+  font-size: 0.9rem;
+}
+
+.passes button[aria-current="true"] {
+  background: var(--grass);
+  border-color: var(--line);
+}
+
+.passes time {
+  display: inline-block;
+  width: 4em;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.key {
+  display: inline-block;
+  width: 0.7em;
+  height: 0.7em;
+  margin: 0 0.35em 0 0;
+  border-radius: 50%;
+}
+
+header .key.Away {
+  margin-left: 1em;
+}
+
+.key.Home {
+  background: var(--home);
+}
+
+.key.Away {
+  background: var(--away);
+}
+
+.markings {
+  fill: none;
+  stroke: #94a297;
+  stroke-width: 0.15;
+}
+
+.markings .grass {
+  fill: var(--grass);
+}
+
+.markings .spot {
+  fill: #94a297;
+}
+
+.person circle {
+  fill: var(--muted);
+  stroke: #fff;
+  stroke-width: 0.2;
+}
+
+.person.Home circle {
+  fill: var(--home);
+}
+
+.person.Away circle {
+  fill: var(--away);
+}
+
+.person.goalkeeper circle {
+  stroke: #000;
+  stroke-width: 0.3;
+}
+
+.person.guessed {
+  opacity: 0.5;
+}
+
+.person text {
+  fill: #fff;
+  font-size: 1.5px;
+  font-weight: 700;
+  text-anchor: middle;
+}
+
+.ball {
+  fill: #ffd400;
+  stroke: #000;
+  stroke-width: 0.2;
+}
+
+.pass {
+  stroke-width: 0.35;
+}
+
+.pass.Home {
+  stroke: var(--home);
+}
+
+.pass.Away {
+  stroke: var(--away);
+}
+
+.pass.lost {
+  stroke-dasharray: 1.2 0.8;
+}
+
+@media (max-width: 800px) {
+  .below {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .passes ol {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+  }
+}

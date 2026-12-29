@@ -1,5 +1,7 @@
 # Exact versions, used on the laptop and by the GitHub checks.
 # Windows Smart App Control blocks some newer NumPy and pandas builds; these load.
+fastapi==0.170.3
+httpx==0.29.0
 huggingface_hub==2.8.0
 imageio-ffmpeg==0.8.2
 matplotlib==3.11.2
@@ -7,4 +9,5 @@ numpy==2.3.5
 pandas==2.3.3
 pytest==9.2.0
 ruff==0.17.8
+uvicorn==0.58.0
 -e .[data]

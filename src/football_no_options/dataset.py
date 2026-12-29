@@ -135,10 +135,11 @@ def cut_video(match_id: str, half: int, first: int, last: int, output: Path) -> 
     offset = 1.0 if (match_id, half) in VIDEO_STARTS_AT_ONE_SECOND else 0.0
     # Aim half a frame early so rounding cannot skip the first frame.
     start = max(0.0, offset + (first - 1.5) / FPS)
-    output.parent.mkdir(parents=True, exist_ok=True)
     command = [imageio_ffmpeg.get_ffmpeg_exe(), "-v", "error", "-y", "-ss", f"{start:.3f}", "-i", address]
+    command += ["-vf", "setpts=PTS-STARTPTS"]  # the first frame is at exactly 0 s
     command += ["-frames:v", str(last - first + 1), "-an", "-c:v", "libx264", "-crf", "20"]
     command += ["-preset", "veryfast", "-pix_fmt", "yuv420p", "-movflags", "+faststart", str(output)]
+    output.parent.mkdir(parents=True, exist_ok=True)
     result = subprocess.run(command, capture_output=True, text=True)
     if result.returncode != 0:
         raise RuntimeError(f"ffmpeg failed: {result.stderr.replace(address, '<video>')[-500:]}")

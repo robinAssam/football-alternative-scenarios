@@ -51,6 +51,6 @@ Conversion is in [`truth.py`](../../src/football_no_options/truth.py).
 ```bash
 hf auth login                          # once, after accepting the dataset's terms
 python scripts/find_clips.py           # list candidate clips
-python scripts/build_clip.py --video   # write data/sample/ and cut the video to data/clips/
+python scripts/build_clip.py --video   # write data/sample/, with its video
 python scripts/plot_clip.py            # the GIF above; --frame 441 draws one moment
 ```
