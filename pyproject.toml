@@ -20,6 +20,7 @@ dependencies = [
 
 [project.optional-dependencies]
 data = ["huggingface_hub>=2.0", "imageio-ffmpeg>=0.6"]  # download and cut clips
+vision = ["onnxruntime>=1.20", "opencv-python>=4.10", "pyyaml>=6", "supervision>=0.26", "trackers>=2.7"]  # track the video
 
 [tool.setuptools.packages.find]
 where = ["src"]

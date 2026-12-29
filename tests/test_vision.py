@@ -1,0 +1,272 @@
+from dataclasses import replace
+
+import numpy as np
+import pandas as pd
+import pytest
+
+from football_no_options.vision.camera import Camera, fit, held_out_errors, read_marked_points
+from football_no_options.vision.clean import Corrections, automatic_ids, correct, person_rows, tidy
+from football_no_options.vision.detect import (
+    COLUMNS,
+    OVERLAP,
+    TILE,
+    as_table,
+    drop_repeats,
+    overlap,
+    tile_starts,
+)
+from football_no_options.vision.follow import find_ball, follow, join_tracks, locate
+from football_no_options.vision.score import id_swaps, pair_up, score
+from football_no_options.vision.teams import (
+    COLOUR,
+    group_shirts,
+    name_teams,
+    shirt_colour,
+    split_at_shirt_changes,
+)
+
+CAMERA = Camera(1500, 2000, 500, 0.0, 0.0, -0.3, 0.0, 0.0, 0.0, -50.0, 8.0)
+
+
+def test_camera_looks_across_the_pitch():
+    left, middle, right = CAMERA.to_pitch([[1000, 400], [2000, 400], [3000, 400]])
+    assert left[0] < middle[0] < right[0]
+    assert middle[0] == pytest.approx(0)
+    near, far = CAMERA.to_pitch([[2000, 700], [2000, 300]])
+    assert -50 < near[1] < far[1]
+
+
+def test_above_the_horizon_is_nowhere():
+    assert np.isnan(CAMERA.to_pitch([[2000, -200]])).all()
+
+
+def test_fit_recovers_a_known_camera():
+    pixels = np.array([[u, v] for u in range(200, 4000, 400) for v in (200, 300, 450, 700)], dtype=float)
+    metres = CAMERA.to_pitch(pixels)
+    near = np.abs(metres).max(axis=1) < 80
+    assert np.abs(fit(pixels[near], metres[near]).to_pitch(pixels[near]) - metres[near]).max() < 0.05
+    assert held_out_errors(pixels[near], metres[near], folds=3).max() < 0.1
+
+
+def test_a_dome_is_met_before_flat_ground():
+    domed = replace(CAMERA, dome=0.3)
+    flat, high = CAMERA.to_pitch([[2000, 350]])[0], domed.to_pitch([[2000, 350]])[0]
+    assert 0.5 < flat[1] - high[1] < 2.5  # nearer the camera
+    assert domed.to_pitch([[2000, 760]])[0] == pytest.approx(CAMERA.to_pitch([[2000, 760]])[0], abs=0.2)
+
+
+def test_camera_file(tmp_path):
+    CAMERA.save(tmp_path / "camera.json")
+    assert Camera.load(tmp_path / "camera.json") == CAMERA
+
+
+def test_marked_points_use_our_axes(tmp_path):
+    (tmp_path / "points.json").write_text('{"(0,0)": [10, 20], "(52.5,68)": [30, 40]}')
+    pixels, metres = read_marked_points(tmp_path / "points.json")
+    assert pixels.tolist() == [[10, 20], [30, 40]]
+    assert metres.tolist() == [[-52.5, 34], [0, -34]]  # far left corner, near halfway line
+
+
+def test_tiles_cover_the_width_and_overlap():
+    starts = tile_starts(4096)
+    assert starts[0] == 0 and starts[-1] + TILE == 4096
+    assert all(b - a <= TILE - OVERLAP for a, b in zip(starts, starts[1:], strict=False))
+
+
+def test_repeated_boxes_are_dropped_but_neighbours_stay():
+    boxes = np.array([[0, 0, 10, 20, 0.7], [1, 0, 11, 20, 0.9], [8, 0, 18, 20, 0.8]], dtype=float)
+    assert drop_repeats(boxes)[:, 4].tolist() == [0.9, 0.8]
+    assert overlap(boxes[0], boxes[0]) == 1
+    assert overlap([0, 0, 1, 1], [2, 2, 3, 3]) == 0
+
+
+def test_a_table_can_be_empty():
+    assert as_table([]).empty and list(as_table([]).columns) == COLUMNS
+    assert as_table([(0, "ball", 1.26, 2, 3, 4, 0.12345)]).iloc[0].tolist() == [
+        0,
+        "ball",
+        1.3,
+        2,
+        3,
+        4,
+        0.123,
+    ]
+
+
+def walkers(paths: dict, frames: int) -> pd.DataFrame:
+    """Detections of people as boxes in the picture; a path gives left and top for a frame, or None."""
+    rows = [
+        (f, "person", at[0], at[1], at[0] + 20, at[1] + 50, 0.9)
+        for f in range(frames)
+        for path in paths.values()
+        if (at := path(f)) is not None
+    ]
+    return pd.DataFrame(rows, columns=["frame", "kind", "left", "top", "right", "bottom", "confidence"])
+
+
+def test_two_people_get_two_steady_tracks():
+    found = walkers({"a": lambda f: (1000 + 2 * f, 300), "b": lambda f: (1500 - 2 * f, 400)}, 40)
+    tracks = follow(locate(found, CAMERA), 25)
+    assert tracks.track.nunique() == 2
+    assert tracks.groupby("track").top.nunique().eq(1).all()
+    assert len(tracks) >= 76  # a track may need a frame or two to start
+
+
+def test_locate_drops_people_off_the_pitch():
+    found = walkers({"on": lambda f: (2000, 350), "behind": lambda f: (2000, 30)}, 1)
+    assert locate(found, CAMERA).top.tolist() == [350]
+
+
+def track(number, start, frames, x, speed=0.0, y=0.0):
+    f = np.arange(start, start + frames)
+    return pd.DataFrame({"track": number, "frame": f, "x": x + speed * (f - start) / 25, "y": y})
+
+
+def test_a_broken_track_is_joined_to_the_right_one():
+    # 1 runs at 5 m/s and is lost for a second. 2 continues it; 3 is too far away; 4 wears another shirt.
+    tracks = pd.concat(
+        [track(1, 0, 50, 0, 5), track(2, 75, 50, 15, 5), track(3, 75, 50, 40), track(4, 75, 50, 15)]
+    )
+    group = pd.Series({1: "one", 2: "one", 3: "one", 4: "two"})
+    assert join_tracks(tracks, group, 25) == {1: 1, 2: 1, 3: 3, 4: 4}
+
+
+def test_people_seen_together_are_never_joined():
+    tracks = pd.concat([track(1, 0, 50, 0), track(2, 30, 50, 0)])
+    assert join_tracks(tracks, pd.Series({1: "one", 2: "one"}), 25) == {1: 1, 2: 2}
+
+
+def test_ball_path_ignores_spare_balls_and_impossible_jumps():
+    rows = [(f, 5000, 100, 0.9, 40.0, 30.0) for f in range(200)]  # lying beside the pitch
+    rows += [(f, 1000 + 5 * f, 300, 0.4, 0.2 * f, 0.0) for f in range(200) if f % 3]
+    rows += [(50, 3000, 300, 0.8, -50.0, 0.0)]  # a shoe, far away for one frame
+    balls = pd.DataFrame(rows, columns=["frame", "left", "top", "confidence", "x", "y"])
+    path = find_ball(balls, 25)
+    assert path.frame.is_unique
+    assert (path.y == 0).all() and (path.x >= 0).all()
+    assert len(path) > 120
+
+
+def test_shirt_colour_ignores_grass():
+    picture = np.zeros((100, 60, 3), np.uint8)
+    picture[:] = (60, 160, 50)  # grass
+    picture[10:60, 20:40] = (30, 60, 200)  # a blue shirt
+    light, a, b, colourful = shirt_colour(picture, (15, 0, 45, 100))
+    assert b < 90  # clearly blue
+    assert shirt_colour(picture, (0, 60, 10, 90)) is None  # only grass
+
+
+SHIRTS = pd.DataFrame(
+    [
+        (150, 125, 85, 150),  # blue
+        (145, 128, 88, 130),
+        (240, 127, 128, 15),  # white
+        (190, 130, 115, 40),  # white, in shade
+        (48, 128, 120, 15),  # black
+        (143, 116, 184, 130),  # yellow
+        (161, 158, 143, 100),  # red
+    ],
+    index=range(1, 8),
+    columns=COLOUR,
+)
+
+
+def test_teams_goalkeepers_and_referee():
+    group = group_shirts(SHIRTS, pd.Series(100, index=SHIRTS.index))
+    assert group[1] == group[2] != group[3] == group[4]
+    assert (group[[5, 6, 7]] == "other").all()
+    places = {1: -20, 2: 10, 3: 0, 4: 30, 5: 5, 6: -45, 7: 48}
+    tracks = pd.concat([track(n, 0, 100, x) for n, x in places.items()] + [track(8, 0, 100, 5, y=34.8)])
+    names = name_teams(tracks, pd.concat([group, pd.Series({8: "one"})]))
+    assert names.team.tolist() == ["Home", "Home", "Away", "Away", "", "Home", "Away", ""]
+    assert names.role[6] == names.role[7] == "goalkeeper"
+    assert names.role[5] == names.role[8] == "referee"  # 8 stands outside the lines
+
+
+@pytest.mark.parametrize(
+    ("other_at", "other_changes", "pieces"),
+    [(1.0, True, 4), (1.0, False, 2), (20.0, True, 2)],
+    ids=["swapped", "only shade", "too far apart"],
+)
+def test_tracks_are_cut_only_where_two_people_swap(other_at, other_changes, pieces):
+    # Track 1 turns from blue to white. Track 2 starts white, and may turn blue at the same time.
+    tracks = pd.concat([track(1, 0, 120, 0), track(2, 0, 120, other_at)], ignore_index=True)
+    looks = tracks[tracks.frame % 3 == 0]
+    blue = np.where(looks.track == 1, looks.frame < 45, (looks.frame >= 45) & other_changes)
+    colours = np.where(blue[:, None], SHIRTS.loc[1], SHIRTS.loc[3])
+    looks = looks[["track", "frame"]].join(pd.DataFrame(colours, index=looks.index, columns=COLOUR))
+    cut = split_at_shirt_changes(tracks, looks, pd.Series({1: "one", 2: "two"}))
+    assert cut.track.nunique() == pieces
+    if pieces == 4:
+        assert cut[cut.track == 1].frame.max() == pytest.approx(45, abs=6)
+
+
+def people():
+    tracks = pd.concat([track(1, 0, 50, 0, 5), track(2, 0, 30, 20), track(2, 38, 12, 20)])
+    return tracks.assign(confidence=0.9, role="player", team=tracks.track.map({1: "Home", 2: "Away"}))
+
+
+def test_short_gaps_are_filled_and_long_ones_are_not():
+    rows = person_rows(people())
+    table = tidy(rows, 25, 50)
+    filled = table[table.source == "interpolated"]
+    assert filled.frame.tolist() == list(range(30, 38))
+    assert filled.confidence.isna().all()
+    assert len(tidy(rows, 25, 50, fill=5)) == 92
+
+
+def test_tidy_keeps_a_steady_run_and_removes_one_bad_box():
+    rows = person_rows(people())
+    rows.loc[(rows.track_id == "H1") & (rows.frame == 25), "x"] += 8
+    x = tidy(rows, 25, 50).query("track_id == 'H1'").set_index("frame").x
+    assert x[25] == pytest.approx(5, abs=0.3)
+    assert x[40] == pytest.approx(8, abs=0.3)
+
+
+def test_corrections():
+    rows = person_rows(people())
+    assert automatic_ids(people()) == {1: "H1", 2: "A1"}
+    fixed = correct(
+        rows,
+        Corrections(
+            names={"H1": "H36", "A1": "A8"},
+            moves=[{"id": "A1", "first": 38, "last": 49, "to": "H7"}],
+            ball={3: [1, 2]},
+        ),
+    )
+    assert set(fixed.track_id) == {"H36", "A8", "H7", "ball"}
+    assert set(fixed[fixed.track_id == "H7"].team) == {"Home"}
+    assert fixed[fixed.track_id == "ball"][["frame", "x", "source"]].values.tolist() == [[3, 1, "manual"]]
+    assert "A1" not in set(correct(rows, Corrections(drop=["A1"])).track_id)
+    with pytest.raises(ValueError, match="H9"):
+        correct(rows, Corrections(names={"H9": "H1"}))
+
+
+def labels_and_ours():
+    frames = range(60)
+    labels = pd.DataFrame(
+        [(f, i, "Home", "player", x, 0.0) for f in frames for i, x in (("H7", 0.0), ("H8", 20.0))]
+        + [(f, "ball", "", "ball", 0.0, 0.0) for f in frames],
+        columns=["frame", "track_id", "team", "role", "x", "y"],
+    )
+    ours = labels.assign(x=labels.x + 1)
+    return labels, ours
+
+
+def test_score_of_a_steady_offset():
+    labels, ours = labels_and_ours()
+    result = score(ours, labels)
+    assert result["players found within 2 m"] == 1
+    assert result["median distance (m)"] == pytest.approx(1)
+    assert (result["id swaps"], result["ids on the right team"]) == (0, 1)
+    assert result["ball: median distance (m)"] == pytest.approx(1)
+
+
+def test_a_missing_player_and_a_swap_are_counted():
+    labels, ours = labels_and_ours()
+    ours = ours[(ours.track_id != "H8") | (ours.frame < 30)]
+    assert score(ours, labels)["players found within 2 m"] == pytest.approx(0.75)
+    labels, ours = labels_and_ours()
+    late = ours.frame >= 30
+    ours.loc[late, "track_id"] = ours.track_id[late].replace({"H7": "H8", "H8": "H7"})
+    assert id_swaps(pair_up(ours, labels)) == 2

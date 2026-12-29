@@ -9,3 +9,4 @@ One short note per part of the project.
 | 3 | [API and page](03_page.md) |
 | 4 | [Pass model](04_pass_model.md) |
 | 5 | [What-if](05_what_if.md) |
+| 6 | [Video to positions](06_tracking.md) |

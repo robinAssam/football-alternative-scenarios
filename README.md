@@ -6,7 +6,8 @@ somewhere else.
 ![The page: the match video, a 2D pitch, and an imagined pass compared with the real one](docs/images/what_if.jpg)
 
 **Status:** Pause the clip, choose another pass, and compare its chance and worth with the real one. The
-positions are the dataset's labels: there is no video tracking of our own yet. See the [notes](docs/methodology/README.md) for how it works.
+page still uses the dataset's labels. Our own [tracking of the video](docs/methodology/06_tracking.md) works on this clip, but misses
+its position targets; the page does not use it yet. See the [notes](docs/methodology/README.md) for how it works.
 
 ## Quick start
 Requires Python 3.11+, and Node.js 22.12+ to build the page.
@@ -39,6 +40,8 @@ python scripts/plot_clip.py --frame 441       # draw one moment
 To cut the sample's video or build other clips, accept the [dataset's terms](https://huggingface.co/datasets/atomscott/soccertrack-v2), run
 `hf auth login`, run `python scripts/build_clip.py --video`, and see the [clip note](docs/methodology/02_clip_and_labels.md).
 
+To track the video yourself, follow the [tracking note](docs/methodology/06_tracking.md#run-it).
+
 Before pushing, run what GitHub runs: `python -m ruff check .`, `python -m ruff format --check .` and
 `python -m pytest`; for the page, `npm run check`, `npm test` and `npm run build` in `web/`. To work on the page, run
 `npm run dev` there next to the API.
@@ -47,15 +50,18 @@ Before pushing, run what GitHub runs: `python -m ruff check .`, `python -m ruff 
 ```
 src/football_no_options/   schema (format and validator), dataset (download), truth (labels), plotting, api,
                            pass_model, metrica (its test data), scoring, threat, what_if
+  vision/                  video to positions: camera, detect, follow, teams, clean, score
 web/                       the page (React, TypeScript)
-scripts/                   find, build, validate and plot clips; tune and test the pass model
-data/sample/               the sample clip
+scripts/                   find, build, validate and plot clips; tune and test the pass model; track the video
+data/sample/               the sample clip, with the dataset's positions
+data/tracked/              the same clip, with our own tracking and corrections by hand
 tests/                     pytest
 docs/                      how it works, one short note per part, in methodology/
 ```
 
 ## Licence
 MIT, see [LICENSE](LICENSE). The sample clip is from SoccerTrack v2, CC BY 4.0: see
-[data/sample](data/sample/README.md). The pass model is tuned and tested on
+[data/sample](data/sample/README.md). The detector is
+[RF-DETR medium](https://huggingface.co/onnx-community/rfdetr_medium-ONNX) (Apache 2.0), downloaded when first used. The pass model is tuned and tested on
 [Metrica Sports' sample data](https://github.com/metrica-sports/sample-data), which is not included. The threat grid is
 calculated from [StatsBomb open data](https://github.com/statsbomb/open-data).
