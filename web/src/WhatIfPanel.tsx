@@ -21,7 +21,7 @@ export function WhatIfPanel({ whatIf, playing, fps }: Props) {
         <p>
           {playing
             ? "Pause when a player has the ball."
-            : "Nobody has the ball in this frame. Pick a pass below, or step to when a player has it."}
+            : "Nobody has the ball in this frame. Pick a pass from the list, or step to when a player has it."}
         </p>
       ) : (
         <>
