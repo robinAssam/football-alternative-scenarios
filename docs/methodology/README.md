@@ -5,3 +5,4 @@ One short note per part of the project.
 | Part | Note |
 |---|---|
 | 1 | [Shared match format](01_match_format.md) |
+| 2 | [Clip and labels](02_clip_and_labels.md) |

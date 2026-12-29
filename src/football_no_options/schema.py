@@ -28,11 +28,12 @@ EVENT_COLUMNS = ["start_frame", "end_frame", "team", "from_id", "to_id", "end_x"
 TEAMS = ("Home", "Away")
 TEAM_ROLES = ("player", "goalkeeper")
 ROLES = (*TEAM_ROLES, "referee", "ball")
-SOURCES = ("detected", "interpolated", "manual")
+SOURCES = ("detected", "interpolated", "manual", "label")  # label: from a dataset
 BALL_ID = "ball"
 
 MAX_PLAYERS = 11
 PITCH_MARGIN = 5.0  # metres a position may lie outside the pitch
+RECEIVER_DISTANCE = 5.0  # metres between where a completed pass ends and its receiver
 TIME_TOLERANCE = 0.001  # seconds; allows for rounding in the file
 
 
@@ -264,6 +265,7 @@ def _event_problems(events: pd.DataFrame, tracking: pd.DataFrame, info: ClipInfo
     problems = []
     on_team = tracking[tracking["role"].isin(TEAM_ROLES)]
     team_of = dict(zip(on_team["track_id"], on_team["team"], strict=True))
+    position = on_team.drop_duplicates(["frame", "track_id"]).set_index(["frame", "track_id"])[["x", "y"]]
     first, last = tracking["frame"].min(), tracking["frame"].max()
 
     for number, e in enumerate(events.itertuples(index=False), start=1):
@@ -284,4 +286,10 @@ def _event_problems(events: pd.DataFrame, tracking: pd.DataFrame, info: ClipInfo
             or abs(e.end_y) > info.pitch_width / 2 + PITCH_MARGIN
         ):
             problems.append(f"{name}: ends over {PITCH_MARGIN:g} m off the pitch")
+        elif e.completed and team_of.get(e.to_id) == e.team and (e.end_frame, e.to_id) in position.index:
+            # A large gap means the pass uses other axes or another direction.
+            x, y = position.loc[(e.end_frame, e.to_id)]
+            distance = np.hypot(e.end_x - x, e.end_y - y)
+            if distance > RECEIVER_DISTANCE:
+                problems.append(f"{name}: ends {distance:.0f} m from its receiver {e.to_id!r}")
     return problems

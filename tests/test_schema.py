@@ -127,6 +127,7 @@ def test_two_goalkeepers(clip):
 
 def test_swapped_playing_direction(clip):
     clip.tracking["x"] = -clip.tracking["x"]
+    clip.events["end_x"] = -clip.events["end_x"]
     problems = validate(clip)
     assert len(problems) == 2
     assert all("wrong half" in p for p in problems)
@@ -150,13 +151,18 @@ def test_empty_tracking(clip):
         ("from_id", "ref", "not a Home player"),
         ("to_id", "", "not a Home player"),
         ("to_id", "A7", "not a Home player"),
-        ("to_id", "H4", "same player"),
         ("end_x", 58.0, "off the pitch"),
+        ("end_x", 28.0, "56 m from its receiver 'H7'"),
     ],
 )
 def test_bad_event(clip, column, value, message):
     clip.events.loc[0, column] = value
     assert_only_problem(clip, message)
+
+
+def test_pass_to_the_passer(clip):
+    clip.events.loc[0, "to_id"] = "H4"
+    assert any("same player" in p for p in validate(clip))
 
 
 def test_clip_without_passes_is_valid(clip):

@@ -21,7 +21,10 @@ Metres, origin on the centre spot, +y upwards, Home attacking towards +x: the sa
 **`tracking.csv`**: `frame`, `time_s`, `track_id`, `team`, `role`, `x`, `y`, `source`, `confidence`
 
 **`events.csv`**: `start_frame`, `end_frame`, `team`, `from_id`, `to_id`, `end_x`, `end_y`, `completed`.
-`to_id` is the intended receiver. It may be empty only if the pass failed.
+`to_id` is the intended receiver. It may be empty only if the pass failed. A completed pass must end within 5 m of its
+receiver.
+
+`source` is `detected`, `interpolated`, `manual`, or `label` for positions that come from a dataset.
 
 ## Two kinds of check
 - **Structure**, when reading: missing files or columns, or text where a number belongs. Stops at once.
