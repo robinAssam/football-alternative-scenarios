@@ -1,6 +1,6 @@
 import { expect, test } from "vitest";
 import type { Pass, Track } from "./api";
-import { frameAt, passAt, positionAt, seekTime } from "./frames";
+import { formatRange, formatWorth, frameAt, holderAt, nextPassBy, passAt, positionAt, seekTime } from "./frames";
 
 test("every frame's own time and seek time give that frame", () => {
   for (const fps of [25, 29.97, 50]) {
@@ -30,4 +30,33 @@ test("a missing position is null, and zero is a position", () => {
   expect(positionAt(track, 0)).toEqual({ x: 0, y: 0 });
   expect(positionAt(track, 1)).toBeNull();
   expect(positionAt(undefined, 0)).toBeNull();
+});
+
+const still = (id: string, x: number, role = "player") =>
+  ({ id, role, x: Array(60).fill(x), y: Array(60).fill(0) }) as unknown as Track;
+const passes = [
+  { start_frame: 10, end_frame: 20, from_id: "A1", to_id: "A2" },
+  { start_frame: 30, end_frame: 40, from_id: "A2", to_id: "A3" },
+] as Pass[];
+
+test("the ball belongs to the next passer, then the last receiver, and to nobody in flight", () => {
+  const near = [still("ball", 0, "ball"), still("A1", 1), still("A2", 1), still("A3", 1)];
+  const holders = [5, 10, 11, 19, 20, 30, 35, 40, 59].map((frame) => holderAt(passes, near, frame));
+  expect(holders).toEqual(["A1", "A1", undefined, undefined, "A2", "A2", undefined, "A3", "A3"]);
+});
+
+test("a player far from the ball does not have it", () => {
+  expect(holderAt(passes, [still("ball", 0, "ball"), still("A1", 9)], 5)).toBeUndefined();
+});
+
+test("the real pass is the holder's next one", () => {
+  expect(nextPassBy(passes, "A1", 5)).toBe(0);
+  expect(nextPassBy(passes, "A2", 20)).toBe(1);
+  expect(nextPassBy(passes, "A3", 45)).toBeUndefined();
+});
+
+test("numbers are written for people", () => {
+  expect(formatRange(0.551, 0.704)).toBe("55–70%");
+  expect(formatRange(0.981, 0.984)).toBe("about 98%");
+  expect([0.0094, -0.0112, -0.0001].map(formatWorth)).toEqual(["+0.9", "−1.1", "0.0"]);
 });

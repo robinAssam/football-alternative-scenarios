@@ -22,3 +22,41 @@ export function positionAt(track: Track | undefined, frame: number) {
   const y = track?.y[frame];
   return x == null || y == null ? null : { x, y };
 }
+
+const REACH = 5; // metres: further from the ball than this, a player does not have it
+
+/** Who has the ball: the one who plays the next pass, or received the last. Nobody while it is on its way. */
+export function holderAt(passes: Pass[], tracks: Track[], frame: number): string | undefined {
+  const flying = passAt(passes, frame);
+  if (flying && flying.start_frame !== frame) return undefined;
+  const next = passes.find((pass) => pass.start_frame >= frame);
+  const id = next?.from_id ?? passes.at(-1)?.to_id;
+  const player = positionAt(
+    tracks.find((track) => track.id === id),
+    frame,
+  );
+  const ball = positionAt(
+    tracks.find((track) => track.role === "ball"),
+    frame,
+  );
+  if (!id || !player || !ball) return undefined;
+  return Math.hypot(player.x - ball.x, player.y - ball.y) <= REACH ? id : undefined;
+}
+
+/** Index of the next pass this player really played. */
+export function nextPassBy(passes: Pass[], id: string, frame: number): number | undefined {
+  const index = passes.findIndex((pass) => pass.start_frame >= frame);
+  return passes[index]?.from_id === id ? index : undefined;
+}
+
+export function formatRange(low: number, high: number) {
+  const [from, to] = [Math.round(low * 100), Math.round(high * 100)];
+  return from === to ? `about ${from}%` : `${from}–${to}%`;
+}
+
+/** Goals per 100 passes, with a sign. */
+export function formatWorth(value: number) {
+  const text = Math.abs(value * 100).toFixed(1);
+  if (text === "0.0") return text;
+  return (value < 0 ? "−" : "+") + text;
+}

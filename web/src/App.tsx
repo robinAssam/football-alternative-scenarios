@@ -3,6 +3,8 @@ import { type Clip, getClip, getTracking, type Track, videoUrl } from "./api";
 import { formatTime, passAt, shirt } from "./frames";
 import { Pitch } from "./Pitch";
 import { usePlayback } from "./usePlayback";
+import { useWhatIf } from "./useWhatIf";
+import { WhatIfPanel } from "./WhatIfPanel";
 
 const CLIP_ID = "sample";
 
@@ -26,6 +28,7 @@ function Player({ clip, tracks }: { clip: Clip; tracks: Track[] }) {
   const [videoFailed, setVideoFailed] = useState(false);
   const hasVideo = clip.has_video && !videoFailed;
   const { frame, playing, seek, step, toggle } = usePlayback(video, hasVideo, clip.fps, clip.frames);
+  const whatIf = useWhatIf(clip, tracks, frame, playing);
 
   useEffect(() => {
     const onKey = (event: KeyboardEvent) => {
@@ -97,28 +100,32 @@ function Player({ clip, tracks }: { clip: Clip; tracks: Track[] }) {
       </div>
 
       <div className="below">
-        <Pitch clip={clip} tracks={tracks} frame={frame} />
-        <section className="passes" aria-labelledby="passes-title">
-          <h2 id="passes-title">Passes</h2>
-          <ol>
-            {clip.passes.map((pass) => (
-              <li key={pass.start_frame}>
-                <button
-                  type="button"
-                  aria-current={pass === now}
-                  onClick={() => seek(pass.start_frame)}
-                >
-                  <time>{formatTime(pass.start_frame, clip.fps)}</time>
-                  <span className={`key ${pass.team}`} role="img" aria-label={pass.team} />
-                  {shirt(pass.from_id)} → {pass.to_id ? shirt(pass.to_id) : "lost"}
-                </button>
-              </li>
-            ))}
-          </ol>
-        </section>
+        <Pitch clip={clip} tracks={tracks} frame={frame} whatIf={whatIf} />
+        <div className="side">
+          <section className="passes" aria-labelledby="passes-title">
+            <h2 id="passes-title">Passes</h2>
+            <ol>
+              {clip.passes.map((pass) => (
+                <li key={pass.start_frame}>
+                  <button
+                    type="button"
+                    aria-current={pass === now}
+                    onClick={() => seek(pass.start_frame)}
+                  >
+                    <time>{formatTime(pass.start_frame, clip.fps)}</time>
+                    <span className={`key ${pass.team}`} role="img" aria-label={pass.team} />
+                    {shirt(pass.from_id)} → {pass.to_id ? shirt(pass.to_id) : "lost"}
+                  </button>
+                </li>
+              ))}
+            </ol>
+          </section>
+          <WhatIfPanel whatIf={whatIf} playing={playing} fps={clip.fps} />
+        </div>
       </div>
 
-      <footer>Data: {clip.credit}. The ball's path is estimated between passes.</footer>
+      <footer>Data: {clip.credit}. The ball's path is estimated between passes. Threat: StatsBomb open
+        data.</footer>
     </main>
   );
 }

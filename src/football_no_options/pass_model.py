@@ -51,6 +51,7 @@ class PassChance:
     receiver: str | None  # the teammate most likely to win the ball there
     lane_gap: float | None  # metres from the ball's path to the nearest defender
     lane_threat: str | None  # that defender
+    offside: tuple[str, ...] = ()  # teammates who may not receive the pass
 
 
 def players(row: pd.Series, team: str) -> tuple[list[str], np.ndarray, np.ndarray]:
@@ -132,4 +133,5 @@ def pass_chance(
         receiver=None if best is None else receivers[best],
         lane_gap=None if nearest is None else float(gaps[nearest]),
         lane_threat=None if nearest is None else defenders[nearest],
+        offside=tuple(at_target.offside_players),
     )

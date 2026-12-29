@@ -1,0 +1,64 @@
+# 5. What-if
+
+Pause when a player has the ball, choose another pass, and compare it with the one that was really played.
+
+![#8 passes to #50 instead of #18](../images/what_if.jpg)
+
+Code: [`what_if.py`](../../src/football_no_options/what_if.py), [`threat.py`](../../src/football_no_options/threat.py) and
+[`WhatIfPanel.tsx`](../../web/src/WhatIfPanel.tsx). Positions are still the dataset's labels.
+
+## Using it
+- **Click a teammate** to pass where the ball would meet them, or **click a spot** to pass there.
+- **Drag one player** first to ask "what if they had stood here?".
+- With the keyboard, Tab moves between teammates and Enter passes to one.
+
+## What the numbers mean
+| Row | Meaning |
+|---|---|
+| Arrives | The [pass model's](04_pass_model.md) chance, with a range |
+| Worth | `chance × own threat there − (1 − chance) × opponent's threat there`, in goals per 100 such passes |
+
+**Threat** is how likely a team is to score soon with the ball in a part of the pitch
+([expected threat](https://karun.in/blog/expected-threat.html)). The 16 × 12 grid is counted from all 380 matches of the
+2015/16 Premier League in StatsBomb's open data, open play only. It runs from about 0.2% by a team's own corner flag to
+25% in front of the opponent's goal.
+
+**The range** comes from repeating the calculation 50 times with every position and speed shifted by a typical error, and
+keeping the middle 80%. It covers those errors only. It does not cover the model being wrong.
+
+## Fair comparison
+The real pass is scored by the same model at the moment it was played, and the model is not told its result. A lost pass
+is recorded only up to where it was cut out, so it is aimed at the teammate it was most likely meant for. The page warns
+when a defender is within 1 m of either pass's line, because the model is too kind to those.
+
+## Speeds from rounded positions
+The labels jump in steps of 1.05 × 0.68 m, so speeds cannot be read off directly. To choose the smoothing, Metrica
+Game 1's finer positions were rounded in the same way and compared with their true speeds:
+
+| Window | Speed error | Position error |
+|---|---|---|
+| 0.3 s (used for Metrica) | 1.46 m/s | 0.23 m |
+| 1 s | 0.36 m/s | 0.17 m |
+| **2 s (chosen)** | **0.19 m/s** | **0.14 m** |
+| 2.5 s | 0.19 m/s | 0.13 m |
+
+The range uses 0.2 m/s and 0.15 m. The labels may have other errors that this does not show, so the real range is wider.
+
+## Checks
+- An answer takes about 0.2 seconds on the laptop, with the 50 repeats. The target was under 1 second.
+- In headless Edge: clicking a teammate and a spot, dragging, clearing, the keyboard, and a narrow window all worked,
+  with no errors. The video and pitch still showed the same frame.
+
+## Limits
+- **It is an estimate, not a prediction** of what would have happened. Nothing here can prove an alternative right.
+- **Threat looks only at where the ball is.** It does not know how many defenders are in front of the receiver.
+- **A Premier League grid** is used for a university match.
+- **A moved player keeps their speed**, and nobody else reacts to the move.
+- **Not built:** the optional control map.
+- **Who has the ball** comes from the pass list. While the ball is on its way, no question can be asked.
+
+## Run it
+```bash
+python scripts/build_threat.py       # remakes the threat grid from StatsBomb (about a minute)
+python scripts/tune_smoothing.py     # the smoothing table; needs the Metrica data
+```

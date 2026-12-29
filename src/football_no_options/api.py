@@ -14,9 +14,10 @@ from fastapi import FastAPI, HTTPException
 from fastapi.middleware.gzip import GZipMiddleware
 from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
-from pydantic import BaseModel
+from pydantic import BaseModel, ConfigDict, Field, FiniteFloat
 
 from .schema import Clip, load_clip
+from .what_if import WhatIf, WhatIfError
 
 ROOT = Path(__file__).resolve().parents[2]
 CLIPS = {"sample": ROOT / "data" / "sample"}
@@ -57,6 +58,41 @@ class Track(BaseModel):
     source: list[str | None]
 
 
+class Moved(BaseModel):
+    id: str
+    x: FiniteFloat
+    y: FiniteFloat
+
+
+class Question(BaseModel):
+    """A pass to `target`, or to the teammate `receiver_id`. One other player may be moved first."""
+
+    frame: int
+    passer_id: str = Field(pattern=r"^[HA]\d+$")
+    target: tuple[FiniteFloat, FiniteFloat] | None = None
+    receiver_id: str | None = Field(None, pattern=r"^[HA]\d+$")
+    moved_player: Moved | None = None
+
+
+class Answer(BaseModel):
+    """`value` is in goals: chance x own threat there, minus the risk of giving the ball away there."""
+
+    model_config = ConfigDict(from_attributes=True)
+
+    frame: int
+    target: tuple[float, float]
+    receiver_id: str | None
+    offside: bool
+    chance: float
+    chance_low: float
+    chance_high: float
+    value: float
+    value_low: float
+    value_high: float
+    threat_id: str | None
+    threat_gap: float | None
+
+
 def create_app(clips: dict[str, Path], page: Path) -> FastAPI:
     app = FastAPI(title="Football No Options")
     app.add_middleware(GZipMiddleware, minimum_size=1000)
@@ -87,6 +123,38 @@ def create_app(clips: dict[str, Path], page: Path) -> FastAPI:
     @app.get("/clips/{clip_id}/tracking")
     def tracking(clip_id: str) -> list[Track]:
         return tracks(clip(clip_id))
+
+    @cache
+    def engine(clip_id: str) -> WhatIf:
+        return WhatIf(clip(clip_id))
+
+    @app.post("/clips/{clip_id}/what-if")
+    def what_if(clip_id: str, question: Question) -> Answer:
+        """An imagined pass."""
+        moved = question.moved_player
+        try:
+            return Answer.model_validate(
+                engine(clip_id).ask(
+                    question.frame,
+                    question.passer_id,
+                    question.target,
+                    question.receiver_id,
+                    moved={moved.id: (moved.x, moved.y)} if moved else None,
+                )
+            )
+        except WhatIfError as reason:
+            raise HTTPException(422, str(reason)) from reason
+
+    @cache
+    def real_pass(clip_id: str, index: int) -> Answer:
+        return Answer.model_validate(engine(clip_id).real(index))
+
+    @app.get("/clips/{clip_id}/passes/{index}/estimate")
+    def estimate(clip_id: str, index: int) -> Answer:
+        """The same estimate for a pass that was really played, without using its result."""
+        if not 0 <= index < len(clip(clip_id).events):
+            raise HTTPException(404, f"The clip has no pass {index}")
+        return real_pass(clip_id, index)
 
     @app.get("/clips/{clip_id}/video")
     def video(clip_id: str) -> FileResponse:

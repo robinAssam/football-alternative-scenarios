@@ -32,12 +32,49 @@ export interface Track {
   source: (string | null)[];
 }
 
-async function get<T>(path: string): Promise<T> {
-  const response = await fetch(path);
-  if (!response.ok) throw new Error(`${path} returned ${response.status}`);
-  return response.json();
+/** Where an imagined pass goes: to a teammate, or to a spot in metres. */
+export type Aim = { receiver_id: string } | { target: [number, number] };
+
+export interface Moved {
+  id: string;
+  x: number;
+  y: number;
+}
+
+/** The model's view of one pass. */
+export interface Estimate {
+  frame: number;
+  target: [number, number];
+  receiver_id: string | null;
+  offside: boolean;
+  chance: number;
+  chance_low: number;
+  chance_high: number;
+  value: number;
+  value_low: number;
+  value_high: number;
+  threat_id: string | null;
+  threat_gap: number | null;
+}
+
+async function get<T>(path: string, options?: RequestInit): Promise<T> {
+  const response = await fetch(path, options);
+  if (response.ok) return response.json();
+  const detail = await response.json().then(
+    (body) => body.detail,
+    () => undefined,
+  );
+  throw new Error(typeof detail === "string" ? detail : `${path} returned ${response.status}`);
 }
 
 export const getClip = (id: string) => get<Clip>(`/clips/${id}`);
 export const getTracking = (id: string) => get<Track[]>(`/clips/${id}/tracking`);
 export const videoUrl = (id: string) => `/clips/${id}/video`;
+
+export const getEstimate = (id: string, pass: number) => get<Estimate>(`/clips/${id}/passes/${pass}/estimate`);
+export const askWhatIf = (id: string, frame: number, passer: string, aim: Aim, moved?: Moved) =>
+  get<Estimate>(`/clips/${id}/what-if`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ frame, passer_id: passer, ...aim, moved_player: moved ?? null }),
+  });

@@ -3,10 +3,10 @@
 Turn a short football clip into a bird's-eye view, pause it, and ask what would have happened if the pass had gone
 somewhere else.
 
-![The page: match video above a 2D pitch](docs/images/page.jpg)
+![The page: the match video, a 2D pitch, and an imagined pass compared with the real one](docs/images/what_if.jpg)
 
-**Status:** The page plays a real clip above a 2D pitch, using the dataset's labels, and a tested model
-gives the chance of a pass arriving. The model is not in the page yet, and there is no video tracking of our own. See the [notes](docs/methodology/README.md) for how it works.
+**Status:** Pause the clip, choose another pass, and compare its chance and worth with the real one. The
+positions are the dataset's labels: there is no video tracking of our own yet. See the [notes](docs/methodology/README.md) for how it works.
 
 ## Quick start
 Requires Python 3.11+, and Node.js 22.12+ to build the page.
@@ -46,7 +46,7 @@ Before pushing, run what GitHub runs: `python -m ruff check .`, `python -m ruff 
 ## Project structure
 ```
 src/football_no_options/   schema (format and validator), dataset (download), truth (labels), plotting, api,
-                           pass_model, metrica (its test data), scoring
+                           pass_model, metrica (its test data), scoring, threat, what_if
 web/                       the page (React, TypeScript)
 scripts/                   find, build, validate and plot clips; tune and test the pass model
 data/sample/               the sample clip
@@ -57,4 +57,5 @@ docs/                      how it works, one short note per part, in methodology
 ## Licence
 MIT, see [LICENSE](LICENSE). The sample clip is from SoccerTrack v2, CC BY 4.0: see
 [data/sample](data/sample/README.md). The pass model is tuned and tested on
-[Metrica Sports' sample data](https://github.com/metrica-sports/sample-data), which is not included.
+[Metrica Sports' sample data](https://github.com/metrica-sports/sample-data), which is not included. The threat grid is
+calculated from [StatsBomb open data](https://github.com/statsbomb/open-data).

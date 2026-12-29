@@ -126,7 +126,7 @@ button:hover {
 
 .below {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 200px;
+  grid-template-columns: minmax(0, 1fr) 290px;
   gap: 16px;
 }
 
@@ -136,7 +136,121 @@ button:hover {
   max-height: max(340px, calc(100vh - 440px));
 }
 
+.side {
+  display: grid;
+  align-content: start;
+  gap: 14px;
+}
+
+.what-if {
+  display: grid;
+  gap: 8px;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  font-size: 0.9rem;
+}
+
+.what-if h2 {
+  padding: 0;
+}
+
+.what-if table {
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+}
+
+.what-if th,
+.what-if td {
+  padding: 4px 0;
+  text-align: left;
+  vertical-align: top;
+}
+
+.what-if thead th,
+.what-if tbody th {
+  color: var(--muted);
+  font-weight: 400;
+}
+
+.what-if tbody td {
+  font-weight: 600;
+  border-top: 1px solid var(--line);
+}
+
+.what-if tbody th {
+  border-top: 1px solid var(--line);
+}
+
+.what-if small {
+  display: block;
+  color: var(--muted);
+  font-weight: 400;
+}
+
+.what-if .warning {
+  padding: 6px 8px;
+  background: #fff4d6;
+  border-radius: 4px;
+}
+
+.what-if .note {
+  color: var(--muted);
+  font-size: 0.8rem;
+}
+
+.what-if .clear {
+  justify-self: start;
+  padding: 0 12px;
+}
+
+.asking {
+  cursor: crosshair;
+}
+
+.asking .person {
+  cursor: grab;
+  touch-action: none; /* so a finger drags the player, not the page */
+}
+
+.asking .person.holder {
+  cursor: default;
+}
+
+.person.holder circle {
+  stroke: var(--ink);
+  stroke-width: 0.6;
+}
+
+.person:focus {
+  outline: none; /* the browser's own outline is far too big at this scale */
+}
+
+.person:focus-visible circle {
+  stroke: var(--ink);
+  stroke-width: 0.6;
+}
+
+.imagined line {
+  stroke: var(--ink);
+  stroke-width: 0.4;
+}
+
+.imagined circle,
+.was {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 0.3;
+}
+
+.was {
+  stroke-dasharray: 0.6 0.5;
+  opacity: 0.6;
+}
+
 .passes ol {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(135px, 1fr));
   list-style: none;
   margin: 0;
   padding: 0;
@@ -148,7 +262,8 @@ button:hover {
   padding: 2px 8px;
   text-align: left;
   border-color: transparent;
-  font-size: 0.9rem;
+  font-size: 0.85rem;
+  white-space: nowrap;
 }
 
 .passes button[aria-current="true"] {
@@ -158,7 +273,7 @@ button:hover {
 
 .passes time {
   display: inline-block;
-  width: 4em;
+  width: 3.4em;
   color: var(--muted);
   font-variant-numeric: tabular-nums;
 }
@@ -227,6 +342,12 @@ header .key.Away {
   text-anchor: middle;
 }
 
+.pitch text,
+.ball {
+  pointer-events: none;
+  user-select: none;
+}
+
 .ball {
   fill: #ffd400;
   stroke: #000;
@@ -252,10 +373,5 @@ header .key.Away {
 @media (max-width: 800px) {
   .below {
     grid-template-columns: minmax(0, 1fr);
-  }
-
-  .passes ol {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
   }
 }

@@ -24,6 +24,9 @@ data = ["huggingface_hub>=2.0", "imageio-ffmpeg>=0.6"]  # download and cut clips
 [tool.setuptools.packages.find]
 where = ["src"]
 
+[tool.setuptools.package-data]
+football_no_options = ["threat.csv"]
+
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 

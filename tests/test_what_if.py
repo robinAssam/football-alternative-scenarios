@@ -1,0 +1,133 @@
+import numpy as np
+import pytest
+from fastapi.testclient import TestClient
+
+from football_no_options.api import create_app
+from football_no_options.schema import load_clip, save_clip
+from football_no_options.threat import grid, solve, threat
+from football_no_options.what_if import WhatIf, WhatIfError, smooth, wide_table
+
+SAMPLE = "data/sample"
+LOST_PASS = 441  # A8 plays the ball that is cut out
+
+
+@pytest.fixture(scope="module")
+def engine():
+    return WhatIf(load_clip(SAMPLE))
+
+
+def ask(engine, **changes):
+    return engine.ask(**({"frame": LOST_PASS, "passer_id": "A8", "receiver_id": "A6"} | changes))
+
+
+def test_answer_makes_sense(engine):
+    answer = ask(engine)
+    assert 0 < answer.chance_low <= answer.chance <= answer.chance_high < 1
+    assert answer.value_low <= answer.value <= answer.value_high
+    assert answer.receiver_id == "A6"
+
+
+def test_same_question_same_answer(engine):
+    assert ask(engine) == ask(engine)
+
+
+def test_moving_a_defender_onto_the_receiver_lowers_the_chance(engine):
+    before = ask(engine)
+    after = ask(engine, moved={"H7": before.target})
+    assert after.chance < before.chance - 0.1
+    assert ask(engine) == before  # the clip itself is untouched
+
+
+def test_moving_a_defender_onto_the_line_names_them(engine):
+    target = ask(engine).target
+    row = engine.table.loc[LOST_PASS]
+    middle = ((target[0] + row.ball_x) / 2, (target[1] + row.ball_y) / 2)
+    answer = ask(engine, moved={"H9": middle})
+    assert answer.threat_id == "H9"
+    assert answer.threat_gap < 1.5
+
+
+@pytest.mark.parametrize(
+    ("changes", "message"),
+    [
+        ({"frame": 9999}, "no frame"),
+        ({"passer_id": "A77"}, "A77 is not on the pitch"),
+        ({"receiver_id": "A8"}, "teammate"),
+        ({"receiver_id": "H7"}, "teammate"),
+        ({"receiver_id": None}, "where"),
+        ({"receiver_id": None, "target": (60, 0)}, "on the pitch"),
+        ({"moved": {"A8": (0, 0)}}, "cannot be moved"),
+        ({"moved": {"H77": (0, 0)}}, "H77 is not on the pitch"),
+    ],
+)
+def test_impossible_questions_are_explained(engine, changes, message):
+    with pytest.raises(WhatIfError, match=message):
+        ask(engine, **changes)
+
+
+def test_real_passes_are_scored_without_their_result(engine):
+    answers = [engine.real(i) for i in range(len(engine.clip.events))]
+    assert all(0 < a.chance < 1 for a in answers)
+    completed = engine.clip.events.completed
+    assert [a.receiver_id for a, ok in zip(answers, completed, strict=True) if ok] == [
+        i for i in engine.clip.events.to_id if i
+    ]
+    lost = answers[list(completed).index(False)]
+    assert lost.receiver_id.startswith("A")
+    # Aimed at a teammate, not at the point where it was cut out.
+    assert lost.target != (-13.62, -28.28)
+
+
+def test_smoothing_recovers_speed_from_rounded_positions():
+    seconds = np.arange(200) / 25
+    x = np.round(4 * seconds / 1.05) * 1.05  # 4 m/s, rounded to the dataset's grid
+    _, velocity = smooth(x[:, None], 25, 51)
+    assert velocity[30:-30] == pytest.approx(4, abs=0.35)
+
+
+def test_wide_table_keeps_gaps(clip):
+    gap = (clip.tracking.track_id == "H5") & (clip.tracking.frame == 3)
+    clip.tracking = clip.tracking[~gap]
+    table = wide_table(clip)
+    assert list(table.index[table.Home_5_x.isna()]) == [3]
+    assert table.Home_6_x.notna().all()
+    assert not any(c.startswith("ref") for c in table)
+
+
+def test_threat_grows_towards_goal_and_is_the_same_for_both_teams():
+    size = 105, 68
+    along = [threat((x, 0), "Home", *size) for x in (-40, 0, 30, 48)]
+    assert along == sorted(along)
+    assert threat((30, 10), "Home", *size) == pytest.approx(threat((-30, -10), "Away", *size))
+    assert threat((99, 99), "Home", *size) == pytest.approx(grid()[-1, -1])
+
+
+def test_threat_of_a_small_invented_pitch():
+    # Zone 1 always shoots and scores half the time. Zone 0 always moves, reaching zone 1 half the time.
+    result = solve(np.array([0, 10]), np.array([0, 5]), np.array([10, 0]), np.array([[0, 5], [0, 0]]))
+    assert result == pytest.approx([0.25, 0.5])
+
+
+def test_api(clip, tmp_path):
+    save_clip(clip, tmp_path / "clip")
+    client = TestClient(create_app({"test": tmp_path / "clip"}, page=tmp_path / "none"))
+    question = {
+        "frame": 5,
+        "passer_id": "H4",
+        "target": [-10, 5],
+        "moved_player": {"id": "A5", "x": 0, "y": 0},
+    }
+    answer = client.post("/clips/test/what-if", json=question)
+    assert answer.status_code == 200
+    assert answer.json()["target"] == [-10, 5]
+
+    impossible = client.post("/clips/test/what-if", json=question | {"passer_id": "H40"})
+    assert (impossible.status_code, impossible.json()["detail"]) == (
+        422,
+        "Player H40 is not on the pitch here.",
+    )
+    assert client.post("/clips/test/what-if", json=question | {"passer_id": "nobody"}).status_code == 422
+    assert client.post("/clips/other/what-if", json=question).status_code == 404
+
+    assert client.get("/clips/test/passes/0/estimate").json()["receiver_id"] == "H7"
+    assert client.get("/clips/test/passes/2/estimate").status_code == 404
