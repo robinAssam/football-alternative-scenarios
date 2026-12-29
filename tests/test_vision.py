@@ -15,7 +15,7 @@ from football_no_options.vision.detect import (
     overlap,
     tile_starts,
 )
-from football_no_options.vision.follow import find_ball, follow, join_tracks, locate
+from football_no_options.vision.follow import find_ball, find_hidden_feet, follow, join_tracks, locate
 from football_no_options.vision.score import id_swaps, pair_up, score
 from football_no_options.vision.teams import (
     COLOUR,
@@ -115,6 +115,21 @@ def test_two_people_get_two_steady_tracks():
 def test_locate_drops_people_off_the_pitch():
     found = walkers({"on": lambda f: (2000, 350), "behind": lambda f: (2000, 30)}, 1)
     assert locate(found, CAMERA).top.tolist() == [350]
+
+
+def test_hidden_feet_are_found_from_the_height():
+    # Someone stands still. In frames 20 to 24 another person covers their legs.
+    found = walkers({"behind": lambda f: (2000, 300)}, 40).assign(track=1)
+    legs = found.frame.between(20, 24)
+    found.loc[legs, "bottom"] -= 22
+    front = found[legs].assign(track=2, top=325, bottom=380)
+    alone = found[found.frame == 30].assign(frame=50, bottom=328, track=1)  # crouching: nobody in front
+    people = locate(pd.concat([found, front, alone], ignore_index=True), CAMERA)
+    before = people[people.track == 1].set_index("frame").y
+    after = find_hidden_feet(people, CAMERA).query("track == 1").set_index("frame").y
+    assert before[22] - before[10] > 3
+    assert after[22] == pytest.approx(before[10], abs=0.5)
+    assert after[50] == before[50]
 
 
 def track(number, start, frames, x, speed=0.0, y=0.0):
@@ -231,12 +246,19 @@ def test_corrections():
         Corrections(
             names={"H1": "H36", "A1": "A8"},
             moves=[{"id": "A1", "first": 38, "last": 49, "to": "H7"}],
-            ball={3: [1, 2]},
+            ball={3: [2000, 400], 23: [2200, 400]},
+            ball_lines=[[3, 23]],
         ),
+        CAMERA,
     )
     assert set(fixed.track_id) == {"H36", "A8", "H7", "ball"}
     assert set(fixed[fixed.track_id == "H7"].team) == {"Home"}
-    assert fixed[fixed.track_id == "ball"][["frame", "x", "source"]].values.tolist() == [[3, 1, "manual"]]
+    ball = fixed[fixed.track_id == "ball"].set_index("frame").sort_index()
+    assert ball.index.tolist() == list(range(3, 24))
+    assert ball.x[3] == pytest.approx(0) and ball.x[13] == pytest.approx(ball.x[23] / 2)
+    assert (ball.source[3], ball.source[13]) == ("manual", "interpolated")
+    with pytest.raises(ValueError, match="unknown"):
+        correct(rows, Corrections(ball={3: [2000, 400]}, ball_lines=[[3, 23]]), CAMERA)
     assert "A1" not in set(correct(rows, Corrections(drop=["A1"])).track_id)
     with pytest.raises(ValueError, match="H9"):
         correct(rows, Corrections(names={"H9": "H1"}))

@@ -2,10 +2,11 @@
 
     python -m uvicorn football_no_options.api:app
 
-A clip is a folder in the shared format. A `video.mp4` in the same folder is
-optional: without it the page plays the 2D pitch alone.
+A clip is a folder in the shared format. Its video is optional: without it the
+page plays the 2D pitch alone.
 """
 
+from dataclasses import dataclass
 from functools import cache
 from pathlib import Path
 from typing import Literal
@@ -20,9 +21,24 @@ from .schema import Clip, load_clip
 from .what_if import WhatIf, WhatIfError
 
 ROOT = Path(__file__).resolve().parents[2]
-CLIPS = {"sample": ROOT / "data" / "sample"}
+SAMPLE = ROOT / "data" / "sample"
 PAGE = ROOT / "web" / "dist"
 VIDEO = "video.mp4"
+
+
+@dataclass(frozen=True)
+class Source:
+    """Where a clip's files are."""
+
+    folder: Path
+    video: Path
+
+
+# The same clip twice: with our own tracking, and with the dataset's labels to compare.
+CLIPS = {
+    "sample": Source(ROOT / "data" / "tracked", SAMPLE / VIDEO),
+    "sample-labels": Source(SAMPLE, SAMPLE / VIDEO),
+}
 
 
 class Pass(BaseModel):
@@ -44,6 +60,7 @@ class ClipDetails(BaseModel):
     pitch_width: float
     credit: str
     has_video: bool
+    positions: Literal["tracking", "labels"]
     passes: list[Pass]
 
 
@@ -93,18 +110,18 @@ class Answer(BaseModel):
     threat_gap: float | None
 
 
-def create_app(clips: dict[str, Path], page: Path) -> FastAPI:
+def create_app(clips: dict[str, Source], page: Path) -> FastAPI:
     app = FastAPI(title="Football No Options")
     app.add_middleware(GZipMiddleware, minimum_size=1000)
 
-    def folder(clip_id: str) -> Path:
+    def source(clip_id: str) -> Source:
         if clip_id not in clips:
             raise HTTPException(404, f"No clip called {clip_id!r}")
         return clips[clip_id]
 
     @cache
     def clip(clip_id: str) -> Clip:
-        return load_clip(folder(clip_id))
+        return load_clip(source(clip_id).folder)
 
     @app.get("/clips/{clip_id}")
     def details(clip_id: str) -> ClipDetails:
@@ -116,7 +133,8 @@ def create_app(clips: dict[str, Path], page: Path) -> FastAPI:
             pitch_length=data.info.pitch_length,
             pitch_width=data.info.pitch_width,
             credit=data.info.credit,
-            has_video=(folder(clip_id) / VIDEO).exists(),
+            has_video=source(clip_id).video.exists(),
+            positions="labels" if data.is_labels else "tracking",
             passes=[Pass(**row | {"to_id": row["to_id"] or None}) for row in data.events.to_dict("records")],
         )
 
@@ -158,7 +176,7 @@ def create_app(clips: dict[str, Path], page: Path) -> FastAPI:
 
     @app.get("/clips/{clip_id}/video")
     def video(clip_id: str) -> FileResponse:
-        path = folder(clip_id) / VIDEO
+        path = source(clip_id).video
         if not path.exists():
             raise HTTPException(404, "This clip has no video. See README.md for how to cut it.")
         return FileResponse(path, media_type="video/mp4")

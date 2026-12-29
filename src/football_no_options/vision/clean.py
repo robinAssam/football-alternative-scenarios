@@ -7,6 +7,7 @@ import numpy as np
 import pandas as pd
 
 from ..schema import BALL_ID, TRACKING_COLUMNS
+from .camera import Camera
 
 FILL = 12  # frames (0.5 s): longer gaps stay empty
 STEADY = 9  # frames: feet are placed by the middle of this many boxes, so a bad box does not show
@@ -19,8 +20,9 @@ class Corrections:
     names: dict[str, str] = field(default_factory=dict)  # automatic id: shirt id, e.g. H3: H36
     drop: list[str] = field(default_factory=list)  # automatic ids that are not people in the match
     moves: list[dict] = field(default_factory=list)  # {id, first, last, to}: these frames are someone else
-    ball: dict[int, list[float]] = field(default_factory=dict)  # frame: [x, y] in metres
+    ball: dict[int, list[float]] = field(default_factory=dict)  # frame: the spot on the ground, in pixels
     ball_drop: list[list[int]] = field(default_factory=list)  # [first, last]: wrong ball in these frames
+    ball_lines: list[list[int]] = field(default_factory=list)  # [first, last]: replace detections by a line
 
     @classmethod
     def load(cls, path: Path) -> "Corrections":
@@ -52,7 +54,7 @@ def ball_rows(ball: pd.DataFrame) -> pd.DataFrame:
     ]
 
 
-def correct(rows: pd.DataFrame, corrections: Corrections) -> pd.DataFrame:
+def correct(rows: pd.DataFrame, corrections: Corrections, camera: Camera | None = None) -> pd.DataFrame:
     """Apply the corrections. Names of ids that do not exist are an error, so a typo cannot pass."""
     known = set(rows.track_id)
     used = {*corrections.names, *corrections.drop, *(m["id"] for m in corrections.moves)}
@@ -69,20 +71,40 @@ def correct(rows: pd.DataFrame, corrections: Corrections) -> pd.DataFrame:
     rows = rows[~(original.isin(corrections.drop) & (rows.track_id == original))]
     for first, last in corrections.ball_drop:
         rows = rows[~((rows.track_id == BALL_ID) & rows.frame.between(first, last))]
+    for first, last in corrections.ball_lines:
+        rows = rows[~((rows.track_id == BALL_ID) & rows.frame.between(first + 1, last - 1))]
     if corrections.ball:
         frames = list(corrections.ball)
-        x, y = np.array([corrections.ball[f] for f in frames], dtype=float).T
+        x, y = camera.to_pitch(np.array([corrections.ball[f] for f in frames], dtype=float)).T
         placed = pd.DataFrame(
             {"frame": frames, "track_id": BALL_ID, "team": "", "role": "ball", "x": x, "y": y}
         )
         rows = rows[~((rows.track_id == BALL_ID) & rows.frame.isin(frames))]
         rows = pd.concat([rows, placed.assign(source="manual", confidence=np.nan)], ignore_index=True)
+    if corrections.ball_lines:
+        rows = pd.concat(
+            [rows, _lines(rows[rows.track_id == BALL_ID], corrections.ball_lines)], ignore_index=True
+        )
     # Someone who took over another track also takes the right team and role.
     team = rows.track_id.str[0].map({"H": "Home", "A": "Away"}).fillna("")
     rows["team"] = team.where(rows.track_id != BALL_ID, "")
     main_role = rows.groupby("track_id").role.agg(lambda r: r.mode().iloc[0])
     rows["role"] = rows.track_id.map(main_role)
     return rows
+
+
+def _lines(ball: pd.DataFrame, lines: list[list[int]]) -> pd.DataFrame:
+    """The ball in the empty frames of each stretch, on straight lines between the frames that are known."""
+    ball = ball.set_index("frame").sort_index()
+    parts = []
+    for first, last in lines:
+        if first not in ball.index or last not in ball.index:
+            raise ValueError(f"the ball is unknown at the start or end of the line {first} to {last}")
+        empty = [f for f in range(first, last) if f not in ball.index]
+        at = {axis: np.interp(empty, ball.index, ball[axis]) for axis in ("x", "y")}
+        parts.append(pd.DataFrame({"frame": empty, **at}))
+    ids = {"track_id": BALL_ID, "team": "", "role": "ball", "source": "interpolated", "confidence": np.nan}
+    return pd.concat(parts).assign(**ids)
 
 
 def tidy(

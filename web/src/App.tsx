@@ -6,24 +6,41 @@ import { usePlayback } from "./usePlayback";
 import { useWhatIf } from "./useWhatIf";
 import { WhatIfPanel } from "./WhatIfPanel";
 
-const CLIP_ID = "sample";
+// The same clip and video with two sets of positions. Ours is shown at the start.
+const VIDEO = "sample";
+const CLIP_IDS = [VIDEO, "sample-labels"];
+const POSITIONS = { tracking: "Our tracking", labels: "Dataset's labels" };
+
+interface Loaded {
+  clip: Clip;
+  tracks: Track[];
+}
 
 export function App() {
-  const [data, setData] = useState<{ clip: Clip; tracks: Track[] }>();
+  const [versions, setVersions] = useState<Loaded[]>();
+  const [chosen, setChosen] = useState(0);
   const [error, setError] = useState<string>();
 
   useEffect(() => {
-    Promise.all([getClip(CLIP_ID), getTracking(CLIP_ID)])
-      .then(([clip, tracks]) => setData({ clip, tracks }))
+    Promise.all(CLIP_IDS.map(async (id) => ({ clip: await getClip(id), tracks: await getTracking(id) })))
+      .then(setVersions)
       .catch((reason: Error) => setError(reason.message));
   }, []);
 
   if (error) return <p className="message">The clip could not be loaded: {error}. Is the API running?</p>;
-  if (!data) return <p className="message">Loading the clip…</p>;
-  return <Player {...data} />;
+  const shown = versions?.[chosen];
+  if (!versions || !shown) return <p className="message">Loading the clip…</p>;
+  return <Player versions={versions} shown={shown} onChoose={setChosen} />;
 }
 
-function Player({ clip, tracks }: { clip: Clip; tracks: Track[] }) {
+interface Props {
+  versions: Loaded[];
+  shown: Loaded;
+  onChoose: (index: number) => void;
+}
+
+function Player({ versions, shown, onChoose }: Props) {
+  const { clip, tracks } = shown;
   const video = useRef<HTMLVideoElement>(null);
   const [videoFailed, setVideoFailed] = useState(false);
   const hasVideo = clip.has_video && !videoFailed;
@@ -61,7 +78,7 @@ function Player({ clip, tracks }: { clip: Clip; tracks: Track[] }) {
       {hasVideo ? (
         <video
           ref={video}
-          src={videoUrl(clip.id)}
+          src={videoUrl(VIDEO)}
           muted
           playsInline
           preload="auto"
@@ -99,6 +116,18 @@ function Player({ clip, tracks }: { clip: Clip; tracks: Track[] }) {
         </output>
       </div>
 
+      <div className="positions" role="group" aria-label="Positions shown">
+        <span>Positions:</span>
+        {versions.map(({ clip: { id, positions } }, index) => (
+          <button key={id} type="button" aria-pressed={id === clip.id} onClick={() => onChoose(index)}>
+            {POSITIONS[positions]}
+          </button>
+        ))}
+        {clip.positions === "tracking" && (
+          <span>Faded players were hidden for a moment, so their position is filled in.</span>
+        )}
+      </div>
+
       <div className="below">
         <Pitch clip={clip} tracks={tracks} frame={frame} whatIf={whatIf} />
         <div className="side">
@@ -124,7 +153,10 @@ function Player({ clip, tracks }: { clip: Clip; tracks: Track[] }) {
         </div>
       </div>
 
-      <footer>Data: {clip.credit}. The ball's path is estimated between passes. Threat: StatsBomb open
+      <footer>Data: {clip.credit}. {clip.positions === "labels"
+          ? "The ball's path is estimated between passes."
+          : "Positions are our own tracking of the video, corrected by hand. The passes are the dataset's."}{" "}
+        Threat: StatsBomb open
         data.</footer>
     </main>
   );

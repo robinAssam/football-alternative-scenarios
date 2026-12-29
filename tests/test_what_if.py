@@ -2,7 +2,7 @@ import numpy as np
 import pytest
 from fastapi.testclient import TestClient
 
-from football_no_options.api import create_app
+from football_no_options.api import Source, create_app
 from football_no_options.schema import load_clip, save_clip
 from football_no_options.threat import grid, solve, threat
 from football_no_options.what_if import WhatIf, WhatIfError, smooth, wide_table
@@ -110,7 +110,11 @@ def test_threat_of_a_small_invented_pitch():
 
 def test_api(clip, tmp_path):
     save_clip(clip, tmp_path / "clip")
-    client = TestClient(create_app({"test": tmp_path / "clip"}, page=tmp_path / "none"))
+    client = TestClient(
+        create_app(
+            {"test": Source(tmp_path / "clip", tmp_path / "clip" / "video.mp4")}, page=tmp_path / "none"
+        )
+    )
     question = {
         "frame": 5,
         "passer_id": "H4",

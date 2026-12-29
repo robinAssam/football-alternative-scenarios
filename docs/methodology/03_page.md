@@ -1,6 +1,7 @@
 # 3. API and page
 
-The clip's video and the 2D pitch, playing together. It still shows the dataset's labels, not our own tracking.
+The clip's video and the 2D pitch, playing together. It shows our own tracking, and can switch to the dataset's
+labels ([step 7](07_our_tracking.md)).
 
 ![The page, paused as #8 plays the pass that is lost](../images/page.jpg)
 
@@ -21,7 +22,7 @@ The code is in [`usePlayback.ts`](../../web/src/usePlayback.ts).
 | `GET /clips/{id}/tracking` | One series of positions per person and the ball, null where missing |
 | `GET /clips/{id}/video` | The clip's video, readable in parts so the browser can seek |
 
-The only clip for now is `sample`. Interactive API documentation is at `/docs` while the server runs.
+The clips are `sample` (our tracking) and `sample-labels` (the same clip with the dataset's labels). Interactive API documentation is at `/docs` while the server runs.
 
 ## Checks
 - **Sync:** in headless Edge on the laptop, over 24 seconds of playback, the pitch showed the same frame as the video on

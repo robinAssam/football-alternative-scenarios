@@ -6,7 +6,7 @@ import pandas as pd
 
 from .camera import Camera
 from .clean import ball_rows, person_rows
-from .follow import find_ball, follow, join_tracks, locate
+from .follow import find_ball, find_hidden_feet, follow, join_tracks, locate
 from .teams import group_shirts, look_at_shirts, name_teams, split_at_shirt_changes, track_colours
 
 
@@ -34,7 +34,7 @@ def build(detections: pd.DataFrame, camera: Camera, pictures, fps: float, pitch=
 
     people = people.assign(track=people.track.map(join_tracks(people, groups, fps)))
     names = name_teams(people, groups[groups.index.isin(people.track)], pitch)
-    people = people.join(names, on="track")
+    people = find_hidden_feet(people.join(names, on="track"), camera)
     return Tracks(people, find_ball(placed[placed.kind == "ball"], fps))
 
 

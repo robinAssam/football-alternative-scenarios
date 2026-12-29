@@ -3,19 +3,20 @@ import { type Aim, askWhatIf, type Clip, type Estimate, getEstimate, type Moved,
 import { holderAt, nextPassBy } from "./frames";
 
 interface Question {
+  clip: string;
   frame: number;
   aim?: Aim;
   moved?: Moved;
 }
 
-/** The what-if for the paused frame. Moving to another frame clears it. */
+/** The what-if for the paused frame. Moving to another frame, or to other positions, clears it. */
 export function useWhatIf(clip: Clip, tracks: Track[], frame: number, playing: boolean) {
   const holder = playing ? undefined : holderAt(clip.passes, tracks, frame);
   const realIndex = holder ? nextPassBy(clip.passes, holder, frame) : undefined;
-  const [stored, setStored] = useState<Question>({ frame });
+  const [stored, setStored] = useState<Question>({ clip: clip.id, frame });
   const [answer, setAnswer] = useState<Loaded>();
   const [real, setReal] = useState<Loaded>();
-  const question = stored.frame === frame && holder ? stored : undefined;
+  const question = stored.clip === clip.id && stored.frame === frame && holder ? stored : undefined;
   const asked = question?.aim && question;
 
   useEffect(() => {
@@ -25,21 +26,21 @@ export function useWhatIf(clip: Clip, tracks: Track[], frame: number, playing: b
 
   useEffect(() => {
     if (realIndex === undefined) return;
-    return load(getEstimate(clip.id, realIndex), realIndex, setReal);
+    return load(getEstimate(clip.id, realIndex), `${clip.id} ${realIndex}`, setReal);
   }, [clip.id, realIndex]);
 
-  const change = (next: Omit<Question, "frame">) => setStored({ ...question, ...next, frame });
+  const change = (next: Omit<Question, "clip" | "frame">) => setStored({ ...question, ...next, clip: clip.id, frame });
   return {
     holder,
     realPass: realIndex === undefined ? undefined : clip.passes[realIndex],
     moved: question?.moved,
     // Answers to an earlier question are never shown for this one.
     answer: asked && answer?.for === asked ? answer : undefined,
-    real: real?.for === realIndex ? real : undefined,
+    real: real?.for === `${clip.id} ${realIndex}` ? real : undefined,
     asked: Boolean(asked),
     aim: (aim: Aim) => change({ aim }),
     move: (moved: Moved) => change({ moved }),
-    clear: () => setStored({ frame }),
+    clear: () => setStored({ clip: clip.id, frame }),
   };
 }
 

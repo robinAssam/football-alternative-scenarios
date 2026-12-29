@@ -1,7 +1,7 @@
 import pytest
 from fastapi.testclient import TestClient
 
-from football_no_options.api import create_app
+from football_no_options.api import CLIPS, PAGE, Source, create_app
 from football_no_options.schema import save_clip
 
 
@@ -15,7 +15,7 @@ def folder(clip, tmp_path):
 
 @pytest.fixture
 def client(folder, tmp_path):
-    return TestClient(create_app({"test": folder}, page=tmp_path / "no-page"))
+    return TestClient(create_app({"test": Source(folder, folder / "video.mp4")}, page=tmp_path / "no-page"))
 
 
 def test_details(client):
@@ -46,6 +46,17 @@ def test_video_can_be_read_in_parts(client, folder):
     assert part.content == bytes(range(10, 20))
 
 
+def test_the_sample_has_our_tracking_and_the_labels():
+    client = TestClient(create_app(CLIPS, PAGE))
+    ours, labels = (client.get(f"/clips/{name}").json() for name in ("sample", "sample-labels"))
+    assert (ours["positions"], labels["positions"]) == ("tracking", "labels")
+    assert ours["frames"] == labels["frames"]
+    assert ours["passes"] == labels["passes"]
+    for clip_id in ("sample", "sample-labels"):
+        answer = client.get(f"/clips/{clip_id}/passes/1/estimate").json()
+        assert answer["receiver_id"] == "A18"
+
+
 @pytest.mark.parametrize("path", ["", "/tracking", "/video"])
 def test_unknown_clip(client, path):
     assert client.get(f"/clips/other{path}").status_code == 404
@@ -54,6 +65,6 @@ def test_unknown_clip(client, path):
 def test_page_is_served_once_built(folder, tmp_path):
     (tmp_path / "dist").mkdir()
     (tmp_path / "dist" / "index.html").write_text("<p>page</p>")
-    client = TestClient(create_app({"test": folder}, page=tmp_path / "dist"))
+    client = TestClient(create_app({"test": Source(folder, folder / "video.mp4")}, page=tmp_path / "dist"))
     assert "page" in client.get("/").text
     assert client.get("/clips/test").status_code == 200

@@ -5,7 +5,8 @@ Pause when a player has the ball, choose another pass, and compare it with the o
 ![#8 passes to #50 instead of #18](../images/what_if.jpg)
 
 Code: [`what_if.py`](../../src/football_no_options/what_if.py), [`threat.py`](../../src/football_no_options/threat.py) and
-[`WhatIfPanel.tsx`](../../web/src/WhatIfPanel.tsx). Positions are still the dataset's labels.
+[`WhatIfPanel.tsx`](../../web/src/WhatIfPanel.tsx). This note was written with the dataset's labels as
+positions. The page now uses our own tracking, with a wider range: see [step 7](07_our_tracking.md).
 
 ## Using it
 - **Click a teammate** to pass where the ball would meet them, or **click a spot** to pass there.

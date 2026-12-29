@@ -3,11 +3,13 @@
 Turn a short football clip into a bird's-eye view, pause it, and ask what would have happened if the pass had gone
 somewhere else.
 
-![The page: the match video, a 2D pitch, and an imagined pass compared with the real one](docs/images/what_if.jpg)
+![The page: the match video, a 2D pitch, and an imagined pass compared with the real one](docs/images/our_tracking.jpg)
 
-**Status:** Pause the clip, choose another pass, and compare its chance and worth with the real one. The
-page still uses the dataset's labels. Our own [tracking of the video](docs/methodology/06_tracking.md) works on this clip, but misses
-its position targets; the page does not use it yet. See the [notes](docs/methodology/README.md) for how it works.
+**Status:** one 25-second clip goes from video to our own
+[tracking](docs/methodology/06_tracking.md), to a 2D pitch, to a what-if. The tracking needed some corrections by hand, it
+missed its position targets against the dataset's labels, and it has only been tried on this clip. The passes and 13 of the shirt
+numbers still come from the dataset. See the [notes](docs/methodology/README.md)
+for how it works.
 
 ## Quick start
 Requires Python 3.11+, and Node.js 22.12+ to build the page.

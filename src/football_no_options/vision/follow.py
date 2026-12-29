@@ -11,6 +11,9 @@ MAX_GAP = 75  # frames (3 s): the longest break in a track that is joined up
 SPEED = 9.0  # metres per second: nobody runs faster for long
 SLACK = 2.0  # metres: position error allowed when joining
 
+HIDDEN = 0.7  # less of a person than this in the box, with someone in front: their feet are hidden
+BUILD = 0.1  # a person's height is taken to be within 10% of the average
+
 BALL_CONFIDENCE = 0.1
 STILL = 8  # pixels: a ball that moves less than this is lying still
 BALL_SPEED = 35.0  # metres per second
@@ -98,6 +101,49 @@ def _end_velocity(rows: pd.DataFrame, fps: float, frames: int = 13) -> np.ndarra
         return np.zeros(2)
     seconds = last.frame.to_numpy() / fps
     return np.array([np.polyfit(seconds, last[axis], 1)[0] for axis in ("x", "y")])
+
+
+def find_hidden_feet(people: pd.DataFrame, camera: Camera) -> pd.DataFrame:
+    """Add `foot`: the row of pixels where each person stands, and move those whose legs were hidden.
+
+    When someone runs in front, the box ends at the waist, and the person would seem
+    to stand metres further away. Their height is known from the rest of the track, so
+    the feet are placed that far below the head instead.
+    """
+    people = people.assign(foot=people.bottom)
+    middle = ((people.left + people.right) / 2).to_numpy()
+    top = people.top.to_numpy()
+
+    def distance(foot):
+        spots = camera.to_pitch(np.c_[middle, foot])
+        return spots, np.hypot(spots[:, 0] - camera.x, spots[:, 1] - camera.y)
+
+    # Height in pixels times distance is nearly constant for one person.
+    size = pd.Series((people.bottom.to_numpy() - top) * distance(people.bottom.to_numpy())[1], people.index)
+    own = size.groupby(people.track).median()
+    own = own.clip(own.median() * (1 - BUILD), own.median() * (1 + BUILD))
+    size = people.track.map(own).to_numpy()
+    foot = people.bottom.to_numpy(float)
+    for _ in range(20):  # the height depends on the distance, which depends on the feet
+        foot = top + size / distance(foot)[1]
+
+    short = (people.bottom.to_numpy() - top) < HIDDEN * (foot - top)
+    hidden = short & _covered(people)
+    spots = distance(foot)[0]
+    people.loc[hidden, "foot"] = foot[hidden]
+    people.loc[hidden, "x"], people.loc[hidden, "y"] = spots[hidden].T
+    return people
+
+
+def _covered(people: pd.DataFrame) -> np.ndarray:
+    """Is the bottom of each box inside the box of someone nearer the camera?"""
+    result = pd.Series(False, index=people.index)
+    for _, now in people.groupby("frame"):
+        left, right, top, bottom = (now[c].to_numpy()[:, None] for c in ("left", "right", "top", "bottom"))
+        across = np.minimum(right, right.T) - np.maximum(left, left.T)
+        in_front = (bottom.T > bottom) & (top.T < bottom) & (across > 0.25 * (right - left))
+        result[now.index] = in_front.any(axis=1)
+    return result.to_numpy()
 
 
 def lying_still(balls: pd.DataFrame) -> pd.Series:

@@ -1,4 +1,5 @@
 frame,time_s,track_id,team,role,x,y,source,confidence
+0,0.0,ball,,ball,48.03,-2.27,manual,
 0,0.0,A99,Away,goalkeeper,48.19,-2.23,detected,0.789
 0,0.0,H51,Home,goalkeeper,-24.05,-0.84,detected,0.854
 0,0.0,A11,Away,player,11.3,10.04,detected,0.786
@@ -25,6 +26,7 @@ frame,time_s,track_id,team,role,x,y,source,confidence
 0,0.0,R3,,referee,-44.72,35.2,detected,0.692
 0,0.0,R4,,referee,-42.54,35.47,detected,0.625
 0,0.0,R5,,referee,-0.97,34.33,detected,0.514
+1,0.04,ball,,ball,48.02,-2.28,interpolated,
 1,0.04,A99,Away,goalkeeper,48.17,-2.23,detected,0.77
 1,0.04,H51,Home,goalkeeper,-24.05,-0.81,detected,0.858
 1,0.04,A11,Away,player,11.3,10.03,detected,0.783
@@ -51,6 +53,7 @@ frame,time_s,track_id,team,role,x,y,source,confidence
 1,0.04,R3,,referee,-44.71,35.2,detected,0.683
 1,0.04,R4,,referee,-42.54,35.47,detected,0.618
 1,0.04,R5,,referee,-0.97,34.3,detected,0.537
+2,0.08,ball,,ball,48.01,-2.29,interpolated,
 2,0.08,A99,Away,goalkeeper,48.15,-2.24,detected,0.758
 2,0.08,H51,Home,goalkeeper,-24.05,-0.78,detected,0.856
 2,0.08,A11,Away,player,11.3,10.01,detected,0.789
@@ -76,6 +79,7 @@ frame,time_s,track_id,team,role,x,y,source,confidence
 2,0.08,R2,,referee,40.9,-34.25,detected,0.838
 2,0.08,R3,,referee,-44.71,35.21,detected,0.67
 2,0.08,R5,,referee,-0.96,34.28,detected,0.554
+3,0.12,ball,,ball,48.0,-2.3,interpolated,
 3,0.12,A99,Away,goalkeeper,48.13,-2.25,detected,0.766
 3,0.12,H51,Home,goalkeeper,-24.05,-0.76,detected,0.875
 3,0.12,A11,Away,player,11.3,10.0,detected,0.789
@@ -101,6 +105,7 @@ frame,time_s,track_id,team,role,x,y,source,confidence
 3,0.12,R2,,referee,40.86,-34.26,detected,0.841
 3,0.12,R3,,referee,-44.71,35.21,detected,0.667
 3,0.12,R5,,referee,-0.95,34.26,detected,0.55
+4,0.16,ball,,ball,47.99,-2.31,interpolated,
 4,0.16,A99,Away,goalkeeper,48.11,-2.25,detected,0.747
 4,0.16,H51,Home,goalkeeper,-24.05,-0.74,detected,0.866
 4,0.16,A11,Away,player,11.3,9.99,detected,0.797
@@ -126,6 +131,7 @@ frame,time_s,track_id,team,role,x,y,source,confidence
 4,0.16,R2,,referee,40.82,-34.27,detected,0.842
 4,0.16,R3,,referee,-44.71,35.21,detected,0.658
 4,0.16,R5,,referee,-0.94,34.24,detected,0.55
+5,0.2,ball,,ball,47.98,-2.32,interpolated,
 5,0.2,A99,Away,goalkeeper,48.08,-2.27,detected,0.739
 5,0.2,H51,Home,goalkeeper,-24.05,-0.71,detected,0.855
 5,0.2,A11,Away,player,11.29,9.97,detected,0.809
@@ -151,6 +157,7 @@ frame,time_s,track_id,team,role,x,y,source,confidence
 5,0.2,R2,,referee,40.74,-34.29,detected,0.852
 5,0.2,R3,,referee,-44.7,35.21,detected,0.647
 5,0.2,R5,,referee,-0.92,34.21,detected,0.54
+6,0.24,ball,,ball,47.97,-2.33,interpolated,
 6,0.24,A99,Away,goalkeeper,48.05,-2.28,detected,0.756
 6,0.24,H51,Home,goalkeeper,-24.04,-0.68,detected,0.803
 6,0.24,A11,Away,player,11.29,9.95,detected,0.819
@@ -176,6 +183,7 @@ frame,time_s,track_id,team,role,x,y,source,confidence
 6,0.24,R2,,referee,40.67,-34.31,detected,0.851
 6,0.24,R3,,referee,-44.7,35.22,detected,0.642
 6,0.24,R5,,referee,-0.91,34.18,detected,0.584
+7,0.28,ball,,ball,47.96,-2.35,interpolated,
 7,0.28,A99,Away,goalkeeper,48.02,-2.29,detected,0.767
 7,0.28,H51,Home,goalkeeper,-24.03,-0.65,detected,0.484
 7,0.28,A11,Away,player,11.28,9.92,detected,0.823
@@ -201,6 +209,7 @@ frame,time_s,track_id,team,role,x,y,source,confidence
 7,0.28,R2,,referee,40.6,-34.32,detected,0.856
 7,0.28,R3,,referee,-44.7,35.23,detected,0.634
 7,0.28,R5,,referee,-0.9,34.15,detected,0.557
+8,0.32,ball,,ball,47.96,-2.36,interpolated,
 8,0.32,A99,Away,goalkeeper,47.99,-2.29,detected,0.782
 8,0.32,H51,Home,goalkeeper,-24.02,-0.63,detected,0.774
 8,0.32,A11,Away,player,11.28,9.9,detected,0.828
@@ -226,6 +235,7 @@ frame,time_s,track_id,team,role,x,y,source,confidence
 8,0.32,R2,,referee,40.53,-34.34,detected,0.846
 8,0.32,R3,,referee,-44.7,35.24,detected,0.624
 8,0.32,R5,,referee,-0.89,34.14,detected,0.552
+9,0.36,ball,,ball,47.95,-2.37,interpolated,
 9,0.36,A99,Away,goalkeeper,47.97,-2.29,detected,0.791
 9,0.36,H51,Home,goalkeeper,-23.99,-0.61,detected,0.678
 9,0.36,A11,Away,player,11.27,9.87,detected,0.832
@@ -252,6 +262,7 @@ frame,time_s,track_id,team,role,x,y,source,confidence
 9,0.36,R2,,referee,40.47,-34.35,detected,0.839
 9,0.36,R3,,referee,-44.69,35.25,detected,0.614
 9,0.36,R5,,referee,-0.88,34.13,detected,0.555
+10,0.4,ball,,ball,47.94,-2.38,interpolated,
 10,0.4,A99,Away,goalkeeper,47.95,-2.29,detected,0.804
 10,0.4,H51,Home,goalkeeper,-23.96,-0.61,detected,0.788
 10,0.4,A11,Away,player,11.26,9.84,detected,0.837
@@ -278,6 +289,7 @@ frame,time_s,track_id,team,role,x,y,source,confidence
 10,0.4,R2,,referee,40.43,-34.35,detected,0.836
 10,0.4,R3,,referee,-44.69,35.27,detected,0.613
 10,0.4,R5,,referee,-0.87,34.13,detected,0.561
+11,0.44,ball,,ball,47.93,-2.39,interpolated,
 11,0.44,A99,Away,goalkeeper,47.94,-2.3,detected,0.797
 11,0.44,H51,Home,goalkeeper,-23.93,-0.61,detected,0.804
 11,0.44,A11,Away,player,11.24,9.82,detected,0.828
@@ -304,6 +316,7 @@ frame,time_s,track_id,team,role,x,y,source,confidence
 11,0.44,R2,,referee,40.4,-34.35,detected,0.841
 11,0.44,R3,,referee,-44.69,35.28,detected,0.601
 11,0.44,R5,,referee,-0.87,34.14,detected,0.555
+12,0.48,ball,,ball,47.92,-2.4,interpolated,
 12,0.48,A99,Away,goalkeeper,47.93,-2.29,detected,0.78
 12,0.48,H51,Home,goalkeeper,-23.88,-0.61,detected,0.852
 12,0.48,A11,Away,player,11.22,9.79,detected,0.823
@@ -330,6 +343,7 @@ frame,time_s,track_id,team,role,x,y,source,confidence
 12,0.48,R2,,referee,40.37,-34.34,detected,0.843
 12,0.48,R3,,referee,-44.68,35.29,detected,0.573
 12,0.48,R5,,referee,-0.87,34.15,detected,0.564
+13,0.52,ball,,ball,47.91,-2.42,interpolated,
 13,0.52,A99,Away,goalkeeper,47.92,-2.27,detected,0.77
 13,0.52,H51,Home,goalkeeper,-23.83,-0.61,detected,0.861
 13,0.52,A11,Away,player,11.2,9.75,detected,0.83
@@ -356,6 +370,7 @@ frame,time_s,track_id,team,role,x,y,source,confidence
 13,0.52,R2,,referee,40.32,-34.34,detected,0.85
 13,0.52,R3,,referee,-44.67,35.31,detected,0.556
 13,0.52,R5,,referee,-0.88,34.15,detected,0.579
+14,0.56,ball,,ball,47.9,-2.43,interpolated,
 14,0.56,A99,Away,goalkeeper,47.92,-2.26,detected,0.772
 14,0.56,H51,Home,goalkeeper,-23.79,-0.61,detected,0.852
 14,0.56,A11,Away,player,11.18,9.72,detected,0.844
@@ -382,6 +397,7 @@ frame,time_s,track_id,team,role,x,y,source,confidence
 14,0.56,R2,,referee,40.27,-34.33,detected,0.848
 14,0.56,R3,,referee,-44.66,35.32,detected,0.533
 14,0.56,R5,,referee,-0.88,34.16,detected,0.58
+15,0.6,ball,,ball,47.89,-2.44,interpolated,
 15,0.6,A99,Away,goalkeeper,47.92,-2.25,detected,0.783
 15,0.6,H51,Home,goalkeeper,-23.75,-0.61,detected,0.855
 15,0.6,A11,Away,player,11.16,9.68,detected,0.843
@@ -408,6 +424,7 @@ frame,time_s,track_id,team,role,x,y,source,confidence
 15,0.6,R2,,referee,40.22,-34.32,detected,0.838
 15,0.6,R3,,referee,-44.65,35.32,interpolated,
 15,0.6,R5,,referee,-0.89,34.17,detected,0.577
+16,0.64,ball,,ball,47.88,-2.45,interpolated,
 16,0.64,A99,Away,goalkeeper,47.92,-2.23,detected,0.783
 16,0.64,H51,Home,goalkeeper,-23.71,-0.61,detected,0.862
 16,0.64,A11,Away,player,11.15,9.65,detected,0.842
@@ -434,6 +451,7 @@ frame,time_s,track_id,team,role,x,y,source,confidence
 16,0.64,R2,,referee,40.16,-34.31,detected,0.838
 16,0.64,R3,,referee,-44.65,35.33,interpolated,
 16,0.64,R5,,referee,-0.89,34.17,detected,0.577
+17,0.68,ball,,ball,47.88,-2.46,interpolated,
 17,0.68,A99,Away,goalkeeper,47.96,-2.16,detected,0.775
 17,0.68,H51,Home,goalkeeper,-23.69,-0.6,detected,0.864
 17,0.68,A11,Away,player,11.13,9.62,detected,0.847
@@ -755,7 +773,7 @@ frame,time_s,track_id,team,role,x,y,source,confidence
 28,1.12,H27,Home,player,28.91,15.64,detected,0.795
 28,1.12,H36,Home,player,26.39,-18.57,detected,0.899
 28,1.12,H49,Home,player,1.47,6.37,detected,0.817
-28,1.12,H7,Home,player,34.0,5.86,detected,0.606
+28,1.12,H7,Home,player,34.0,5.84,detected,0.606
 28,1.12,H9,Home,player,36.16,-7.25,detected,0.848
 28,1.12,R1,,referee,19.17,-6.68,detected,0.865
 28,1.12,R2,,referee,39.85,-34.21,detected,0.853
@@ -783,7 +801,7 @@ frame,time_s,track_id,team,role,x,y,source,confidence
 29,1.16,H27,Home,player,28.87,15.66,detected,0.796
 29,1.16,H36,Home,player,26.34,-18.58,detected,0.903
 29,1.16,H49,Home,player,1.48,6.38,detected,0.818
-29,1.16,H7,Home,player,34.01,5.88,detected,0.57
+29,1.16,H7,Home,player,34.0,5.86,detected,0.57
 29,1.16,H9,Home,player,36.17,-7.24,detected,0.847
 29,1.16,R1,,referee,19.13,-6.62,detected,0.86
 29,1.16,R2,,referee,39.84,-34.2,detected,0.844
@@ -802,7 +820,7 @@ frame,time_s,track_id,team,role,x,y,source,confidence
 30,1.2,A47,Away,player,8.64,24.88,detected,0.665
 30,1.2,A50,Away,player,22.69,28.13,detected,0.637
 30,1.2,A6,Away,player,31.18,-24.39,detected,0.894
-30,1.2,A8,Away,player,31.47,3.2,detected,0.756
+30,1.2,A8,Away,player,31.2,2.8,detected,0.756
 30,1.2,H12,Home,player,2.52,20.45,detected,0.692
 30,1.2,H15,Home,player,5.28,-7.58,detected,0.867
 30,1.2,H16,Home,player,12.36,3.03,detected,0.817
@@ -811,7 +829,7 @@ frame,time_s,track_id,team,role,x,y,source,confidence
 30,1.2,H27,Home,player,28.83,15.67,detected,0.809
 30,1.2,H36,Home,player,26.29,-18.59,detected,0.899
 30,1.2,H49,Home,player,1.49,6.38,detected,0.822
-30,1.2,H7,Home,player,34.06,5.97,detected,0.577
+30,1.2,H7,Home,player,34.01,5.88,detected,0.577
 30,1.2,H9,Home,player,36.18,-7.24,detected,0.846
 30,1.2,R1,,referee,19.1,-6.57,detected,0.863
 30,1.2,R2,,referee,39.84,-34.18,detected,0.841
@@ -830,7 +848,7 @@ frame,time_s,track_id,team,role,x,y,source,confidence
 31,1.24,A47,Away,player,8.61,24.88,detected,0.712
 31,1.24,A50,Away,player,22.58,28.11,detected,0.698
 31,1.24,A6,Away,player,31.16,-24.41,detected,0.89
-31,1.24,A8,Away,player,31.78,3.58,detected,0.728
+31,1.24,A8,Away,player,31.25,2.79,detected,0.728
 31,1.24,H12,Home,player,2.53,20.56,detected,0.682
 31,1.24,H15,Home,player,5.29,-7.57,detected,0.865
 31,1.24,H16,Home,player,12.4,3.14,detected,0.818
@@ -839,7 +857,7 @@ frame,time_s,track_id,team,role,x,y,source,confidence
 31,1.24,H27,Home,player,28.8,15.68,detected,0.832
 31,1.24,H36,Home,player,26.24,-18.6,detected,0.879
 31,1.24,H49,Home,player,1.5,6.38,detected,0.821
-31,1.24,H7,Home,player,34.15,6.15,detected,0.557
+31,1.24,H7,Home,player,34.07,5.99,detected,0.557
 31,1.24,H9,Home,player,36.18,-7.23,detected,0.841
 31,1.24,R1,,referee,19.06,-6.51,detected,0.864
 31,1.24,R2,,referee,39.83,-34.17,detected,0.838
@@ -858,7 +876,7 @@ frame,time_s,track_id,team,role,x,y,source,confidence
 32,1.28,A47,Away,player,8.58,24.88,detected,0.729
 32,1.28,A50,Away,player,22.48,28.1,detected,0.719
 32,1.28,A6,Away,player,31.12,-24.44,detected,0.881
-32,1.28,A8,Away,player,32.1,3.97,detected,0.668
+32,1.28,A8,Away,player,31.3,2.78,detected,0.668
 32,1.28,H12,Home,player,2.54,20.68,detected,0.661
 32,1.28,H15,Home,player,5.3,-7.56,detected,0.867
 32,1.28,H16,Home,player,12.43,3.25,detected,0.776
@@ -867,7 +885,7 @@ frame,time_s,track_id,team,role,x,y,source,confidence
 32,1.28,H27,Home,player,28.77,15.69,detected,0.83
 32,1.28,H36,Home,player,26.2,-18.61,detected,0.879
 32,1.28,H49,Home,player,1.51,6.39,detected,0.819
-32,1.28,H7,Home,player,34.29,6.39,detected,0.517
+32,1.28,H7,Home,player,34.13,6.11,detected,0.517
 32,1.28,H9,Home,player,36.19,-7.24,detected,0.835
 32,1.28,R1,,referee,19.02,-6.46,detected,0.858
 32,1.28,R2,,referee,39.82,-34.16,detected,0.835
@@ -886,7 +904,7 @@ frame,time_s,track_id,team,role,x,y,source,confidence
 33,1.32,A47,Away,player,8.56,24.89,detected,0.731
 33,1.32,A50,Away,player,22.39,28.09,detected,0.753
 33,1.32,A6,Away,player,31.07,-24.48,detected,0.888
-33,1.32,A8,Away,player,32.42,4.37,detected,0.427
+33,1.32,A8,Away,player,31.39,2.8,detected,0.427
 33,1.32,H12,Home,player,2.55,20.8,detected,0.658
 33,1.32,H15,Home,player,5.3,-7.55,detected,0.859
 33,1.32,H16,Home,player,12.47,3.36,detected,0.763
@@ -895,7 +913,7 @@ frame,time_s,track_id,team,role,x,y,source,confidence
 33,1.32,H27,Home,player,28.74,15.71,detected,0.824
 33,1.32,H36,Home,player,26.17,-18.63,detected,0.879
 33,1.32,H49,Home,player,1.52,6.39,detected,0.82
-33,1.32,H7,Home,player,34.43,6.65,detected,0.513
+33,1.32,H7,Home,player,34.19,6.23,detected,0.513
 33,1.32,H9,Home,player,36.18,-7.24,detected,0.834
 33,1.32,R1,,referee,18.97,-6.4,detected,0.848
 33,1.32,R2,,referee,39.79,-34.15,detected,0.819
@@ -914,7 +932,7 @@ frame,time_s,track_id,team,role,x,y,source,confidence
 34,1.36,A47,Away,player,8.53,24.9,detected,0.723
 34,1.36,A50,Away,player,22.3,28.07,detected,0.748
 34,1.36,A6,Away,player,31.02,-24.51,detected,0.892
-34,1.36,A8,Away,player,32.74,4.77,detected,0.42
+34,1.36,A8,Away,player,31.48,2.81,detected,0.42
 34,1.36,H12,Home,player,2.56,20.93,detected,0.665
 34,1.36,H15,Home,player,5.31,-7.54,detected,0.855
 34,1.36,H16,Home,player,12.5,3.43,detected,0.769
@@ -923,7 +941,7 @@ frame,time_s,track_id,team,role,x,y,source,confidence
 34,1.36,H27,Home,player,28.73,15.72,detected,0.822
 34,1.36,H36,Home,player,26.14,-18.64,detected,0.879
 34,1.36,H49,Home,player,1.53,6.39,detected,0.821
-34,1.36,H7,Home,player,34.58,6.95,detected,0.498
+34,1.36,H7,Home,player,34.25,6.34,detected,0.498
 34,1.36,H9,Home,player,36.18,-7.25,detected,0.836
 34,1.36,R1,,referee,18.91,-6.34,detected,0.834
 34,1.36,R2,,referee,39.74,-34.15,detected,0.822
@@ -942,7 +960,7 @@ frame,time_s,track_id,team,role,x,y,source,confidence
 35,1.4,A47,Away,player,8.5,24.91,detected,0.724
 35,1.4,A50,Away,player,22.21,28.06,detected,0.701
 35,1.4,A6,Away,player,30.97,-24.54,detected,0.894
-35,1.4,A8,Away,player,32.86,4.83,detected,0.452
+35,1.4,A8,Away,player,31.57,2.83,detected,0.452
 35,1.4,H12,Home,player,2.56,21.05,detected,0.661
 35,1.4,H15,Home,player,5.32,-7.52,detected,0.849
 35,1.4,H16,Home,player,12.51,3.44,detected,0.782
@@ -951,7 +969,7 @@ frame,time_s,track_id,team,role,x,y,source,confidence
 35,1.4,H27,Home,player,28.73,15.75,detected,0.827
 35,1.4,H36,Home,player,26.12,-18.65,detected,0.881
 35,1.4,H49,Home,player,1.54,6.4,detected,0.819
-35,1.4,H7,Home,player,34.74,7.24,detected,0.506
+35,1.4,H7,Home,player,34.16,6.19,detected,0.506
 35,1.4,H9,Home,player,36.17,-7.26,detected,0.834
 35,1.4,R1,,referee,18.85,-6.29,detected,0.826
 35,1.4,R2,,referee,39.7,-34.15,detected,0.823
@@ -970,7 +988,7 @@ frame,time_s,track_id,team,role,x,y,source,confidence
 36,1.44,A47,Away,player,8.48,24.93,detected,0.701
 36,1.44,A50,Away,player,22.13,28.04,detected,0.706
 36,1.44,A6,Away,player,30.93,-24.57,detected,0.888
-36,1.44,A8,Away,player,32.95,4.85,detected,0.409
+36,1.44,A8,Away,player,31.66,2.85,detected,0.409
 36,1.44,H12,Home,player,2.57,21.16,detected,0.669
 36,1.44,H15,Home,player,5.33,-7.5,detected,0.846
 36,1.44,H16,Home,player,12.52,3.42,detected,0.764
@@ -979,7 +997,7 @@ frame,time_s,track_id,team,role,x,y,source,confidence
 36,1.44,H27,Home,player,28.73,15.77,detected,0.824
 36,1.44,H36,Home,player,26.1,-18.66,detected,0.879
 36,1.44,H49,Home,player,1.56,6.41,detected,0.819
-36,1.44,H7,Home,player,34.91,7.54,detected,0.428
+36,1.44,H7,Home,player,34.06,6.03,detected,0.428
 36,1.44,H9,Home,player,36.16,-7.27,detected,0.835
 36,1.44,R1,,referee,18.78,-6.24,detected,0.828
 36,1.44,R2,,referee,39.63,-34.14,detected,0.834
@@ -998,7 +1016,7 @@ frame,time_s,track_id,team,role,x,y,source,confidence
 37,1.48,A47,Away,player,8.45,24.94,detected,0.669
 37,1.48,A50,Away,player,22.05,28.02,detected,0.679
 37,1.48,A6,Away,player,30.86,-24.62,detected,0.882
-37,1.48,A8,Away,player,33.02,4.83,detected,0.544
+37,1.48,A8,Away,player,31.73,2.82,detected,0.544
 37,1.48,H12,Home,player,2.58,21.26,detected,0.668
 37,1.48,H15,Home,player,5.34,-7.49,detected,0.851
 37,1.48,H16,Home,player,12.51,3.34,detected,0.776
@@ -1007,7 +1025,7 @@ frame,time_s,track_id,team,role,x,y,source,confidence
 37,1.48,H27,Home,player,28.74,15.8,detected,0.819
 37,1.48,H36,Home,player,26.07,-18.67,detected,0.881
 37,1.48,H49,Home,player,1.57,6.42,detected,0.825
-37,1.48,H7,Home,player,35.08,7.83,detected,0.218
+37,1.48,H7,Home,player,33.96,5.88,detected,0.218
 37,1.48,H9,Home,player,36.15,-7.28,detected,0.837
 37,1.48,R1,,referee,18.71,-6.22,detected,0.821
 37,1.48,R2,,referee,39.57,-34.15,detected,0.841
@@ -1026,7 +1044,7 @@ frame,time_s,track_id,team,role,x,y,source,confidence
 38,1.52,A47,Away,player,8.42,24.96,detected,0.607
 38,1.52,A50,Away,player,21.97,28.01,detected,0.61
 38,1.52,A6,Away,player,30.77,-24.66,detected,0.87
-38,1.52,A8,Away,player,33.07,4.8,detected,0.541
+38,1.52,A8,Away,player,31.78,2.8,detected,0.541
 38,1.52,H12,Home,player,2.59,21.37,detected,0.638
 38,1.52,H15,Home,player,5.35,-7.47,detected,0.846
 38,1.52,H16,Home,player,12.47,3.18,detected,0.793
@@ -1035,7 +1053,7 @@ frame,time_s,track_id,team,role,x,y,source,confidence
 38,1.52,H27,Home,player,28.75,15.82,detected,0.817
 38,1.52,H36,Home,player,26.05,-18.68,detected,0.88
 38,1.52,H49,Home,player,1.58,6.42,detected,0.817
-38,1.52,H7,Home,player,35.25,8.11,detected,0.193
+38,1.52,H7,Home,player,33.86,5.72,detected,0.193
 38,1.52,H9,Home,player,36.13,-7.29,detected,0.837
 38,1.52,R1,,referee,18.65,-6.2,detected,0.844
 38,1.52,R2,,referee,39.5,-34.15,detected,0.836
@@ -1054,7 +1072,7 @@ frame,time_s,track_id,team,role,x,y,source,confidence
 39,1.56,A47,Away,player,8.4,24.97,detected,0.615
 39,1.56,A50,Away,player,21.88,28.01,detected,0.501
 39,1.56,A6,Away,player,30.69,-24.71,detected,0.876
-39,1.56,A8,Away,player,32.8,4.35,detected,0.356
+39,1.56,A8,Away,player,31.78,2.75,detected,0.356
 39,1.56,H12,Home,player,2.6,21.47,detected,0.64
 39,1.56,H15,Home,player,5.36,-7.46,detected,0.853
 39,1.56,H16,Home,player,12.44,3.01,detected,0.784
@@ -1063,7 +1081,7 @@ frame,time_s,track_id,team,role,x,y,source,confidence
 39,1.56,H27,Home,player,28.76,15.86,detected,0.808
 39,1.56,H36,Home,player,26.03,-18.69,detected,0.883
 39,1.56,H49,Home,player,1.6,6.43,detected,0.817
-39,1.56,H7,Home,player,35.38,8.32,detected,0.447
+39,1.56,H7,Home,player,33.76,5.55,detected,0.447
 39,1.56,H9,Home,player,36.12,-7.3,detected,0.839
 39,1.56,R1,,referee,18.59,-6.17,detected,0.873
 39,1.56,R2,,referee,39.43,-34.16,detected,0.831
@@ -1082,7 +1100,7 @@ frame,time_s,track_id,team,role,x,y,source,confidence
 40,1.6,A47,Away,player,8.36,25.0,detected,0.66
 40,1.6,A50,Away,player,21.8,28.03,detected,0.611
 40,1.6,A6,Away,player,30.61,-24.74,detected,0.882
-40,1.6,A8,Away,player,32.52,3.89,detected,0.595
+40,1.6,A8,Away,player,31.77,2.68,detected,0.595
 40,1.6,H12,Home,player,2.61,21.56,detected,0.636
 40,1.6,H15,Home,player,5.36,-7.45,detected,0.85
 40,1.6,H16,Home,player,12.41,2.84,detected,0.807
@@ -1091,7 +1109,7 @@ frame,time_s,track_id,team,role,x,y,source,confidence
 40,1.6,H27,Home,player,28.78,15.89,detected,0.81
 40,1.6,H36,Home,player,26.0,-18.71,detected,0.874
 40,1.6,H49,Home,player,1.61,6.43,detected,0.816
-40,1.6,H7,Home,player,35.48,8.47,detected,0.268
+40,1.6,H7,Home,player,33.62,5.31,detected,0.268
 40,1.6,H9,Home,player,36.11,-7.3,detected,0.843
 40,1.6,R1,,referee,18.53,-6.14,detected,0.881
 40,1.6,R2,,referee,39.36,-34.16,detected,0.826
@@ -1109,7 +1127,7 @@ frame,time_s,track_id,team,role,x,y,source,confidence
 41,1.64,A47,Away,player,8.33,25.01,detected,0.693
 41,1.64,A50,Away,player,21.73,28.04,detected,0.695
 41,1.64,A6,Away,player,30.54,-24.77,detected,0.887
-41,1.64,A8,Away,player,32.24,3.43,detected,0.594
+41,1.64,A8,Away,player,31.75,2.61,detected,0.594
 41,1.64,H12,Home,player,2.62,21.64,detected,0.642
 41,1.64,H15,Home,player,5.36,-7.45,detected,0.852
 41,1.64,H16,Home,player,12.37,2.67,detected,0.807
@@ -1118,7 +1136,7 @@ frame,time_s,track_id,team,role,x,y,source,confidence
 41,1.64,H27,Home,player,28.8,15.92,detected,0.812
 41,1.64,H36,Home,player,25.96,-18.74,detected,0.866
 41,1.64,H49,Home,player,1.62,6.44,detected,0.816
-41,1.64,H7,Home,player,35.51,8.52,detected,0.252
+41,1.64,H7,Home,player,33.56,5.24,detected,0.252
 41,1.64,H9,Home,player,36.09,-7.3,detected,0.843
 41,1.64,R1,,referee,18.47,-6.1,detected,0.881
 41,1.64,R2,,referee,39.27,-34.17,detected,0.828
@@ -1136,7 +1154,7 @@ frame,time_s,track_id,team,role,x,y,source,confidence
 42,1.68,A47,Away,player,8.3,25.03,detected,0.713
 42,1.68,A50,Away,player,21.67,28.05,detected,0.738
 42,1.68,A6,Away,player,30.49,-24.79,detected,0.895
-42,1.68,A8,Away,player,31.96,2.96,detected,0.615
+42,1.68,A8,Away,player,31.7,2.53,detected,0.615
 42,1.68,H12,Home,player,2.62,21.71,detected,0.666
 42,1.68,H15,Home,player,5.36,-7.44,detected,0.848
 42,1.68,H16,Home,player,12.34,2.5,detected,0.826
@@ -1145,7 +1163,7 @@ frame,time_s,track_id,team,role,x,y,source,confidence
 42,1.68,H27,Home,player,28.81,15.95,detected,0.808
 42,1.68,H36,Home,player,25.93,-18.77,detected,0.87
 42,1.68,H49,Home,player,1.62,6.45,detected,0.821
-42,1.68,H7,Home,player,35.52,8.54,detected,0.307
+42,1.68,H7,Home,player,33.57,5.28,detected,0.307
 42,1.68,H9,Home,player,36.08,-7.3,detected,0.839
 42,1.68,R1,,referee,18.42,-6.07,detected,0.876
 42,1.68,R2,,referee,39.2,-34.17,detected,0.823
@@ -1163,7 +1181,7 @@ frame,time_s,track_id,team,role,x,y,source,confidence
 43,1.72,A47,Away,player,8.27,25.04,detected,0.741
 43,1.72,A50,Away,player,21.61,28.08,detected,0.759
 43,1.72,A6,Away,player,30.44,-24.81,detected,0.882
-43,1.72,A8,Away,player,31.68,2.48,detected,0.687
+43,1.72,A8,Away,player,31.66,2.43,detected,0.687
 43,1.72,H12,Home,player,2.63,21.77,detected,0.669
 43,1.72,H15,Home,player,5.36,-7.45,detected,0.853
 43,1.72,H16,Home,player,12.31,2.38,detected,0.83
@@ -1172,7 +1190,7 @@ frame,time_s,track_id,team,role,x,y,source,confidence
 43,1.72,H27,Home,player,28.83,15.97,detected,0.814
 43,1.72,H36,Home,player,25.9,-18.8,detected,0.879
 43,1.72,H49,Home,player,1.63,6.46,detected,0.814
-43,1.72,H7,Home,player,35.53,8.52,detected,0.192
+43,1.72,H7,Home,player,33.58,5.32,detected,0.192
 43,1.72,H9,Home,player,36.07,-7.3,detected,0.844
 43,1.72,R1,,referee,18.37,-6.03,detected,0.862
 43,1.72,R2,,referee,39.13,-34.17,detected,0.842
@@ -1199,7 +1217,7 @@ frame,time_s,track_id,team,role,x,y,source,confidence
 44,1.76,H27,Home,player,28.85,15.99,detected,0.814
 44,1.76,H36,Home,player,25.86,-18.82,detected,0.881
 44,1.76,H49,Home,player,1.64,6.46,detected,0.803
-44,1.76,H7,Home,player,35.45,8.36,detected,0.103
+44,1.76,H7,Home,player,33.73,5.59,detected,0.103
 44,1.76,H9,Home,player,36.06,-7.3,detected,0.846
 44,1.76,R1,,referee,18.33,-6.0,detected,0.849
 44,1.76,R2,,referee,39.06,-34.17,detected,0.83
@@ -1225,7 +1243,7 @@ frame,time_s,track_id,team,role,x,y,source,confidence
 45,1.8,H27,Home,player,28.86,16.01,detected,0.802
 45,1.8,H36,Home,player,25.82,-18.85,detected,0.878
 45,1.8,H49,Home,player,1.64,6.47,detected,0.794
-45,1.8,H7,Home,player,35.33,8.18,detected,0.152
+45,1.8,H7,Home,player,33.89,5.87,detected,0.152
 45,1.8,H9,Home,player,36.05,-7.3,detected,0.843
 45,1.8,R1,,referee,18.27,-5.97,detected,0.852
 45,1.8,R2,,referee,39.0,-34.17,detected,0.85
@@ -1251,7 +1269,7 @@ frame,time_s,track_id,team,role,x,y,source,confidence
 46,1.84,H27,Home,player,28.88,16.02,detected,0.812
 46,1.84,H36,Home,player,25.78,-18.88,detected,0.878
 46,1.84,H49,Home,player,1.64,6.47,detected,0.793
-46,1.84,H7,Home,player,35.15,7.9,detected,0.106
+46,1.84,H7,Home,player,33.98,6.03,detected,0.106
 46,1.84,H9,Home,player,36.04,-7.3,detected,0.842
 46,1.84,R1,,referee,18.22,-5.94,detected,0.86
 46,1.84,R2,,referee,38.94,-34.16,detected,0.857
@@ -1277,7 +1295,7 @@ frame,time_s,track_id,team,role,x,y,source,confidence
 47,1.88,H27,Home,player,28.89,16.03,detected,0.819
 47,1.88,H36,Home,player,25.74,-18.9,detected,0.881
 47,1.88,H49,Home,player,1.64,6.47,detected,0.794
-47,1.88,H7,Home,player,34.99,7.64,interpolated,
+47,1.88,H7,Home,player,33.95,6.0,interpolated,
 47,1.88,H9,Home,player,36.03,-7.3,detected,0.843
 47,1.88,R1,,referee,18.15,-5.92,detected,0.852
 47,1.88,R2,,referee,38.88,-34.16,detected,0.871
@@ -1303,7 +1321,7 @@ frame,time_s,track_id,team,role,x,y,source,confidence
 48,1.92,H27,Home,player,28.91,16.03,detected,0.816
 48,1.92,H36,Home,player,25.7,-18.92,detected,0.886
 48,1.92,H49,Home,player,1.64,6.48,detected,0.792
-48,1.92,H7,Home,player,34.82,7.38,detected,0.148
+48,1.92,H7,Home,player,33.92,5.96,detected,0.148
 48,1.92,H9,Home,player,36.02,-7.3,detected,0.842
 48,1.92,R1,,referee,18.08,-5.9,detected,0.857
 48,1.92,R2,,referee,38.81,-34.16,detected,0.877
@@ -1329,7 +1347,7 @@ frame,time_s,track_id,team,role,x,y,source,confidence
 49,1.96,H27,Home,player,28.94,16.04,detected,0.822
 49,1.96,H36,Home,player,25.67,-18.93,detected,0.889
 49,1.96,H49,Home,player,1.64,6.49,detected,0.783
-49,1.96,H7,Home,player,34.65,7.1,interpolated,
+49,1.96,H7,Home,player,33.89,5.91,interpolated,
 49,1.96,H9,Home,player,36.0,-7.3,detected,0.843
 49,1.96,R1,,referee,18.01,-5.87,detected,0.852
 49,1.96,R2,,referee,38.74,-34.16,detected,0.877
@@ -1355,7 +1373,7 @@ frame,time_s,track_id,team,role,x,y,source,confidence
 50,2.0,H27,Home,player,28.99,16.07,detected,0.798
 50,2.0,H36,Home,player,25.63,-18.93,detected,0.891
 50,2.0,H49,Home,player,1.64,6.49,detected,0.774
-50,2.0,H7,Home,player,34.48,6.83,detected,0.141
+50,2.0,H7,Home,player,33.85,5.86,detected,0.141
 50,2.0,H9,Home,player,35.99,-7.3,detected,0.845
 50,2.0,R1,,referee,17.96,-5.84,detected,0.862
 50,2.0,R2,,referee,38.68,-34.16,detected,0.879
@@ -1381,7 +1399,7 @@ frame,time_s,track_id,team,role,x,y,source,confidence
 51,2.04,H27,Home,player,29.05,16.1,detected,0.793
 51,2.04,H36,Home,player,25.59,-18.93,detected,0.89
 51,2.04,H49,Home,player,1.63,6.5,detected,0.768
-51,2.04,H7,Home,player,34.14,6.28,detected,0.23
+51,2.04,H7,Home,player,33.78,5.76,detected,0.23
 51,2.04,H9,Home,player,35.98,-7.29,detected,0.845
 51,2.04,R1,,referee,17.91,-5.81,detected,0.858
 51,2.04,R2,,referee,38.63,-34.16,detected,0.88
@@ -1407,7 +1425,7 @@ frame,time_s,track_id,team,role,x,y,source,confidence
 52,2.08,H27,Home,player,29.11,16.14,detected,0.78
 52,2.08,H36,Home,player,25.55,-18.93,detected,0.887
 52,2.08,H49,Home,player,1.63,6.51,detected,0.757
-52,2.08,H7,Home,player,33.83,5.77,detected,0.229
+52,2.08,H7,Home,player,33.63,5.5,detected,0.229
 52,2.08,H9,Home,player,35.96,-7.29,detected,0.846
 52,2.08,R1,,referee,17.86,-5.77,detected,0.871
 52,2.08,R2,,referee,38.6,-34.16,detected,0.878
@@ -1433,7 +1451,7 @@ frame,time_s,track_id,team,role,x,y,source,confidence
 53,2.12,H27,Home,player,29.18,16.17,detected,0.755
 53,2.12,H36,Home,player,25.5,-18.93,detected,0.88
 53,2.12,H49,Home,player,1.63,6.53,detected,0.765
-53,2.12,H7,Home,player,33.52,5.27,detected,0.693
+53,2.12,H7,Home,player,33.4,5.13,detected,0.693
 53,2.12,H9,Home,player,35.95,-7.28,detected,0.844
 53,2.12,R1,,referee,17.82,-5.73,detected,0.877
 53,2.12,R2,,referee,38.55,-34.16,detected,0.865
@@ -1459,7 +1477,7 @@ frame,time_s,track_id,team,role,x,y,source,confidence
 54,2.16,H27,Home,player,29.26,16.21,detected,0.759
 54,2.16,H36,Home,player,25.45,-18.94,detected,0.885
 54,2.16,H49,Home,player,1.62,6.54,detected,0.781
-54,2.16,H7,Home,player,33.22,4.8,detected,0.63
+54,2.16,H7,Home,player,33.2,4.79,detected,0.63
 54,2.16,H9,Home,player,35.94,-7.28,detected,0.831
 54,2.16,R1,,referee,17.78,-5.68,detected,0.879
 54,2.16,R2,,referee,38.52,-34.16,detected,0.872
@@ -3213,7 +3231,7 @@ frame,time_s,track_id,team,role,x,y,source,confidence
 121,4.84,R2,,referee,36.07,-34.25,detected,0.863
 121,4.84,R5,,referee,-0.87,34.2,detected,0.51
 122,4.88,ball,,ball,49.25,4.57,detected,0.62
-122,4.88,A99,Away,goalkeeper,50.18,3.74,detected,0.554
+122,4.88,A99,Away,goalkeeper,50.17,3.72,detected,0.554
 122,4.88,H51,Home,goalkeeper,-24.61,-0.08,detected,0.752
 122,4.88,A11,Away,player,12.67,14.48,detected,0.562
 122,4.88,A15,Away,player,42.72,16.83,detected,0.754
@@ -3239,7 +3257,7 @@ frame,time_s,track_id,team,role,x,y,source,confidence
 122,4.88,R2,,referee,36.05,-34.25,detected,0.859
 122,4.88,R5,,referee,-0.87,34.19,detected,0.505
 123,4.92,ball,,ball,49.2,4.62,detected,0.629
-123,4.92,A99,Away,goalkeeper,50.24,3.84,detected,0.473
+123,4.92,A99,Away,goalkeeper,50.22,3.8,detected,0.473
 123,4.92,H51,Home,goalkeeper,-24.63,-0.01,detected,0.704
 123,4.92,A11,Away,player,12.8,14.6,detected,0.457
 123,4.92,A15,Away,player,42.71,16.84,detected,0.742
@@ -3265,7 +3283,7 @@ frame,time_s,track_id,team,role,x,y,source,confidence
 123,4.92,R2,,referee,36.02,-34.26,detected,0.854
 123,4.92,R5,,referee,-0.87,34.18,detected,0.513
 124,4.96,ball,,ball,49.14,4.66,detected,0.624
-124,4.96,A99,Away,goalkeeper,50.36,4.01,detected,0.502
+124,4.96,A99,Away,goalkeeper,50.27,3.87,detected,0.502
 124,4.96,H51,Home,goalkeeper,-24.65,0.07,detected,0.627
 124,4.96,A11,Away,player,12.93,14.72,detected,0.269
 124,4.96,A15,Away,player,42.69,16.84,detected,0.743
@@ -3291,7 +3309,7 @@ frame,time_s,track_id,team,role,x,y,source,confidence
 124,4.96,R2,,referee,35.99,-34.27,detected,0.861
 124,4.96,R5,,referee,-0.87,34.18,detected,0.511
 125,5.0,ball,,ball,49.06,4.7,detected,0.606
-125,5.0,A99,Away,goalkeeper,50.52,4.21,detected,0.478
+125,5.0,A99,Away,goalkeeper,50.3,3.95,detected,0.478
 125,5.0,H51,Home,goalkeeper,-24.65,0.14,detected,0.733
 125,5.0,A11,Away,player,13.07,14.83,detected,0.752
 125,5.0,A15,Away,player,42.68,16.84,detected,0.766
@@ -3317,7 +3335,7 @@ frame,time_s,track_id,team,role,x,y,source,confidence
 125,5.0,R2,,referee,35.96,-34.27,detected,0.868
 125,5.0,R5,,referee,-0.87,34.17,detected,0.503
 126,5.04,ball,,ball,49.08,4.84,detected,0.599
-126,5.04,A99,Away,goalkeeper,50.67,4.51,detected,0.33
+126,5.04,A99,Away,goalkeeper,50.34,4.03,detected,0.33
 126,5.04,H51,Home,goalkeeper,-24.65,0.2,detected,0.79
 126,5.04,A11,Away,player,13.2,14.95,detected,0.705
 126,5.04,A15,Away,player,42.67,16.84,detected,0.783
@@ -3343,7 +3361,7 @@ frame,time_s,track_id,team,role,x,y,source,confidence
 126,5.04,R2,,referee,35.92,-34.28,detected,0.865
 126,5.04,R5,,referee,-0.87,34.18,detected,0.507
 127,5.08,ball,,ball,49.16,5.08,detected,0.604
-127,5.08,A99,Away,goalkeeper,50.81,4.8,detected,0.439
+127,5.08,A99,Away,goalkeeper,50.36,4.1,detected,0.439
 127,5.08,H51,Home,goalkeeper,-24.62,0.22,detected,0.797
 127,5.08,A11,Away,player,13.37,15.2,detected,0.78
 127,5.08,A15,Away,player,42.66,16.87,detected,0.79
@@ -3369,9 +3387,9 @@ frame,time_s,track_id,team,role,x,y,source,confidence
 127,5.08,R2,,referee,35.88,-34.29,detected,0.873
 127,5.08,R5,,referee,-0.87,34.19,detected,0.515
 128,5.12,ball,,ball,49.15,5.14,detected,0.613
-128,5.12,A99,Away,goalkeeper,50.91,5.05,detected,0.326
+128,5.12,A99,Away,goalkeeper,50.35,4.14,detected,0.326
 128,5.12,H51,Home,goalkeeper,-24.59,0.24,detected,0.838
-128,5.12,A11,Away,player,13.57,15.48,detected,0.798
+128,5.12,A11,Away,player,13.57,15.43,detected,0.798
 128,5.12,A15,Away,player,42.67,16.92,detected,0.771
 128,5.12,A18,Away,player,18.62,-10.94,detected,0.868
 128,5.12,A23,Away,player,0.95,-27.45,detected,0.913
@@ -3395,9 +3413,9 @@ frame,time_s,track_id,team,role,x,y,source,confidence
 128,5.12,R2,,referee,35.85,-34.3,detected,0.874
 128,5.12,R5,,referee,-0.88,34.19,detected,0.529
 129,5.16,ball,,ball,48.98,5.07,detected,0.564
-129,5.16,A99,Away,goalkeeper,51.0,5.29,detected,0.183
+129,5.16,A99,Away,goalkeeper,50.32,4.15,detected,0.183
 129,5.16,H51,Home,goalkeeper,-24.56,0.24,detected,0.836
-129,5.16,A11,Away,player,13.76,15.81,detected,0.792
+129,5.16,A11,Away,player,13.76,15.66,detected,0.792
 129,5.16,A15,Away,player,42.68,16.97,detected,0.757
 129,5.16,A18,Away,player,18.49,-10.95,detected,0.882
 129,5.16,A23,Away,player,0.94,-27.47,detected,0.913
@@ -3421,9 +3439,9 @@ frame,time_s,track_id,team,role,x,y,source,confidence
 129,5.16,R2,,referee,35.81,-34.31,detected,0.871
 129,5.16,R5,,referee,-0.88,34.2,detected,0.51
 130,5.2,ball,,ball,48.97,5.11,detected,0.533
-130,5.2,A99,Away,goalkeeper,51.19,5.69,detected,0.253
+130,5.2,A99,Away,goalkeeper,50.29,4.29,detected,0.253
 130,5.2,H51,Home,goalkeeper,-24.53,0.24,detected,0.834
-130,5.2,A11,Away,player,13.94,16.2,detected,0.792
+130,5.2,A11,Away,player,13.94,15.94,detected,0.792
 130,5.2,A15,Away,player,42.7,17.04,detected,0.765
 130,5.2,A18,Away,player,18.35,-10.97,detected,0.893
 130,5.2,A23,Away,player,0.93,-27.48,detected,0.917
@@ -3447,9 +3465,9 @@ frame,time_s,track_id,team,role,x,y,source,confidence
 130,5.2,R2,,referee,35.77,-34.32,detected,0.861
 130,5.2,R5,,referee,-0.88,34.21,detected,0.515
 131,5.24,ball,,ball,48.92,5.12,detected,0.585
-131,5.24,A99,Away,goalkeeper,51.27,5.99,detected,0.354
+131,5.24,A99,Away,goalkeeper,50.32,4.47,detected,0.354
 131,5.24,H51,Home,goalkeeper,-24.5,0.24,detected,0.822
-131,5.24,A11,Away,player,14.17,16.58,detected,0.72
+131,5.24,A11,Away,player,14.12,16.21,detected,0.72
 131,5.24,A15,Away,player,42.72,17.11,detected,0.768
 131,5.24,A18,Away,player,18.22,-10.98,detected,0.885
 131,5.24,A23,Away,player,0.92,-27.49,detected,0.915
@@ -3473,9 +3491,9 @@ frame,time_s,track_id,team,role,x,y,source,confidence
 131,5.24,R2,,referee,35.73,-34.33,detected,0.847
 131,5.24,R5,,referee,-0.88,34.21,detected,0.514
 132,5.28,ball,,ball,48.87,5.19,detected,0.615
-132,5.28,A99,Away,goalkeeper,51.33,6.2,detected,0.403
+132,5.28,A99,Away,goalkeeper,50.34,4.65,detected,0.403
 132,5.28,H51,Home,goalkeeper,-24.47,0.25,detected,0.788
-132,5.28,A11,Away,player,14.4,16.96,detected,0.67
+132,5.28,A11,Away,player,14.29,16.48,detected,0.67
 132,5.28,A15,Away,player,42.74,17.18,detected,0.741
 132,5.28,A18,Away,player,18.1,-11.0,detected,0.9
 132,5.28,A23,Away,player,0.9,-27.49,detected,0.913
@@ -3499,9 +3517,9 @@ frame,time_s,track_id,team,role,x,y,source,confidence
 132,5.28,R2,,referee,35.68,-34.34,detected,0.845
 132,5.28,R5,,referee,-0.88,34.22,detected,0.511
 133,5.32,ball,,ball,48.96,5.39,detected,0.553
-133,5.32,A99,Away,goalkeeper,51.28,6.32,detected,0.428
+133,5.32,A99,Away,goalkeeper,50.37,4.83,detected,0.428
 133,5.32,H51,Home,goalkeeper,-24.45,0.27,detected,0.821
-133,5.32,A11,Away,player,14.64,17.33,detected,0.319
+133,5.32,A11,Away,player,14.49,16.74,detected,0.319
 133,5.32,A15,Away,player,42.76,17.25,detected,0.717
 133,5.32,A18,Away,player,17.99,-11.0,detected,0.898
 133,5.32,A23,Away,player,0.87,-27.5,detected,0.922
@@ -3525,9 +3543,9 @@ frame,time_s,track_id,team,role,x,y,source,confidence
 133,5.32,R2,,referee,35.63,-34.35,detected,0.838
 133,5.32,R5,,referee,-0.88,34.23,detected,0.52
 134,5.36,ball,,ball,49.11,5.61,detected,0.547
-134,5.36,A99,Away,goalkeeper,51.2,6.38,detected,0.436
+134,5.36,A99,Away,goalkeeper,50.4,5.0,detected,0.436
 134,5.36,H51,Home,goalkeeper,-24.44,0.31,detected,0.791
-134,5.36,A11,Away,player,14.9,17.78,detected,0.351
+134,5.36,A11,Away,player,14.7,17.0,detected,0.351
 134,5.36,A15,Away,player,42.78,17.32,detected,0.73
 134,5.36,A18,Away,player,17.89,-10.99,detected,0.901
 134,5.36,A23,Away,player,0.84,-27.52,detected,0.924
@@ -3551,9 +3569,9 @@ frame,time_s,track_id,team,role,x,y,source,confidence
 134,5.36,R2,,referee,35.58,-34.37,detected,0.838
 134,5.36,R5,,referee,-0.89,34.23,detected,0.531
 135,5.4,ball,,ball,49.01,5.62,detected,0.492
-135,5.4,A99,Away,goalkeeper,51.07,6.31,detected,0.504
+135,5.4,A99,Away,goalkeeper,50.39,5.16,detected,0.504
 135,5.4,H51,Home,goalkeeper,-24.44,0.36,detected,0.801
-135,5.4,A11,Away,player,15.14,18.16,detected,0.456
+135,5.4,A11,Away,player,14.9,17.3,detected,0.456
 135,5.4,A15,Away,player,42.79,17.39,detected,0.718
 135,5.4,A18,Away,player,17.8,-10.97,detected,0.899
 135,5.4,A23,Away,player,0.81,-27.54,detected,0.923
@@ -3577,9 +3595,9 @@ frame,time_s,track_id,team,role,x,y,source,confidence
 135,5.4,R2,,referee,35.53,-34.38,detected,0.841
 135,5.4,R5,,referee,-0.89,34.23,detected,0.542
 136,5.44,ball,,ball,48.74,5.38,detected,0.471
-136,5.44,A99,Away,goalkeeper,50.87,6.23,detected,0.68
+136,5.44,A99,Away,goalkeeper,50.3,5.29,detected,0.68
 136,5.44,H51,Home,goalkeeper,-24.45,0.43,detected,0.826
-136,5.44,A11,Away,player,15.36,18.32,detected,0.127
+136,5.44,A11,Away,player,15.09,17.35,detected,0.127
 136,5.44,A15,Away,player,42.79,17.43,detected,0.716
 136,5.44,A18,Away,player,17.7,-10.94,detected,0.907
 136,5.44,A23,Away,player,0.78,-27.57,detected,0.925
@@ -3603,9 +3621,9 @@ frame,time_s,track_id,team,role,x,y,source,confidence
 136,5.44,R2,,referee,35.48,-34.4,detected,0.849
 136,5.44,R5,,referee,-0.89,34.23,detected,0.539
 137,5.48,ball,,ball,48.7,5.44,detected,0.379
-137,5.48,A99,Away,goalkeeper,50.64,6.14,detected,0.603
+137,5.48,A99,Away,goalkeeper,50.2,5.43,detected,0.603
 137,5.48,H51,Home,goalkeeper,-24.47,0.51,detected,0.858
-137,5.48,A11,Away,player,15.53,18.42,detected,0.107
+137,5.48,A11,Away,player,15.24,17.4,detected,0.107
 137,5.48,A15,Away,player,42.77,17.45,detected,0.708
 137,5.48,A18,Away,player,17.62,-10.89,detected,0.902
 137,5.48,A23,Away,player,0.75,-27.6,detected,0.919
@@ -3629,9 +3647,9 @@ frame,time_s,track_id,team,role,x,y,source,confidence
 137,5.48,R2,,referee,35.43,-34.41,detected,0.859
 137,5.48,R5,,referee,-0.89,34.23,detected,0.537
 138,5.52,ball,,ball,48.68,5.41,detected,0.101
-138,5.52,A99,Away,goalkeeper,50.42,6.06,detected,0.463
+138,5.52,A99,Away,goalkeeper,50.09,5.56,detected,0.463
 138,5.52,H51,Home,goalkeeper,-24.49,0.6,detected,0.86
-138,5.52,A11,Away,player,15.6,18.41,interpolated,
+138,5.52,A11,Away,player,15.32,17.44,interpolated,
 138,5.52,A15,Away,player,42.76,17.47,detected,0.696
 138,5.52,A18,Away,player,17.57,-10.84,detected,0.896
 138,5.52,A23,Away,player,0.72,-27.64,detected,0.919
@@ -3654,10 +3672,10 @@ frame,time_s,track_id,team,role,x,y,source,confidence
 138,5.52,R1,,referee,13.83,-2.64,detected,0.876
 138,5.52,R2,,referee,35.39,-34.42,detected,0.854
 138,5.52,R5,,referee,-0.89,34.23,detected,0.521
-139,5.56,ball,,ball,49.35,6.71,interpolated,
-139,5.56,A99,Away,goalkeeper,50.09,5.79,detected,0.468
+139,5.56,ball,,ball,47.97,5.1,interpolated,
+139,5.56,A99,Away,goalkeeper,49.98,5.56,detected,0.468
 139,5.56,H51,Home,goalkeeper,-24.51,0.68,detected,0.859
-139,5.56,A11,Away,player,15.68,18.4,detected,0.145
+139,5.56,A11,Away,player,15.4,17.48,detected,0.145
 139,5.56,A15,Away,player,42.73,17.47,detected,0.715
 139,5.56,A18,Away,player,17.53,-10.76,detected,0.897
 139,5.56,A23,Away,player,0.69,-27.67,detected,0.914
@@ -3680,10 +3698,10 @@ frame,time_s,track_id,team,role,x,y,source,confidence
 139,5.56,R1,,referee,13.81,-2.57,detected,0.871
 139,5.56,R2,,referee,35.34,-34.43,detected,0.854
 139,5.56,R5,,referee,-0.89,34.23,detected,0.525
-140,5.6,ball,,ball,50.02,8.02,interpolated,
-140,5.6,A99,Away,goalkeeper,49.86,5.63,detected,0.507
+140,5.6,ball,,ball,47.27,4.79,interpolated,
+140,5.6,A99,Away,goalkeeper,49.81,5.53,detected,0.507
 140,5.6,H51,Home,goalkeeper,-24.53,0.76,detected,0.857
-140,5.6,A11,Away,player,15.84,18.29,detected,0.43
+140,5.6,A11,Away,player,15.55,17.48,detected,0.43
 140,5.6,A15,Away,player,42.71,17.47,detected,0.729
 140,5.6,A18,Away,player,17.48,-10.68,detected,0.883
 140,5.6,A23,Away,player,0.67,-27.71,detected,0.912
@@ -3706,10 +3724,10 @@ frame,time_s,track_id,team,role,x,y,source,confidence
 140,5.6,R1,,referee,13.79,-2.5,detected,0.87
 140,5.6,R2,,referee,35.31,-34.44,detected,0.868
 140,5.6,R5,,referee,-0.89,34.23,detected,0.531
-141,5.64,ball,,ball,50.69,9.33,interpolated,
-141,5.64,A99,Away,goalkeeper,49.66,5.54,detected,0.408
+141,5.64,ball,,ball,46.56,4.49,interpolated,
+141,5.64,A99,Away,goalkeeper,49.65,5.49,detected,0.408
 141,5.64,H51,Home,goalkeeper,-24.55,0.83,detected,0.857
-141,5.64,A11,Away,player,15.95,18.2,detected,0.398
+141,5.64,A11,Away,player,15.71,17.51,detected,0.398
 141,5.64,A15,Away,player,42.68,17.47,detected,0.718
 141,5.64,A18,Away,player,17.41,-10.59,detected,0.896
 141,5.64,A23,Away,player,0.64,-27.75,detected,0.909
@@ -3732,10 +3750,10 @@ frame,time_s,track_id,team,role,x,y,source,confidence
 141,5.64,R1,,referee,13.77,-2.42,detected,0.87
 141,5.64,R2,,referee,35.28,-34.44,detected,0.871
 141,5.64,R5,,referee,-0.88,34.23,detected,0.525
-142,5.68,ball,,ball,51.36,10.64,interpolated,
+142,5.68,ball,,ball,45.85,4.18,interpolated,
 142,5.68,A99,Away,goalkeeper,49.48,5.45,detected,0.553
 142,5.68,H51,Home,goalkeeper,-24.56,0.9,detected,0.857
-142,5.68,A11,Away,player,16.04,18.11,detected,0.267
+142,5.68,A11,Away,player,15.87,17.54,detected,0.267
 142,5.68,A15,Away,player,42.64,17.46,detected,0.701
 142,5.68,A18,Away,player,17.33,-10.52,detected,0.894
 142,5.68,A23,Away,player,0.62,-27.78,detected,0.915
@@ -3758,10 +3776,10 @@ frame,time_s,track_id,team,role,x,y,source,confidence
 142,5.68,R1,,referee,13.75,-2.35,detected,0.864
 142,5.68,R2,,referee,35.27,-34.43,detected,0.868
 142,5.68,R5,,referee,-0.88,34.23,detected,0.515
-143,5.72,ball,,ball,52.03,11.94,interpolated,
+143,5.72,ball,,ball,45.14,3.87,interpolated,
 143,5.72,A99,Away,goalkeeper,49.3,5.4,detected,0.624
 143,5.72,H51,Home,goalkeeper,-24.57,0.94,detected,0.846
-143,5.72,A11,Away,player,16.14,18.03,detected,0.166
+143,5.72,A11,Away,player,15.99,17.56,detected,0.166
 143,5.72,A15,Away,player,42.6,17.45,detected,0.701
 143,5.72,A18,Away,player,17.26,-10.46,detected,0.891
 143,5.72,A23,Away,player,0.61,-27.81,detected,0.917
@@ -3784,10 +3802,10 @@ frame,time_s,track_id,team,role,x,y,source,confidence
 143,5.72,R1,,referee,13.74,-2.27,detected,0.871
 143,5.72,R2,,referee,35.25,-34.43,detected,0.863
 143,5.72,R5,,referee,-0.88,34.22,detected,0.506
-144,5.76,ball,,ball,52.7,13.25,detected,0.45
+144,5.76,ball,,ball,44.44,3.56,interpolated,
 144,5.76,A99,Away,goalkeeper,49.18,5.36,detected,0.677
 144,5.76,H51,Home,goalkeeper,-24.56,0.96,detected,0.841
-144,5.76,A11,Away,player,16.2,17.88,detected,0.66
+144,5.76,A11,Away,player,16.11,17.59,detected,0.66
 144,5.76,A15,Away,player,42.57,17.44,detected,0.691
 144,5.76,A18,Away,player,17.16,-10.4,detected,0.881
 144,5.76,A23,Away,player,0.59,-27.83,detected,0.919
@@ -3810,10 +3828,10 @@ frame,time_s,track_id,team,role,x,y,source,confidence
 144,5.76,R1,,referee,13.72,-2.2,detected,0.864
 144,5.76,R2,,referee,35.24,-34.43,detected,0.86
 144,5.76,R5,,referee,-0.88,34.22,detected,0.521
-145,5.8,ball,,ball,53.74,15.59,detected,0.4
+145,5.8,ball,,ball,43.73,3.26,interpolated,
 145,5.8,A99,Away,goalkeeper,49.13,5.35,detected,0.68
 145,5.8,H51,Home,goalkeeper,-24.55,0.95,detected,0.841
-145,5.8,A11,Away,player,16.28,17.72,detected,0.699
+145,5.8,A11,Away,player,16.24,17.52,detected,0.699
 145,5.8,A15,Away,player,42.54,17.43,detected,0.688
 145,5.8,A18,Away,player,17.06,-10.32,detected,0.883
 145,5.8,A23,Away,player,0.58,-27.85,detected,0.917
@@ -3836,9 +3854,10 @@ frame,time_s,track_id,team,role,x,y,source,confidence
 145,5.8,R1,,referee,13.69,-2.12,detected,0.869
 145,5.8,R2,,referee,35.22,-34.42,detected,0.855
 145,5.8,R5,,referee,-0.88,34.21,detected,0.522
+146,5.84,ball,,ball,43.02,2.95,interpolated,
 146,5.84,A99,Away,goalkeeper,49.11,5.33,detected,0.444
 146,5.84,H51,Home,goalkeeper,-24.53,0.93,detected,0.844
-146,5.84,A11,Away,player,16.35,17.68,detected,0.733
+146,5.84,A11,Away,player,16.33,17.58,detected,0.733
 146,5.84,A15,Away,player,42.51,17.42,detected,0.675
 146,5.84,A18,Away,player,16.97,-10.25,detected,0.89
 146,5.84,A23,Away,player,0.57,-27.88,detected,0.915
@@ -3861,6 +3880,7 @@ frame,time_s,track_id,team,role,x,y,source,confidence
 146,5.84,R1,,referee,13.66,-2.05,detected,0.873
 146,5.84,R2,,referee,35.19,-34.42,detected,0.86
 146,5.84,R5,,referee,-0.88,34.19,detected,0.527
+147,5.88,ball,,ball,42.31,2.64,interpolated,
 147,5.88,A99,Away,goalkeeper,49.09,5.31,detected,0.477
 147,5.88,H51,Home,goalkeeper,-24.52,0.91,detected,0.842
 147,5.88,A11,Away,player,16.43,17.66,detected,0.768
@@ -3886,6 +3906,7 @@ frame,time_s,track_id,team,role,x,y,source,confidence
 147,5.88,R1,,referee,13.62,-2.0,detected,0.871
 147,5.88,R2,,referee,35.17,-34.41,detected,0.863
 147,5.88,R5,,referee,-0.87,34.18,detected,0.518
+148,5.92,ball,,ball,41.61,2.34,interpolated,
 148,5.92,A99,Away,goalkeeper,49.04,5.26,detected,0.508
 148,5.92,H51,Home,goalkeeper,-24.51,0.89,detected,0.843
 148,5.92,A11,Away,player,16.54,17.72,detected,0.778
@@ -3911,6 +3932,7 @@ frame,time_s,track_id,team,role,x,y,source,confidence
 148,5.92,R1,,referee,13.58,-1.96,detected,0.877
 148,5.92,R2,,referee,35.14,-34.41,detected,0.872
 148,5.92,R5,,referee,-0.87,34.17,detected,0.518
+149,5.96,ball,,ball,40.9,2.03,interpolated,
 149,5.96,A99,Away,goalkeeper,48.99,5.19,detected,0.549
 149,5.96,H51,Home,goalkeeper,-24.49,0.86,detected,0.836
 149,5.96,A11,Away,player,16.64,17.83,detected,0.756
@@ -3936,6 +3958,7 @@ frame,time_s,track_id,team,role,x,y,source,confidence
 149,5.96,R1,,referee,13.53,-1.92,detected,0.881
 149,5.96,R2,,referee,35.11,-34.41,detected,0.871
 149,5.96,R5,,referee,-0.87,34.16,detected,0.502
+150,6.0,ball,,ball,40.19,1.72,interpolated,
 150,6.0,A99,Away,goalkeeper,48.94,5.13,detected,0.515
 150,6.0,H51,Home,goalkeeper,-24.48,0.84,detected,0.831
 150,6.0,A11,Away,player,16.77,17.94,detected,0.744
@@ -3961,6 +3984,7 @@ frame,time_s,track_id,team,role,x,y,source,confidence
 150,6.0,R1,,referee,13.49,-1.89,detected,0.892
 150,6.0,R2,,referee,35.08,-34.4,detected,0.872
 150,6.0,R5,,referee,-0.87,34.15,detected,0.505
+151,6.04,ball,,ball,39.48,1.41,interpolated,
 151,6.04,A99,Away,goalkeeper,48.9,5.07,detected,0.348
 151,6.04,H51,Home,goalkeeper,-24.47,0.82,detected,0.825
 151,6.04,A11,Away,player,16.91,18.06,detected,0.736
@@ -3986,6 +4010,7 @@ frame,time_s,track_id,team,role,x,y,source,confidence
 151,6.04,R1,,referee,13.45,-1.87,detected,0.891
 151,6.04,R2,,referee,35.05,-34.4,detected,0.862
 151,6.04,R5,,referee,-0.87,34.15,detected,0.517
+152,6.08,ball,,ball,38.77,1.11,interpolated,
 152,6.08,A99,Away,goalkeeper,48.88,5.02,detected,0.182
 152,6.08,H51,Home,goalkeeper,-24.46,0.8,detected,0.802
 152,6.08,A11,Away,player,17.05,18.2,detected,0.773
@@ -4011,6 +4036,7 @@ frame,time_s,track_id,team,role,x,y,source,confidence
 152,6.08,R1,,referee,13.41,-1.83,detected,0.893
 152,6.08,R2,,referee,35.02,-34.4,detected,0.865
 152,6.08,R5,,referee,-0.87,34.15,detected,0.52
+153,6.12,ball,,ball,38.07,0.8,interpolated,
 153,6.12,A99,Away,goalkeeper,48.87,4.99,interpolated,
 153,6.12,H51,Home,goalkeeper,-24.45,0.79,detected,0.805
 153,6.12,A11,Away,player,17.2,18.35,detected,0.747
@@ -4036,6 +4062,7 @@ frame,time_s,track_id,team,role,x,y,source,confidence
 153,6.12,R1,,referee,13.38,-1.79,detected,0.893
 153,6.12,R2,,referee,34.98,-34.4,detected,0.867
 153,6.12,R5,,referee,-0.87,34.15,detected,0.531
+154,6.16,ball,,ball,37.36,0.49,interpolated,
 154,6.16,A99,Away,goalkeeper,48.86,4.97,detected,0.102
 154,6.16,H51,Home,goalkeeper,-24.45,0.78,detected,0.791
 154,6.16,A11,Away,player,17.32,18.5,detected,0.772
@@ -4061,6 +4088,7 @@ frame,time_s,track_id,team,role,x,y,source,confidence
 154,6.16,R1,,referee,13.35,-1.73,detected,0.881
 154,6.16,R2,,referee,34.95,-34.4,detected,0.863
 154,6.16,R5,,referee,-0.87,34.15,detected,0.532
+155,6.2,ball,,ball,36.65,0.19,interpolated,
 155,6.2,A99,Away,goalkeeper,48.87,4.95,interpolated,
 155,6.2,H51,Home,goalkeeper,-24.45,0.78,detected,0.768
 155,6.2,A11,Away,player,17.47,18.62,detected,0.736
@@ -4086,6 +4114,7 @@ frame,time_s,track_id,team,role,x,y,source,confidence
 155,6.2,R1,,referee,13.34,-1.68,detected,0.875
 155,6.2,R2,,referee,34.92,-34.4,detected,0.857
 155,6.2,R5,,referee,-0.87,34.15,detected,0.528
+156,6.24,ball,,ball,35.94,-0.12,interpolated,
 156,6.24,A99,Away,goalkeeper,48.87,4.94,interpolated,
 156,6.24,H51,Home,goalkeeper,-24.45,0.77,detected,0.833
 156,6.24,A11,Away,player,17.61,18.71,detected,0.779
@@ -4111,6 +4140,7 @@ frame,time_s,track_id,team,role,x,y,source,confidence
 156,6.24,R1,,referee,13.33,-1.62,detected,0.875
 156,6.24,R2,,referee,34.89,-34.4,detected,0.866
 156,6.24,R5,,referee,-0.87,34.15,detected,0.533
+157,6.28,ball,,ball,35.24,-0.43,interpolated,
 157,6.28,A99,Away,goalkeeper,48.87,4.93,detected,0.332
 157,6.28,H51,Home,goalkeeper,-24.46,0.76,detected,0.839
 157,6.28,A11,Away,player,17.74,18.8,detected,0.788
@@ -4136,6 +4166,7 @@ frame,time_s,track_id,team,role,x,y,source,confidence
 157,6.28,R1,,referee,13.32,-1.58,detected,0.865
 157,6.28,R2,,referee,34.86,-34.4,detected,0.864
 157,6.28,R5,,referee,-0.87,34.15,detected,0.509
+158,6.32,ball,,ball,34.53,-0.74,interpolated,
 158,6.32,A99,Away,goalkeeper,48.89,4.89,detected,0.425
 158,6.32,H51,Home,goalkeeper,-24.46,0.75,detected,0.844
 158,6.32,A11,Away,player,17.88,18.85,detected,0.82
@@ -4161,6 +4192,7 @@ frame,time_s,track_id,team,role,x,y,source,confidence
 158,6.32,R1,,referee,13.31,-1.53,detected,0.866
 158,6.32,R2,,referee,34.82,-34.4,detected,0.852
 158,6.32,R5,,referee,-0.87,34.13,detected,0.535
+159,6.36,ball,,ball,33.82,-1.04,interpolated,
 159,6.36,A99,Away,goalkeeper,48.92,4.87,detected,0.578
 159,6.36,H51,Home,goalkeeper,-24.47,0.74,detected,0.854
 159,6.36,A11,Away,player,17.99,18.88,detected,0.781
@@ -4186,6 +4218,7 @@ frame,time_s,track_id,team,role,x,y,source,confidence
 159,6.36,R1,,referee,13.3,-1.48,detected,0.862
 159,6.36,R2,,referee,34.79,-34.4,detected,0.853
 159,6.36,R5,,referee,-0.87,34.12,detected,0.545
+160,6.4,ball,,ball,33.11,-1.35,interpolated,
 160,6.4,A99,Away,goalkeeper,48.98,4.87,detected,0.632
 160,6.4,H51,Home,goalkeeper,-24.48,0.74,detected,0.864
 160,6.4,A11,Away,player,18.1,18.88,detected,0.767
@@ -4211,6 +4244,7 @@ frame,time_s,track_id,team,role,x,y,source,confidence
 160,6.4,R1,,referee,13.29,-1.44,detected,0.841
 160,6.4,R2,,referee,34.75,-34.4,detected,0.856
 160,6.4,R5,,referee,-0.87,34.11,detected,0.536
+161,6.44,ball,,ball,32.41,-1.66,interpolated,
 161,6.44,A99,Away,goalkeeper,49.04,4.88,detected,0.691
 161,6.44,H51,Home,goalkeeper,-24.5,0.73,detected,0.864
 161,6.44,A11,Away,player,18.21,18.85,detected,0.759
@@ -4236,6 +4270,7 @@ frame,time_s,track_id,team,role,x,y,source,confidence
 161,6.44,R1,,referee,13.29,-1.4,detected,0.834
 161,6.44,R2,,referee,34.71,-34.4,detected,0.851
 161,6.44,R5,,referee,-0.87,34.1,detected,0.545
+162,6.48,ball,,ball,31.7,-1.97,interpolated,
 162,6.48,A99,Away,goalkeeper,49.1,4.89,detected,0.703
 162,6.48,H51,Home,goalkeeper,-24.51,0.72,detected,0.866
 162,6.48,A11,Away,player,18.31,18.8,detected,0.751
@@ -4261,6 +4296,7 @@ frame,time_s,track_id,team,role,x,y,source,confidence
 162,6.48,R1,,referee,13.28,-1.36,detected,0.822
 162,6.48,R2,,referee,34.67,-34.41,detected,0.857
 162,6.48,R5,,referee,-0.87,34.08,detected,0.548
+163,6.52,ball,,ball,30.99,-2.27,interpolated,
 163,6.52,A99,Away,goalkeeper,49.16,4.91,detected,0.703
 163,6.52,H51,Home,goalkeeper,-24.52,0.71,detected,0.868
 163,6.52,A11,Away,player,18.41,18.74,detected,0.735
@@ -4286,6 +4322,7 @@ frame,time_s,track_id,team,role,x,y,source,confidence
 163,6.52,R1,,referee,13.28,-1.31,detected,0.81
 163,6.52,R2,,referee,34.63,-34.41,detected,0.864
 163,6.52,R5,,referee,-0.87,34.07,detected,0.543
+164,6.56,ball,,ball,30.28,-2.58,interpolated,
 164,6.56,A99,Away,goalkeeper,49.2,4.92,detected,0.731
 164,6.56,H51,Home,goalkeeper,-24.53,0.69,detected,0.875
 164,6.56,A11,Away,player,18.5,18.67,detected,0.747
@@ -4311,6 +4348,7 @@ frame,time_s,track_id,team,role,x,y,source,confidence
 164,6.56,R1,,referee,13.28,-1.26,detected,0.803
 164,6.56,R2,,referee,34.59,-34.42,detected,0.845
 164,6.56,R5,,referee,-0.87,34.07,detected,0.526
+165,6.6,ball,,ball,29.57,-2.89,interpolated,
 165,6.6,A99,Away,goalkeeper,49.25,4.93,detected,0.727
 165,6.6,H51,Home,goalkeeper,-24.54,0.67,detected,0.876
 165,6.6,A11,Away,player,18.59,18.6,detected,0.772
@@ -4336,6 +4374,7 @@ frame,time_s,track_id,team,role,x,y,source,confidence
 165,6.6,R1,,referee,13.29,-1.21,detected,0.812
 165,6.6,R2,,referee,34.55,-34.43,detected,0.844
 165,6.6,R5,,referee,-0.87,34.07,detected,0.522
+166,6.64,ball,,ball,28.87,-3.19,interpolated,
 166,6.64,A99,Away,goalkeeper,49.27,4.93,detected,0.739
 166,6.64,H51,Home,goalkeeper,-24.55,0.64,detected,0.882
 166,6.64,A11,Away,player,18.66,18.52,detected,0.777
@@ -4361,6 +4400,7 @@ frame,time_s,track_id,team,role,x,y,source,confidence
 166,6.64,R1,,referee,13.31,-1.11,detected,0.827
 166,6.64,R2,,referee,34.51,-34.44,detected,0.855
 166,6.64,R5,,referee,-0.87,34.08,detected,0.522
+167,6.68,ball,,ball,28.16,-3.5,interpolated,
 167,6.68,A99,Away,goalkeeper,49.33,4.95,detected,0.735
 167,6.68,H51,Home,goalkeeper,-24.56,0.61,detected,0.883
 167,6.68,A11,Away,player,18.73,18.45,detected,0.801
@@ -4386,6 +4426,7 @@ frame,time_s,track_id,team,role,x,y,source,confidence
 167,6.68,R1,,referee,13.35,-1.01,detected,0.838
 167,6.68,R2,,referee,34.46,-34.44,detected,0.861
 167,6.68,R5,,referee,-0.87,34.08,detected,0.515
+168,6.72,ball,,ball,27.45,-3.81,interpolated,
 168,6.72,A99,Away,goalkeeper,49.4,4.97,detected,0.743
 168,6.72,H51,Home,goalkeeper,-24.56,0.57,detected,0.88
 168,6.72,A11,Away,player,18.81,18.35,detected,0.823
@@ -4411,6 +4452,7 @@ frame,time_s,track_id,team,role,x,y,source,confidence
 168,6.72,R1,,referee,13.39,-0.89,detected,0.832
 168,6.72,R2,,referee,34.41,-34.45,detected,0.867
 168,6.72,R5,,referee,-0.87,34.09,detected,0.5
+169,6.76,ball,,ball,26.74,-4.12,interpolated,
 169,6.76,A99,Away,goalkeeper,49.48,4.99,detected,0.704
 169,6.76,H51,Home,goalkeeper,-24.56,0.53,detected,0.884
 169,6.76,A11,Away,player,18.87,18.23,detected,0.799
@@ -4436,6 +4478,7 @@ frame,time_s,track_id,team,role,x,y,source,confidence
 169,6.76,R1,,referee,13.44,-0.74,detected,0.839
 169,6.76,R2,,referee,34.36,-34.46,detected,0.871
 169,6.76,R5,,referee,-0.87,34.1,detected,0.486
+170,6.8,ball,,ball,26.04,-4.42,interpolated,
 170,6.8,A99,Away,goalkeeper,49.55,5.0,detected,0.693
 170,6.8,H51,Home,goalkeeper,-24.57,0.49,detected,0.875
 170,6.8,A11,Away,player,18.92,18.09,detected,0.689
@@ -4461,6 +4504,7 @@ frame,time_s,track_id,team,role,x,y,source,confidence
 170,6.8,R1,,referee,13.5,-0.58,detected,0.84
 170,6.8,R2,,referee,34.31,-34.46,detected,0.876
 170,6.8,R5,,referee,-0.87,34.12,detected,0.479
+171,6.84,ball,,ball,25.33,-4.73,interpolated,
 171,6.84,A99,Away,goalkeeper,49.63,5.02,detected,0.691
 171,6.84,H51,Home,goalkeeper,-24.58,0.46,detected,0.859
 171,6.84,A11,Away,player,18.98,17.98,detected,0.696
@@ -4486,6 +4530,7 @@ frame,time_s,track_id,team,role,x,y,source,confidence
 171,6.84,R1,,referee,13.56,-0.43,detected,0.843
 171,6.84,R2,,referee,34.27,-34.47,detected,0.872
 171,6.84,R5,,referee,-0.87,34.13,detected,0.478
+172,6.88,ball,,ball,24.62,-5.04,interpolated,
 172,6.88,A99,Away,goalkeeper,49.7,5.03,detected,0.734
 172,6.88,H51,Home,goalkeeper,-24.61,0.43,detected,0.844
 172,6.88,A11,Away,player,19.03,17.86,detected,0.726
@@ -4511,6 +4556,7 @@ frame,time_s,track_id,team,role,x,y,source,confidence
 172,6.88,R1,,referee,13.62,-0.3,detected,0.845
 172,6.88,R2,,referee,34.21,-34.47,detected,0.863
 172,6.88,R5,,referee,-0.87,34.14,detected,0.509
+173,6.92,ball,,ball,23.91,-5.34,interpolated,
 173,6.92,A99,Away,goalkeeper,49.77,5.04,detected,0.782
 173,6.92,H51,Home,goalkeeper,-24.64,0.41,detected,0.867
 173,6.92,A11,Away,player,19.08,17.74,detected,0.707
@@ -4536,6 +4582,7 @@ frame,time_s,track_id,team,role,x,y,source,confidence
 173,6.92,R1,,referee,13.68,-0.18,detected,0.854
 173,6.92,R2,,referee,34.15,-34.47,detected,0.855
 173,6.92,R5,,referee,-0.87,34.15,detected,0.505
+174,6.96,ball,,ball,23.21,-5.65,interpolated,
 174,6.96,A99,Away,goalkeeper,49.85,5.03,detected,0.778
 174,6.96,H51,Home,goalkeeper,-24.68,0.39,detected,0.865
 174,6.96,A11,Away,player,19.13,17.6,detected,0.685
@@ -4561,6 +4608,7 @@ frame,time_s,track_id,team,role,x,y,source,confidence
 174,6.96,R1,,referee,13.73,-0.06,detected,0.855
 174,6.96,R2,,referee,34.09,-34.47,detected,0.843
 174,6.96,R5,,referee,-0.87,34.17,detected,0.502
+175,7.0,ball,,ball,22.5,-5.96,interpolated,
 175,7.0,A99,Away,goalkeeper,49.91,5.03,detected,0.772
 175,7.0,H51,Home,goalkeeper,-24.73,0.39,detected,0.861
 175,7.0,A11,Away,player,19.17,17.45,detected,0.721
@@ -4586,6 +4634,7 @@ frame,time_s,track_id,team,role,x,y,source,confidence
 175,7.0,R1,,referee,13.77,0.02,detected,0.857
 175,7.0,R2,,referee,34.03,-34.47,detected,0.85
 175,7.0,R5,,referee,-0.87,34.18,detected,0.504
+176,7.04,ball,,ball,21.79,-6.27,interpolated,
 176,7.04,A99,Away,goalkeeper,49.91,5.0,detected,0.767
 176,7.04,H51,Home,goalkeeper,-24.78,0.4,detected,0.843
 176,7.04,A11,Away,player,19.21,17.3,detected,0.738
@@ -4611,6 +4660,7 @@ frame,time_s,track_id,team,role,x,y,source,confidence
 176,7.04,R1,,referee,13.82,0.08,detected,0.86
 176,7.04,R2,,referee,33.99,-34.47,detected,0.855
 176,7.04,R5,,referee,-0.88,34.19,detected,0.505
+177,7.08,ball,,ball,21.08,-6.57,interpolated,
 177,7.08,A99,Away,goalkeeper,49.9,4.94,detected,0.754
 177,7.08,H51,Home,goalkeeper,-24.83,0.42,detected,0.808
 177,7.08,A11,Away,player,19.25,17.17,detected,0.76
@@ -4636,6 +4686,7 @@ frame,time_s,track_id,team,role,x,y,source,confidence
 177,7.08,R1,,referee,13.86,0.15,detected,0.863
 177,7.08,R2,,referee,33.94,-34.47,detected,0.873
 177,7.08,R5,,referee,-0.88,34.2,detected,0.49
+178,7.12,ball,,ball,20.37,-6.88,interpolated,
 178,7.12,A99,Away,goalkeeper,49.86,4.87,detected,0.77
 178,7.12,H51,Home,goalkeeper,-24.89,0.42,detected,0.835
 178,7.12,A11,Away,player,19.28,17.06,detected,0.757
@@ -4661,6 +4712,7 @@ frame,time_s,track_id,team,role,x,y,source,confidence
 178,7.12,R1,,referee,13.91,0.19,detected,0.865
 178,7.12,R2,,referee,33.89,-34.46,detected,0.886
 178,7.12,R5,,referee,-0.88,34.22,detected,0.484
+179,7.16,ball,,ball,19.67,-7.19,interpolated,
 179,7.16,A99,Away,goalkeeper,49.81,4.78,detected,0.769
 179,7.16,H51,Home,goalkeeper,-24.95,0.42,detected,0.826
 179,7.16,A11,Away,player,19.3,16.96,detected,0.767
@@ -4686,6 +4738,7 @@ frame,time_s,track_id,team,role,x,y,source,confidence
 179,7.16,R1,,referee,13.95,0.23,detected,0.871
 179,7.16,R2,,referee,33.84,-34.46,detected,0.878
 179,7.16,R5,,referee,-0.88,34.23,detected,0.483
+180,7.2,ball,,ball,18.96,-7.49,interpolated,
 180,7.2,A99,Away,goalkeeper,49.74,4.67,detected,0.769
 180,7.2,H51,Home,goalkeeper,-24.99,0.43,detected,0.812
 180,7.2,A11,Away,player,19.32,16.82,detected,0.745
@@ -4711,6 +4764,7 @@ frame,time_s,track_id,team,role,x,y,source,confidence
 180,7.2,R1,,referee,13.99,0.27,detected,0.867
 180,7.2,R2,,referee,33.78,-34.46,detected,0.866
 180,7.2,R5,,referee,-0.89,34.24,detected,0.474
+181,7.24,ball,,ball,18.25,-7.8,interpolated,
 181,7.24,A99,Away,goalkeeper,49.66,4.56,detected,0.801
 181,7.24,H51,Home,goalkeeper,-25.03,0.43,detected,0.838
 181,7.24,A11,Away,player,19.33,16.65,detected,0.728
@@ -4736,6 +4790,7 @@ frame,time_s,track_id,team,role,x,y,source,confidence
 181,7.24,R1,,referee,14.04,0.31,detected,0.861
 181,7.24,R2,,referee,33.72,-34.45,detected,0.869
 181,7.24,R5,,referee,-0.89,34.26,detected,0.49
+182,7.28,ball,,ball,17.54,-8.11,interpolated,
 182,7.28,A99,Away,goalkeeper,49.58,4.43,detected,0.812
 182,7.28,H51,Home,goalkeeper,-25.06,0.43,detected,0.845
 182,7.28,A11,Away,player,19.33,16.5,detected,0.725
@@ -4761,6 +4816,7 @@ frame,time_s,track_id,team,role,x,y,source,confidence
 182,7.28,R1,,referee,14.09,0.38,detected,0.852
 182,7.28,R2,,referee,33.67,-34.45,detected,0.876
 182,7.28,R5,,referee,-0.89,34.26,detected,0.486
+183,7.32,ball,,ball,16.84,-8.42,interpolated,
 183,7.32,A99,Away,goalkeeper,49.49,4.32,detected,0.814
 183,7.32,H51,Home,goalkeeper,-25.09,0.42,detected,0.831
 183,7.32,A11,Away,player,19.31,16.31,detected,0.754
@@ -4786,6 +4842,7 @@ frame,time_s,track_id,team,role,x,y,source,confidence
 183,7.32,R1,,referee,14.14,0.44,detected,0.855
 183,7.32,R2,,referee,33.63,-34.45,detected,0.874
 183,7.32,R5,,referee,-0.89,34.27,detected,0.493
+184,7.36,ball,,ball,16.13,-8.72,manual,
 184,7.36,A99,Away,goalkeeper,49.4,4.19,detected,0.818
 184,7.36,H51,Home,goalkeeper,-25.11,0.4,detected,0.831
 184,7.36,A11,Away,player,19.3,16.15,detected,0.783
@@ -4811,7 +4868,7 @@ frame,time_s,track_id,team,role,x,y,source,confidence
 184,7.36,R1,,referee,14.19,0.5,detected,0.835
 184,7.36,R2,,referee,33.58,-34.44,detected,0.868
 184,7.36,R5,,referee,-0.9,34.28,detected,0.494
-185,7.4,ball,,ball,19.92,0.14,detected,0.646
+185,7.4,ball,,ball,16.06,-9.24,interpolated,
 185,7.4,A99,Away,goalkeeper,49.33,4.07,detected,0.813
 185,7.4,H51,Home,goalkeeper,-25.13,0.38,detected,0.85
 185,7.4,A11,Away,player,19.28,15.98,detected,0.8
@@ -4837,7 +4894,7 @@ frame,time_s,track_id,team,role,x,y,source,confidence
 185,7.4,R1,,referee,14.23,0.56,detected,0.835
 185,7.4,R2,,referee,33.53,-34.44,detected,0.874
 185,7.4,R5,,referee,-0.9,34.28,detected,0.498
-186,7.44,ball,,ball,19.36,-1.57,detected,0.694
+186,7.44,ball,,ball,15.99,-9.75,manual,
 186,7.44,A99,Away,goalkeeper,49.26,3.97,detected,0.808
 186,7.44,H51,Home,goalkeeper,-25.14,0.37,detected,0.854
 186,7.44,A11,Away,player,19.26,15.8,detected,0.79
@@ -4863,7 +4920,7 @@ frame,time_s,track_id,team,role,x,y,source,confidence
 186,7.44,R1,,referee,14.26,0.61,detected,0.845
 186,7.44,R2,,referee,33.49,-34.43,detected,0.872
 186,7.44,R5,,referee,-0.9,34.29,detected,0.506
-187,7.48,ball,,ball,18.71,-3.5,detected,0.578
+187,7.48,ball,,ball,15.86,-10.34,interpolated,
 187,7.48,A99,Away,goalkeeper,49.21,3.89,detected,0.796
 187,7.48,H51,Home,goalkeeper,-25.16,0.37,detected,0.845
 187,7.48,A11,Away,player,19.23,15.65,detected,0.797
@@ -4889,7 +4946,7 @@ frame,time_s,track_id,team,role,x,y,source,confidence
 187,7.48,R1,,referee,14.28,0.64,detected,0.842
 187,7.48,R2,,referee,33.45,-34.42,detected,0.865
 187,7.48,R5,,referee,-0.9,34.29,detected,0.506
-188,7.52,ball,,ball,18.03,-5.45,detected,0.714
+188,7.52,ball,,ball,15.73,-10.93,interpolated,
 188,7.52,A99,Away,goalkeeper,49.18,3.83,detected,0.796
 188,7.52,H51,Home,goalkeeper,-25.18,0.37,detected,0.839
 188,7.52,A11,Away,player,19.21,15.49,detected,0.802
@@ -4915,7 +4972,7 @@ frame,time_s,track_id,team,role,x,y,source,confidence
 188,7.52,R1,,referee,14.3,0.67,detected,0.841
 188,7.52,R2,,referee,33.42,-34.41,detected,0.87
 188,7.52,R5,,referee,-0.9,34.29,detected,0.478
-189,7.56,ball,,ball,17.42,-7.19,detected,0.742
+189,7.56,ball,,ball,15.6,-11.52,interpolated,
 189,7.56,A99,Away,goalkeeper,49.18,3.79,detected,0.801
 189,7.56,H51,Home,goalkeeper,-25.23,0.37,detected,0.844
 189,7.56,A11,Away,player,19.19,15.38,detected,0.804
@@ -4941,7 +4998,7 @@ frame,time_s,track_id,team,role,x,y,source,confidence
 189,7.56,R1,,referee,14.32,0.7,detected,0.833
 189,7.56,R2,,referee,33.4,-34.4,detected,0.872
 189,7.56,R5,,referee,-0.9,34.29,detected,0.461
-190,7.6,ball,,ball,16.74,-9.07,detected,0.706
+190,7.6,ball,,ball,15.47,-12.1,manual,
 190,7.6,A99,Away,goalkeeper,49.17,3.76,detected,0.811
 190,7.6,H51,Home,goalkeeper,-25.26,0.37,detected,0.841
 190,7.6,A11,Away,player,19.17,15.29,detected,0.799
@@ -4967,7 +5024,7 @@ frame,time_s,track_id,team,role,x,y,source,confidence
 190,7.6,R1,,referee,14.33,0.72,detected,0.829
 190,7.6,R2,,referee,33.38,-34.39,detected,0.867
 190,7.6,R5,,referee,-0.9,34.29,detected,0.457
-191,7.64,ball,,ball,16.11,-10.8,detected,0.618
+191,7.64,ball,,ball,15.33,-12.66,interpolated,
 191,7.64,A99,Away,goalkeeper,49.19,3.75,detected,0.82
 191,7.64,H51,Home,goalkeeper,-25.3,0.38,detected,0.852
 191,7.64,A11,Away,player,19.15,15.21,detected,0.794
@@ -4993,7 +5050,7 @@ frame,time_s,track_id,team,role,x,y,source,confidence
 191,7.64,R1,,referee,14.33,0.72,detected,0.825
 191,7.64,R2,,referee,33.37,-34.38,detected,0.861
 191,7.64,R5,,referee,-0.9,34.29,detected,0.441
-192,7.68,ball,,ball,15.44,-12.65,detected,0.723
+192,7.68,ball,,ball,15.2,-13.22,interpolated,
 192,7.68,A99,Away,goalkeeper,49.2,3.73,detected,0.811
 192,7.68,H51,Home,goalkeeper,-25.34,0.38,detected,0.843
 192,7.68,A11,Away,player,19.13,15.15,detected,0.799
@@ -5019,7 +5076,7 @@ frame,time_s,track_id,team,role,x,y,source,confidence
 192,7.68,R1,,referee,14.34,0.73,detected,0.827
 192,7.68,R2,,referee,33.35,-34.37,detected,0.844
 192,7.68,R5,,referee,-0.89,34.29,detected,0.446
-193,7.72,ball,,ball,14.95,-13.99,detected,0.701
+193,7.72,ball,,ball,15.06,-13.78,interpolated,
 193,7.72,A99,Away,goalkeeper,49.22,3.73,detected,0.794
 193,7.72,H51,Home,goalkeeper,-25.38,0.39,detected,0.809
 193,7.72,A11,Away,player,19.11,15.08,detected,0.792
@@ -5045,7 +5102,7 @@ frame,time_s,track_id,team,role,x,y,source,confidence
 193,7.72,R1,,referee,14.36,0.77,detected,0.819
 193,7.72,R2,,referee,33.34,-34.36,detected,0.836
 193,7.72,R5,,referee,-0.89,34.3,detected,0.448
-194,7.76,ball,,ball,15.24,-13.56,detected,0.705
+194,7.76,ball,,ball,14.92,-14.34,manual,
 194,7.76,A99,Away,goalkeeper,49.22,3.71,detected,0.777
 194,7.76,H51,Home,goalkeeper,-25.42,0.38,detected,0.827
 194,7.76,A11,Away,player,19.08,15.02,detected,0.794
@@ -5071,7 +5128,7 @@ frame,time_s,track_id,team,role,x,y,source,confidence
 194,7.76,R1,,referee,14.38,0.83,detected,0.823
 194,7.76,R2,,referee,33.32,-34.36,detected,0.839
 194,7.76,R5,,referee,-0.89,34.32,detected,0.453
-195,7.8,ball,,ball,15.51,-13.16,detected,0.693
+195,7.8,ball,,ball,14.89,-14.63,interpolated,
 195,7.8,A99,Away,goalkeeper,49.21,3.68,detected,0.757
 195,7.8,H51,Home,goalkeeper,-25.46,0.37,detected,0.824
 195,7.8,A11,Away,player,19.05,14.97,detected,0.788
@@ -5097,7 +5154,7 @@ frame,time_s,track_id,team,role,x,y,source,confidence
 195,7.8,R1,,referee,14.4,0.9,detected,0.818
 195,7.8,R2,,referee,33.3,-34.35,detected,0.831
 195,7.8,R5,,referee,-0.89,34.34,detected,0.453
-196,7.84,ball,,ball,15.75,-12.84,detected,0.713
+196,7.84,ball,,ball,14.85,-14.92,interpolated,
 196,7.84,A99,Away,goalkeeper,49.19,3.63,detected,0.744
 196,7.84,H51,Home,goalkeeper,-25.49,0.36,detected,0.808
 196,7.84,A11,Away,player,19.02,14.92,detected,0.786
@@ -5123,7 +5180,7 @@ frame,time_s,track_id,team,role,x,y,source,confidence
 196,7.84,R1,,referee,14.43,0.96,detected,0.814
 196,7.84,R2,,referee,33.28,-34.35,detected,0.836
 196,7.84,R5,,referee,-0.9,34.37,detected,0.469
-197,7.88,ball,,ball,15.94,-12.63,detected,0.753
+197,7.88,ball,,ball,14.81,-15.2,interpolated,
 197,7.88,A99,Away,goalkeeper,49.17,3.59,detected,0.762
 197,7.88,H51,Home,goalkeeper,-25.51,0.34,detected,0.822
 197,7.88,A11,Away,player,18.99,14.88,detected,0.774
@@ -5149,7 +5206,7 @@ frame,time_s,track_id,team,role,x,y,source,confidence
 197,7.88,R1,,referee,14.45,1.03,detected,0.829
 197,7.88,R2,,referee,33.26,-34.34,detected,0.855
 197,7.88,R5,,referee,-0.9,34.4,detected,0.481
-198,7.92,ball,,ball,16.11,-12.46,detected,0.493
+198,7.92,ball,,ball,14.78,-15.49,interpolated,
 198,7.92,A99,Away,goalkeeper,49.13,3.54,detected,0.782
 198,7.92,H51,Home,goalkeeper,-25.52,0.32,detected,0.84
 198,7.92,A11,Away,player,18.97,14.87,detected,0.744
@@ -5175,7 +5232,7 @@ frame,time_s,track_id,team,role,x,y,source,confidence
 198,7.92,R1,,referee,14.48,1.09,detected,0.831
 198,7.92,R2,,referee,33.2,-34.35,detected,0.863
 198,7.92,R5,,referee,-0.9,34.43,detected,0.497
-199,7.96,ball,,ball,16.24,-12.39,detected,0.657
+199,7.96,ball,,ball,14.74,-15.78,manual,
 199,7.96,A99,Away,goalkeeper,49.09,3.48,detected,0.79
 199,7.96,H51,Home,goalkeeper,-25.53,0.29,detected,0.846
 199,7.96,A11,Away,player,18.94,14.91,detected,0.734
@@ -5201,7 +5258,7 @@ frame,time_s,track_id,team,role,x,y,source,confidence
 199,7.96,R1,,referee,14.51,1.16,detected,0.837
 199,7.96,R2,,referee,33.13,-34.35,detected,0.857
 199,7.96,R5,,referee,-0.9,34.46,detected,0.49
-200,8.0,ball,,ball,16.32,-12.42,detected,0.717
+200,8.0,ball,,ball,14.67,-16.11,interpolated,
 200,8.0,A99,Away,goalkeeper,49.04,3.42,detected,0.782
 200,8.0,H51,Home,goalkeeper,-25.54,0.27,detected,0.85
 200,8.0,A11,Away,player,18.91,14.95,detected,0.716
@@ -5227,7 +5284,7 @@ frame,time_s,track_id,team,role,x,y,source,confidence
 200,8.0,R1,,referee,14.54,1.23,detected,0.842
 200,8.0,R2,,referee,33.06,-34.36,detected,0.85
 200,8.0,R5,,referee,-0.91,34.5,detected,0.505
-201,8.04,ball,,ball,16.34,-12.57,detected,0.671
+201,8.04,ball,,ball,14.61,-16.44,interpolated,
 201,8.04,A99,Away,goalkeeper,48.97,3.34,detected,0.779
 201,8.04,H51,Home,goalkeeper,-25.54,0.24,detected,0.847
 201,8.04,A11,Away,player,18.9,15.02,detected,0.692
@@ -5253,7 +5310,7 @@ frame,time_s,track_id,team,role,x,y,source,confidence
 201,8.04,R1,,referee,14.57,1.29,detected,0.836
 201,8.04,R2,,referee,32.98,-34.36,detected,0.839
 201,8.04,R5,,referee,-0.91,34.54,detected,0.502
-202,8.08,ball,,ball,16.33,-12.81,detected,0.659
+202,8.08,ball,,ball,14.54,-16.76,interpolated,
 202,8.08,A99,Away,goalkeeper,48.91,3.27,detected,0.78
 202,8.08,H51,Home,goalkeeper,-25.55,0.2,detected,0.86
 202,8.08,A11,Away,player,18.89,15.1,detected,0.654
@@ -5279,7 +5336,7 @@ frame,time_s,track_id,team,role,x,y,source,confidence
 202,8.08,R1,,referee,14.58,1.31,detected,0.834
 202,8.08,R2,,referee,32.9,-34.37,detected,0.844
 202,8.08,R5,,referee,-0.92,34.59,detected,0.489
-203,8.12,ball,,ball,16.28,-13.09,detected,0.614
+203,8.12,ball,,ball,14.47,-17.09,interpolated,
 203,8.12,A99,Away,goalkeeper,48.85,3.2,detected,0.785
 203,8.12,H51,Home,goalkeeper,-25.55,0.17,detected,0.861
 203,8.12,A11,Away,player,18.87,15.17,detected,0.664
@@ -5305,7 +5362,7 @@ frame,time_s,track_id,team,role,x,y,source,confidence
 203,8.12,R1,,referee,14.6,1.33,detected,0.836
 203,8.12,R2,,referee,32.83,-34.37,detected,0.866
 203,8.12,R5,,referee,-0.92,34.67,detected,0.491
-204,8.16,ball,,ball,16.2,-13.47,detected,0.653
+204,8.16,ball,,ball,14.41,-17.41,interpolated,
 204,8.16,A99,Away,goalkeeper,48.8,3.15,detected,0.794
 204,8.16,H51,Home,goalkeeper,-25.56,0.14,detected,0.838
 204,8.16,A11,Away,player,18.83,15.2,detected,0.663
@@ -5331,7 +5388,7 @@ frame,time_s,track_id,team,role,x,y,source,confidence
 204,8.16,R1,,referee,14.62,1.35,detected,0.82
 204,8.16,R2,,referee,32.76,-34.38,detected,0.865
 204,8.16,R5,,referee,-0.93,34.73,detected,0.51
-205,8.2,ball,,ball,16.02,-14.08,detected,0.702
+205,8.2,ball,,ball,14.34,-17.74,manual,
 205,8.2,A99,Away,goalkeeper,48.75,3.1,detected,0.795
 205,8.2,H51,Home,goalkeeper,-25.56,0.1,detected,0.85
 205,8.2,A11,Away,player,18.73,15.04,detected,0.638
@@ -5357,7 +5414,7 @@ frame,time_s,track_id,team,role,x,y,source,confidence
 205,8.2,R1,,referee,14.63,1.38,detected,0.837
 205,8.2,R2,,referee,32.67,-34.38,detected,0.861
 205,8.2,R5,,referee,-0.93,34.8,detected,0.506
-206,8.24,ball,,ball,15.82,-14.66,detected,0.666
+206,8.24,ball,,ball,14.25,-18.08,interpolated,
 206,8.24,A99,Away,goalkeeper,48.69,3.04,detected,0.783
 206,8.24,H51,Home,goalkeeper,-25.57,0.07,detected,0.847
 206,8.24,A11,Away,player,18.61,14.87,detected,0.668
@@ -5383,7 +5440,7 @@ frame,time_s,track_id,team,role,x,y,source,confidence
 206,8.24,R1,,referee,14.66,1.43,detected,0.849
 206,8.24,R2,,referee,32.6,-34.38,detected,0.859
 206,8.24,R5,,referee,-0.93,34.85,detected,0.505
-207,8.28,ball,,ball,15.63,-15.24,detected,0.609
+207,8.28,ball,,ball,14.15,-18.42,interpolated,
 207,8.28,A99,Away,goalkeeper,48.62,2.98,detected,0.783
 207,8.28,H51,Home,goalkeeper,-25.58,0.04,detected,0.862
 207,8.28,A11,Away,player,18.48,14.67,detected,0.669
@@ -5409,7 +5466,7 @@ frame,time_s,track_id,team,role,x,y,source,confidence
 207,8.28,R1,,referee,14.68,1.5,detected,0.843
 207,8.28,R2,,referee,32.55,-34.37,detected,0.869
 207,8.28,R5,,referee,-0.94,34.91,detected,0.467
-208,8.32,ball,,ball,15.33,-16.04,detected,0.607
+208,8.32,ball,,ball,14.05,-18.76,interpolated,
 208,8.32,A99,Away,goalkeeper,48.54,2.91,detected,0.766
 208,8.32,H51,Home,goalkeeper,-25.61,0.0,detected,0.868
 208,8.32,A11,Away,player,18.34,14.38,detected,0.652
@@ -5435,7 +5492,7 @@ frame,time_s,track_id,team,role,x,y,source,confidence
 208,8.32,R1,,referee,14.7,1.57,detected,0.825
 208,8.32,R2,,referee,32.5,-34.37,detected,0.869
 208,8.32,R5,,referee,-0.94,34.97,detected,0.47
-209,8.36,ball,,ball,15.05,-16.79,detected,0.607
+209,8.36,ball,,ball,13.96,-19.1,interpolated,
 209,8.36,A99,Away,goalkeeper,48.45,2.84,detected,0.758
 209,8.36,H51,Home,goalkeeper,-25.64,-0.03,detected,0.875
 209,8.36,A11,Away,player,18.19,14.08,detected,0.686
@@ -5461,7 +5518,7 @@ frame,time_s,track_id,team,role,x,y,source,confidence
 209,8.36,R1,,referee,14.72,1.65,detected,0.808
 209,8.36,R2,,referee,32.45,-34.36,detected,0.868
 209,8.36,R5,,referee,-0.95,35.0,detected,0.485
-210,8.4,ball,,ball,14.74,-17.61,detected,0.712
+210,8.4,ball,,ball,13.86,-19.44,interpolated,
 210,8.4,A99,Away,goalkeeper,48.38,2.79,detected,0.757
 210,8.4,H51,Home,goalkeeper,-25.68,-0.06,detected,0.86
 210,8.4,A11,Away,player,18.03,13.79,detected,0.727
@@ -5487,7 +5544,7 @@ frame,time_s,track_id,team,role,x,y,source,confidence
 210,8.4,R1,,referee,14.74,1.73,detected,0.826
 210,8.4,R2,,referee,32.39,-34.35,detected,0.861
 210,8.4,R5,,referee,-0.95,35.01,detected,0.468
-211,8.44,ball,,ball,14.41,-18.44,detected,0.382
+211,8.44,ball,,ball,13.77,-19.78,interpolated,
 211,8.44,A99,Away,goalkeeper,48.31,2.73,detected,0.767
 211,8.44,H51,Home,goalkeeper,-25.72,-0.08,detected,0.866
 211,8.44,A11,Away,player,17.86,13.49,detected,0.724
@@ -5513,7 +5570,7 @@ frame,time_s,track_id,team,role,x,y,source,confidence
 211,8.44,R1,,referee,14.77,1.81,detected,0.834
 211,8.44,R2,,referee,32.32,-34.34,detected,0.859
 211,8.44,R5,,referee,-0.95,35.0,detected,0.46
-212,8.48,ball,,ball,14.04,-19.34,detected,0.541
+212,8.48,ball,,ball,13.67,-20.12,manual,
 212,8.48,A99,Away,goalkeeper,48.23,2.68,detected,0.787
 212,8.48,H51,Home,goalkeeper,-25.76,-0.1,detected,0.869
 212,8.48,A11,Away,player,17.7,13.19,detected,0.747
@@ -5539,7 +5596,7 @@ frame,time_s,track_id,team,role,x,y,source,confidence
 212,8.48,R1,,referee,14.78,1.89,detected,0.84
 212,8.48,R2,,referee,32.26,-34.33,detected,0.858
 212,8.48,R5,,referee,-0.95,34.95,detected,0.439
-213,8.52,ball,,ball,13.66,-20.28,detected,0.727
+213,8.52,ball,,ball,13.62,-20.41,interpolated,
 213,8.52,A99,Away,goalkeeper,48.15,2.64,detected,0.787
 213,8.52,H51,Home,goalkeeper,-25.8,-0.11,detected,0.873
 213,8.52,A11,Away,player,17.54,12.93,detected,0.751
@@ -5565,7 +5622,7 @@ frame,time_s,track_id,team,role,x,y,source,confidence
 213,8.52,R1,,referee,14.79,1.95,detected,0.838
 213,8.52,R2,,referee,32.2,-34.32,detected,0.89
 213,8.52,R5,,referee,-0.95,34.91,detected,0.443
-214,8.56,ball,,ball,13.51,-20.73,detected,0.721
+214,8.56,ball,,ball,13.57,-20.7,interpolated,
 214,8.56,A99,Away,goalkeeper,48.08,2.59,detected,0.8
 214,8.56,H51,Home,goalkeeper,-25.84,-0.13,detected,0.871
 214,8.56,A11,Away,player,17.44,12.85,detected,0.789
@@ -5591,7 +5648,7 @@ frame,time_s,track_id,team,role,x,y,source,confidence
 214,8.56,R1,,referee,14.8,2.01,detected,0.842
 214,8.56,R2,,referee,32.15,-34.32,detected,0.89
 214,8.56,R5,,referee,-0.96,34.86,detected,0.443
-215,8.6,ball,,ball,13.65,-20.66,detected,0.694
+215,8.6,ball,,ball,13.52,-20.99,interpolated,
 215,8.6,A99,Away,goalkeeper,48.02,2.55,detected,0.798
 215,8.6,H51,Home,goalkeeper,-25.89,-0.15,detected,0.822
 215,8.6,A11,Away,player,17.36,12.77,detected,0.791
@@ -5617,7 +5674,7 @@ frame,time_s,track_id,team,role,x,y,source,confidence
 215,8.6,R1,,referee,14.8,2.04,detected,0.842
 215,8.6,R2,,referee,32.09,-34.31,detected,0.878
 215,8.6,R5,,referee,-0.96,34.82,detected,0.457
-216,8.64,ball,,ball,13.78,-20.58,detected,0.677
+216,8.64,ball,,ball,13.46,-21.28,interpolated,
 216,8.64,A99,Away,goalkeeper,47.97,2.53,detected,0.811
 216,8.64,H51,Home,goalkeeper,-25.93,-0.19,detected,0.686
 216,8.64,A11,Away,player,17.27,12.69,detected,0.782
@@ -5643,7 +5700,7 @@ frame,time_s,track_id,team,role,x,y,source,confidence
 216,8.64,R1,,referee,14.79,2.05,detected,0.834
 216,8.64,R2,,referee,32.04,-34.31,detected,0.877
 216,8.64,R5,,referee,-0.97,34.76,detected,0.481
-217,8.68,ball,,ball,13.86,-20.6,detected,0.71
+217,8.68,ball,,ball,13.41,-21.57,interpolated,
 217,8.68,A99,Away,goalkeeper,47.91,2.53,detected,0.81
 217,8.68,H51,Home,goalkeeper,-25.95,-0.23,detected,0.82
 217,8.68,A11,Away,player,17.15,12.59,detected,0.816
@@ -5669,7 +5726,7 @@ frame,time_s,track_id,team,role,x,y,source,confidence
 217,8.68,R1,,referee,14.78,2.06,detected,0.831
 217,8.68,R2,,referee,32.01,-34.3,detected,0.875
 217,8.68,R5,,referee,-0.98,34.7,detected,0.502
-218,8.72,ball,,ball,13.94,-20.65,detected,0.731
+218,8.72,ball,,ball,13.36,-21.85,interpolated,
 218,8.72,A99,Away,goalkeeper,47.85,2.53,detected,0.79
 218,8.72,H51,Home,goalkeeper,-25.97,-0.27,detected,0.835
 218,8.72,A11,Away,player,17.03,12.49,detected,0.814
@@ -5695,7 +5752,7 @@ frame,time_s,track_id,team,role,x,y,source,confidence
 218,8.72,R1,,referee,14.78,2.06,detected,0.821
 218,8.72,R2,,referee,31.97,-34.3,detected,0.862
 218,8.72,R5,,referee,-0.99,34.69,detected,0.497
-219,8.76,ball,,ball,13.95,-20.8,detected,0.681
+219,8.76,ball,,ball,13.31,-22.14,interpolated,
 219,8.76,A99,Away,goalkeeper,47.8,2.55,detected,0.768
 219,8.76,H51,Home,goalkeeper,-25.98,-0.31,detected,0.863
 219,8.76,A11,Away,player,16.9,12.38,detected,0.774
@@ -5721,7 +5778,7 @@ frame,time_s,track_id,team,role,x,y,source,confidence
 219,8.76,R1,,referee,14.77,2.05,detected,0.831
 219,8.76,R2,,referee,31.94,-34.3,detected,0.865
 219,8.76,R5,,referee,-1.0,34.71,detected,0.479
-220,8.8,ball,,ball,13.92,-21.07,detected,0.595
+220,8.8,ball,,ball,13.26,-22.43,manual,
 220,8.8,A99,Away,goalkeeper,47.74,2.57,detected,0.759
 220,8.8,H51,Home,goalkeeper,-26.01,-0.35,detected,0.88
 220,8.8,A11,Away,player,16.77,12.28,detected,0.8
@@ -5747,7 +5804,7 @@ frame,time_s,track_id,team,role,x,y,source,confidence
 220,8.8,R1,,referee,14.76,2.05,detected,0.833
 220,8.8,R2,,referee,31.89,-34.3,detected,0.871
 220,8.8,R5,,referee,-1.01,34.74,detected,0.47
-221,8.84,ball,,ball,13.89,-21.29,detected,0.571
+221,8.84,ball,,ball,13.17,-22.74,interpolated,
 221,8.84,A99,Away,goalkeeper,47.69,2.59,detected,0.78
 221,8.84,H51,Home,goalkeeper,-26.04,-0.39,detected,0.89
 221,8.84,A11,Away,player,16.65,12.16,detected,0.8
@@ -5773,7 +5830,7 @@ frame,time_s,track_id,team,role,x,y,source,confidence
 221,8.84,R1,,referee,14.75,2.05,detected,0.842
 221,8.84,R2,,referee,31.85,-34.3,detected,0.864
 221,8.84,R5,,referee,-1.03,34.78,detected,0.441
-222,8.88,ball,,ball,13.79,-21.65,detected,0.638
+222,8.88,ball,,ball,13.09,-23.05,interpolated,
 222,8.88,A99,Away,goalkeeper,47.63,2.61,detected,0.798
 222,8.88,H51,Home,goalkeeper,-26.08,-0.43,detected,0.892
 222,8.88,A11,Away,player,16.54,12.06,detected,0.777
@@ -5799,7 +5856,7 @@ frame,time_s,track_id,team,role,x,y,source,confidence
 222,8.88,R1,,referee,14.74,2.04,detected,0.847
 222,8.88,R2,,referee,31.8,-34.3,detected,0.867
 222,8.88,R5,,referee,-1.04,34.82,detected,0.45
-223,8.92,ball,,ball,13.67,-22.06,detected,0.588
+223,8.92,ball,,ball,13.01,-23.36,interpolated,
 223,8.92,A99,Away,goalkeeper,47.57,2.64,detected,0.788
 223,8.92,H51,Home,goalkeeper,-26.11,-0.47,detected,0.879
 223,8.92,A11,Away,player,16.42,11.96,detected,0.788
@@ -5825,7 +5882,7 @@ frame,time_s,track_id,team,role,x,y,source,confidence
 223,8.92,R1,,referee,14.73,2.04,detected,0.847
 223,8.92,R2,,referee,31.75,-34.3,detected,0.869
 223,8.92,R5,,referee,-1.05,34.86,detected,0.426
-224,8.96,ball,,ball,13.52,-22.53,detected,0.587
+224,8.96,ball,,ball,12.92,-23.67,interpolated,
 224,8.96,A99,Away,goalkeeper,47.52,2.66,detected,0.784
 224,8.96,H51,Home,goalkeeper,-26.14,-0.5,detected,0.88
 224,8.96,A11,Away,player,16.3,11.86,detected,0.773
@@ -5851,7 +5908,7 @@ frame,time_s,track_id,team,role,x,y,source,confidence
 224,8.96,R1,,referee,14.73,2.04,detected,0.842
 224,8.96,R2,,referee,31.7,-34.3,detected,0.86
 224,8.96,R5,,referee,-1.06,34.91,detected,0.451
-225,9.0,ball,,ball,13.34,-23.03,detected,0.54
+225,9.0,ball,,ball,12.84,-23.98,interpolated,
 225,9.0,A99,Away,goalkeeper,47.43,2.68,detected,0.786
 225,9.0,H51,Home,goalkeeper,-26.17,-0.52,detected,0.846
 225,9.0,A11,Away,player,16.15,11.76,detected,0.821
@@ -5877,7 +5934,7 @@ frame,time_s,track_id,team,role,x,y,source,confidence
 225,9.0,R1,,referee,14.73,2.04,detected,0.853
 225,9.0,R2,,referee,31.65,-34.3,detected,0.838
 225,9.0,R5,,referee,-1.07,34.98,detected,0.46
-226,9.04,ball,,ball,13.13,-23.57,detected,0.742
+226,9.04,ball,,ball,12.75,-24.29,interpolated,
 226,9.04,A99,Away,goalkeeper,47.31,2.68,detected,0.797
 226,9.04,H51,Home,goalkeeper,-26.2,-0.57,detected,0.774
 226,9.04,A11,Away,player,16.02,11.69,detected,0.806
@@ -5903,7 +5960,7 @@ frame,time_s,track_id,team,role,x,y,source,confidence
 226,9.04,R1,,referee,14.73,2.04,detected,0.845
 226,9.04,R2,,referee,31.59,-34.31,detected,0.831
 226,9.04,R5,,referee,-1.08,35.04,detected,0.495
-227,9.08,ball,,ball,12.9,-24.17,detected,0.574
+227,9.08,ball,,ball,12.67,-24.6,interpolated,
 227,9.08,A99,Away,goalkeeper,47.19,2.68,detected,0.811
 227,9.08,H51,Home,goalkeeper,-26.23,-0.62,detected,0.847
 227,9.08,A11,Away,player,15.9,11.62,detected,0.81
@@ -5929,7 +5986,7 @@ frame,time_s,track_id,team,role,x,y,source,confidence
 227,9.08,R1,,referee,14.72,2.04,detected,0.85
 227,9.08,R2,,referee,31.52,-34.32,detected,0.818
 227,9.08,R5,,referee,-1.09,35.08,detected,0.507
-228,9.12,ball,,ball,12.65,-24.8,detected,0.686
+228,9.12,ball,,ball,12.58,-24.91,manual,
 228,9.12,A99,Away,goalkeeper,47.06,2.66,detected,0.804
 228,9.12,H51,Home,goalkeeper,-26.26,-0.68,detected,0.833
 228,9.12,A11,Away,player,15.79,11.56,detected,0.76
@@ -5955,7 +6012,7 @@ frame,time_s,track_id,team,role,x,y,source,confidence
 228,9.12,R1,,referee,14.71,2.02,detected,0.862
 228,9.12,R2,,referee,31.45,-34.33,detected,0.833
 228,9.12,R5,,referee,-1.11,35.12,detected,0.493
-229,9.16,ball,,ball,12.48,-25.26,detected,0.796
+229,9.16,ball,,ball,12.54,-25.15,interpolated,
 229,9.16,A99,Away,goalkeeper,46.94,2.63,detected,0.814
 229,9.16,H51,Home,goalkeeper,-26.28,-0.75,detected,0.823
 229,9.16,A11,Away,player,15.67,11.49,detected,0.68
@@ -5981,7 +6038,7 @@ frame,time_s,track_id,team,role,x,y,source,confidence
 229,9.16,R1,,referee,14.7,2.01,detected,0.858
 229,9.16,R2,,referee,31.38,-34.34,detected,0.851
 229,9.16,R5,,referee,-1.14,35.14,detected,0.425
-230,9.2,ball,,ball,12.56,-25.27,detected,0.722
+230,9.2,ball,,ball,12.5,-25.4,interpolated,
 230,9.2,A99,Away,goalkeeper,46.81,2.61,detected,0.808
 230,9.2,H51,Home,goalkeeper,-26.29,-0.81,detected,0.852
 230,9.2,A11,Away,player,15.54,11.43,detected,0.721
@@ -6007,7 +6064,7 @@ frame,time_s,track_id,team,role,x,y,source,confidence
 230,9.2,R1,,referee,14.69,1.98,detected,0.85
 230,9.2,R2,,referee,31.31,-34.35,detected,0.855
 230,9.2,R5,,referee,-1.17,35.16,detected,0.426
-231,9.24,ball,,ball,12.62,-25.32,detected,0.745
+231,9.24,ball,,ball,12.46,-25.65,interpolated,
 231,9.24,A99,Away,goalkeeper,46.67,2.6,detected,0.806
 231,9.24,H51,Home,goalkeeper,-26.31,-0.87,detected,0.835
 231,9.24,A11,Away,player,15.42,11.38,detected,0.764
@@ -6033,7 +6090,7 @@ frame,time_s,track_id,team,role,x,y,source,confidence
 231,9.24,R1,,referee,14.67,1.95,detected,0.851
 231,9.24,R2,,referee,31.24,-34.35,detected,0.863
 231,9.24,R5,,referee,-1.2,35.17,detected,0.414
-232,9.28,ball,,ball,12.63,-25.46,detected,0.657
+232,9.28,ball,,ball,12.42,-25.89,manual,
 232,9.28,A99,Away,goalkeeper,46.53,2.58,detected,0.822
 232,9.28,H51,Home,goalkeeper,-26.34,-0.94,detected,0.865
 232,9.28,A11,Away,player,15.29,11.32,detected,0.773
@@ -10899,7 +10956,7 @@ frame,time_s,track_id,team,role,x,y,source,confidence
 417,16.68,H27,Home,player,-6.53,12.64,detected,0.799
 417,16.68,H36,Home,player,-1.79,-25.55,detected,0.899
 417,16.68,H49,Home,player,-18.69,-1.22,detected,0.82
-417,16.68,H7,Home,player,4.38,-9.03,detected,0.842
+417,16.68,H7,Home,player,4.38,-9.06,detected,0.842
 417,16.68,H9,Home,player,12.56,-7.98,detected,0.894
 417,16.68,R1,,referee,0.01,-3.25,detected,0.827
 417,16.68,R2,,referee,15.78,-34.18,detected,0.86
@@ -10925,7 +10982,7 @@ frame,time_s,track_id,team,role,x,y,source,confidence
 418,16.72,H27,Home,player,-6.62,12.61,detected,0.822
 418,16.72,H36,Home,player,-1.72,-25.51,detected,0.905
 418,16.72,H49,Home,player,-18.72,-1.31,detected,0.822
-418,16.72,H7,Home,player,4.33,-9.22,detected,0.851
+418,16.72,H7,Home,player,4.32,-9.26,detected,0.851
 418,16.72,H9,Home,player,12.45,-7.96,detected,0.877
 418,16.72,R1,,referee,0.02,-3.21,detected,0.831
 418,16.72,R2,,referee,15.74,-34.18,detected,0.867
@@ -10951,7 +11008,7 @@ frame,time_s,track_id,team,role,x,y,source,confidence
 419,16.76,H27,Home,player,-6.71,12.56,detected,0.83
 419,16.76,H36,Home,player,-1.63,-25.46,detected,0.913
 419,16.76,H49,Home,player,-18.74,-1.4,detected,0.846
-419,16.76,H7,Home,player,4.27,-9.42,detected,0.83
+419,16.76,H7,Home,player,4.27,-9.46,detected,0.83
 419,16.76,H9,Home,player,12.34,-7.94,detected,0.866
 419,16.76,R1,,referee,0.03,-3.18,detected,0.832
 419,16.76,R2,,referee,15.7,-34.19,detected,0.883
@@ -10977,7 +11034,7 @@ frame,time_s,track_id,team,role,x,y,source,confidence
 420,16.8,H27,Home,player,-6.8,12.48,detected,0.827
 420,16.8,H36,Home,player,-1.54,-25.41,detected,0.919
 420,16.8,H49,Home,player,-18.76,-1.49,detected,0.846
-420,16.8,H7,Home,player,4.22,-9.61,detected,0.818
+420,16.8,H7,Home,player,4.21,-9.68,detected,0.818
 420,16.8,H9,Home,player,12.24,-7.92,detected,0.833
 420,16.8,R1,,referee,0.04,-3.16,detected,0.823
 420,16.8,R2,,referee,15.66,-34.19,detected,0.883
@@ -11003,7 +11060,7 @@ frame,time_s,track_id,team,role,x,y,source,confidence
 421,16.84,H27,Home,player,-6.87,12.41,detected,0.821
 421,16.84,H36,Home,player,-1.45,-25.36,detected,0.912
 421,16.84,H49,Home,player,-18.77,-1.59,detected,0.862
-421,16.84,H7,Home,player,4.16,-9.81,detected,0.793
+421,16.84,H7,Home,player,4.14,-9.91,detected,0.793
 421,16.84,H9,Home,player,12.13,-7.93,detected,0.827
 421,16.84,R1,,referee,0.05,-3.13,detected,0.825
 421,16.84,R2,,referee,15.62,-34.2,detected,0.889
@@ -11029,7 +11086,7 @@ frame,time_s,track_id,team,role,x,y,source,confidence
 422,16.88,H27,Home,player,-6.95,12.34,detected,0.807
 422,16.88,H36,Home,player,-1.36,-25.32,detected,0.908
 422,16.88,H49,Home,player,-18.78,-1.72,detected,0.871
-422,16.88,H7,Home,player,4.11,-9.95,detected,0.782
+422,16.88,H7,Home,player,4.08,-10.12,detected,0.782
 422,16.88,H9,Home,player,12.01,-7.94,detected,0.828
 422,16.88,R1,,referee,0.06,-3.11,detected,0.821
 422,16.88,R2,,referee,15.56,-34.21,detected,0.88
@@ -11055,7 +11112,7 @@ frame,time_s,track_id,team,role,x,y,source,confidence
 423,16.92,H27,Home,player,-7.02,12.27,detected,0.813
 423,16.92,H36,Home,player,-1.27,-25.27,detected,0.9
 423,16.92,H49,Home,player,-18.79,-1.88,detected,0.853
-423,16.92,H7,Home,player,4.06,-10.12,detected,0.735
+423,16.92,H7,Home,player,4.03,-10.29,detected,0.735
 423,16.92,H9,Home,player,11.89,-7.95,detected,0.886
 423,16.92,R1,,referee,0.07,-3.08,detected,0.827
 423,16.92,R2,,referee,15.5,-34.22,detected,0.881
@@ -11081,7 +11138,7 @@ frame,time_s,track_id,team,role,x,y,source,confidence
 424,16.96,H27,Home,player,-7.08,12.2,detected,0.816
 424,16.96,H36,Home,player,-1.17,-25.24,detected,0.902
 424,16.96,H49,Home,player,-18.8,-2.05,detected,0.841
-424,16.96,H7,Home,player,4.01,-10.36,detected,0.698
+424,16.96,H7,Home,player,3.98,-10.53,detected,0.698
 424,16.96,H9,Home,player,11.76,-7.96,detected,0.898
 424,16.96,R1,,referee,0.08,-3.06,detected,0.828
 424,16.96,R2,,referee,15.44,-34.23,detected,0.883
@@ -11107,7 +11164,7 @@ frame,time_s,track_id,team,role,x,y,source,confidence
 425,17.0,H27,Home,player,-7.14,12.13,detected,0.816
 425,17.0,H36,Home,player,-1.08,-25.2,detected,0.901
 425,17.0,H49,Home,player,-18.82,-2.2,detected,0.852
-425,17.0,H7,Home,player,3.96,-10.6,detected,0.674
+425,17.0,H7,Home,player,3.93,-10.77,detected,0.674
 425,17.0,H9,Home,player,11.64,-7.98,detected,0.877
 425,17.0,R1,,referee,0.08,-3.04,detected,0.826
 425,17.0,R2,,referee,15.39,-34.24,detected,0.883
@@ -11133,7 +11190,7 @@ frame,time_s,track_id,team,role,x,y,source,confidence
 426,17.04,H27,Home,player,-7.2,12.06,detected,0.83
 426,17.04,H36,Home,player,-0.98,-25.16,detected,0.886
 426,17.04,H49,Home,player,-18.83,-2.32,detected,0.863
-426,17.04,H7,Home,player,3.91,-10.84,detected,0.761
+426,17.04,H7,Home,player,3.88,-10.99,detected,0.761
 426,17.04,H9,Home,player,11.51,-7.99,detected,0.898
 426,17.04,R1,,referee,0.09,-3.02,detected,0.823
 426,17.04,R2,,referee,15.34,-34.25,detected,0.898
@@ -11159,7 +11216,7 @@ frame,time_s,track_id,team,role,x,y,source,confidence
 427,17.08,H27,Home,player,-7.25,11.99,detected,0.829
 427,17.08,H36,Home,player,-0.89,-25.13,detected,0.88
 427,17.08,H49,Home,player,-18.86,-2.44,detected,0.869
-427,17.08,H7,Home,player,3.86,-11.06,detected,0.793
+427,17.08,H7,Home,player,3.84,-11.19,detected,0.793
 427,17.08,H9,Home,player,11.4,-8.01,detected,0.87
 427,17.08,R1,,referee,0.09,-3.01,detected,0.816
 427,17.08,R2,,referee,15.29,-34.25,detected,0.909
@@ -11185,7 +11242,7 @@ frame,time_s,track_id,team,role,x,y,source,confidence
 428,17.12,H27,Home,player,-7.3,11.93,detected,0.81
 428,17.12,H36,Home,player,-0.79,-25.1,detected,0.886
 428,17.12,H49,Home,player,-18.88,-2.55,detected,0.838
-428,17.12,H7,Home,player,3.81,-11.28,detected,0.815
+428,17.12,H7,Home,player,3.79,-11.41,detected,0.815
 428,17.12,H9,Home,player,11.28,-8.02,detected,0.874
 428,17.12,R1,,referee,0.09,-3.0,detected,0.814
 428,17.12,R2,,referee,15.25,-34.26,detected,0.917
@@ -11211,7 +11268,7 @@ frame,time_s,track_id,team,role,x,y,source,confidence
 429,17.16,H27,Home,player,-7.35,11.88,detected,0.819
 429,17.16,H36,Home,player,-0.71,-25.08,detected,0.892
 429,17.16,H49,Home,player,-18.92,-2.7,detected,0.789
-429,17.16,H7,Home,player,3.75,-11.56,detected,0.832
+429,17.16,H7,Home,player,3.73,-11.66,detected,0.832
 429,17.16,H9,Home,player,11.17,-8.03,detected,0.857
 429,17.16,R1,,referee,0.09,-3.0,detected,0.814
 429,17.16,R2,,referee,15.2,-34.26,detected,0.909
@@ -11237,7 +11294,7 @@ frame,time_s,track_id,team,role,x,y,source,confidence
 430,17.2,H27,Home,player,-7.4,11.84,detected,0.809
 430,17.2,H36,Home,player,-0.63,-25.07,detected,0.895
 430,17.2,H49,Home,player,-18.95,-2.83,detected,0.797
-430,17.2,H7,Home,player,3.68,-11.85,detected,0.844
+430,17.2,H7,Home,player,3.67,-11.92,detected,0.844
 430,17.2,H9,Home,player,11.05,-8.03,detected,0.826
 430,17.2,R1,,referee,0.09,-3.0,detected,0.819
 430,17.2,R2,,referee,15.15,-34.26,detected,0.879
@@ -11497,7 +11554,7 @@ frame,time_s,track_id,team,role,x,y,source,confidence
 440,17.6,H27,Home,player,-7.77,11.36,detected,0.785
 440,17.6,H36,Home,player,-0.25,-24.94,detected,0.894
 440,17.6,H49,Home,player,-19.43,-3.95,detected,0.708
-440,17.6,H7,Home,player,2.99,-13.62,detected,0.871
+440,17.6,H7,Home,player,2.99,-13.65,detected,0.871
 440,17.6,H9,Home,player,10.08,-7.85,detected,0.848
 440,17.6,R1,,referee,0.07,-3.01,detected,0.829
 440,17.6,R2,,referee,14.62,-34.2,detected,0.917
@@ -11523,7 +11580,7 @@ frame,time_s,track_id,team,role,x,y,source,confidence
 441,17.64,H27,Home,player,-7.8,11.35,detected,0.787
 441,17.64,H36,Home,player,-0.24,-24.93,detected,0.899
 441,17.64,H49,Home,player,-19.43,-4.29,detected,0.685
-441,17.64,H7,Home,player,2.88,-13.71,detected,0.865
+441,17.64,H7,Home,player,2.88,-13.76,detected,0.865
 441,17.64,H9,Home,player,9.96,-7.86,detected,0.87
 441,17.64,R1,,referee,0.06,-3.02,detected,0.832
 441,17.64,R2,,referee,14.57,-34.19,detected,0.913
@@ -11549,7 +11606,7 @@ frame,time_s,track_id,team,role,x,y,source,confidence
 442,17.68,H27,Home,player,-7.83,11.34,detected,0.812
 442,17.68,H36,Home,player,-0.22,-24.93,detected,0.894
 442,17.68,H49,Home,player,-19.41,-4.63,detected,0.721
-442,17.68,H7,Home,player,2.76,-13.82,detected,0.838
+442,17.68,H7,Home,player,2.76,-13.86,detected,0.838
 442,17.68,H9,Home,player,9.86,-7.87,detected,0.878
 442,17.68,R1,,referee,0.05,-3.03,detected,0.834
 442,17.68,R2,,referee,14.54,-34.19,detected,0.907
@@ -11574,8 +11631,8 @@ frame,time_s,track_id,team,role,x,y,source,confidence
 443,17.72,H21,Home,player,-14.89,-27.14,detected,0.86
 443,17.72,H27,Home,player,-7.87,11.32,detected,0.827
 443,17.72,H36,Home,player,-0.21,-24.92,detected,0.907
-443,17.72,H49,Home,player,-19.39,-4.97,detected,0.739
-443,17.72,H7,Home,player,2.63,-13.93,detected,0.709
+443,17.72,H49,Home,player,-19.39,-4.98,detected,0.739
+443,17.72,H7,Home,player,2.63,-13.98,detected,0.709
 443,17.72,H9,Home,player,9.75,-7.88,detected,0.886
 443,17.72,R1,,referee,0.04,-3.03,detected,0.839
 443,17.72,R2,,referee,14.51,-34.18,detected,0.894
@@ -11600,8 +11657,8 @@ frame,time_s,track_id,team,role,x,y,source,confidence
 444,17.76,H21,Home,player,-14.9,-27.2,detected,0.863
 444,17.76,H27,Home,player,-7.91,11.28,detected,0.831
 444,17.76,H36,Home,player,-0.21,-24.92,detected,0.911
-444,17.76,H49,Home,player,-19.37,-5.31,detected,0.703
-444,17.76,H7,Home,player,2.51,-14.04,detected,0.723
+444,17.76,H49,Home,player,-19.37,-5.32,detected,0.703
+444,17.76,H7,Home,player,2.48,-14.12,detected,0.723
 444,17.76,H9,Home,player,9.64,-7.9,detected,0.889
 444,17.76,R1,,referee,0.03,-3.04,detected,0.845
 444,17.76,R2,,referee,14.49,-34.18,detected,0.891
@@ -11626,8 +11683,8 @@ frame,time_s,track_id,team,role,x,y,source,confidence
 445,17.8,H21,Home,player,-14.9,-27.27,detected,0.85
 445,17.8,H27,Home,player,-7.94,11.24,detected,0.833
 445,17.8,H36,Home,player,-0.2,-24.93,detected,0.911
-445,17.8,H49,Home,player,-19.35,-5.65,detected,0.797
-445,17.8,H7,Home,player,2.36,-14.16,detected,0.734
+445,17.8,H49,Home,player,-19.35,-5.67,detected,0.797
+445,17.8,H7,Home,player,2.33,-14.25,detected,0.734
 445,17.8,H9,Home,player,9.53,-7.92,detected,0.884
 445,17.8,R1,,referee,0.02,-3.04,detected,0.848
 445,17.8,R2,,referee,14.47,-34.18,detected,0.882
@@ -11652,8 +11709,8 @@ frame,time_s,track_id,team,role,x,y,source,confidence
 446,17.84,H21,Home,player,-14.9,-27.33,detected,0.854
 446,17.84,H27,Home,player,-7.97,11.19,detected,0.822
 446,17.84,H36,Home,player,-0.2,-24.93,detected,0.901
-446,17.84,H49,Home,player,-19.34,-5.94,detected,0.785
-446,17.84,H7,Home,player,2.2,-14.3,detected,0.591
+446,17.84,H49,Home,player,-19.33,-5.96,detected,0.785
+446,17.84,H7,Home,player,2.17,-14.39,detected,0.591
 446,17.84,H9,Home,player,9.43,-7.94,detected,0.877
 446,17.84,R1,,referee,0.01,-3.03,detected,0.845
 446,17.84,R2,,referee,14.44,-34.17,detected,0.873
@@ -11678,8 +11735,8 @@ frame,time_s,track_id,team,role,x,y,source,confidence
 447,17.88,H21,Home,player,-14.9,-27.4,detected,0.857
 447,17.88,H27,Home,player,-7.99,11.14,detected,0.821
 447,17.88,H36,Home,player,-0.21,-24.94,detected,0.898
-447,17.88,H49,Home,player,-19.33,-6.11,detected,0.768
-447,17.88,H7,Home,player,2.04,-14.44,detected,0.34
+447,17.88,H49,Home,player,-19.31,-6.15,detected,0.768
+447,17.88,H7,Home,player,2.01,-14.53,detected,0.34
 447,17.88,H9,Home,player,9.33,-7.94,detected,0.855
 447,17.88,R1,,referee,-0.0,-3.02,detected,0.852
 447,17.88,R2,,referee,14.41,-34.17,detected,0.855
@@ -11704,8 +11761,8 @@ frame,time_s,track_id,team,role,x,y,source,confidence
 448,17.92,H21,Home,player,-14.9,-27.46,detected,0.858
 448,17.92,H27,Home,player,-8.01,11.09,detected,0.835
 448,17.92,H36,Home,player,-0.22,-24.95,detected,0.902
-448,17.92,H49,Home,player,-19.32,-6.24,detected,0.737
-448,17.92,H7,Home,player,1.89,-14.57,detected,0.669
+448,17.92,H49,Home,player,-19.29,-6.28,detected,0.737
+448,17.92,H7,Home,player,1.86,-14.66,detected,0.669
 448,17.92,H9,Home,player,9.22,-7.95,detected,0.843
 448,17.92,R1,,referee,-0.02,-3.01,detected,0.848
 448,17.92,R2,,referee,14.38,-34.17,detected,0.87
@@ -11730,8 +11787,8 @@ frame,time_s,track_id,team,role,x,y,source,confidence
 449,17.96,H21,Home,player,-14.9,-27.51,detected,0.86
 449,17.96,H27,Home,player,-8.03,11.04,detected,0.835
 449,17.96,H36,Home,player,-0.23,-24.97,detected,0.897
-449,17.96,H49,Home,player,-19.33,-6.25,detected,0.756
-449,17.96,H7,Home,player,1.74,-14.71,detected,0.778
+449,17.96,H49,Home,player,-19.29,-6.3,detected,0.756
+449,17.96,H7,Home,player,1.71,-14.77,detected,0.778
 449,17.96,H9,Home,player,9.12,-7.94,detected,0.826
 449,17.96,R1,,referee,-0.04,-3.0,detected,0.844
 449,17.96,R2,,referee,14.34,-34.17,detected,0.864
@@ -11756,8 +11813,8 @@ frame,time_s,track_id,team,role,x,y,source,confidence
 450,18.0,H21,Home,player,-14.9,-27.55,detected,0.843
 450,18.0,H27,Home,player,-8.05,10.97,detected,0.832
 450,18.0,H36,Home,player,-0.26,-24.99,detected,0.893
-450,18.0,H49,Home,player,-19.33,-6.23,detected,0.741
-450,18.0,H7,Home,player,1.6,-14.82,detected,0.826
+450,18.0,H49,Home,player,-19.27,-6.29,detected,0.741
+450,18.0,H7,Home,player,1.58,-14.86,detected,0.826
 450,18.0,H9,Home,player,9.02,-7.92,detected,0.848
 450,18.0,R1,,referee,-0.06,-2.98,detected,0.832
 450,18.0,R2,,referee,14.31,-34.17,detected,0.876
@@ -11782,8 +11839,8 @@ frame,time_s,track_id,team,role,x,y,source,confidence
 451,18.04,H21,Home,player,-14.9,-27.59,detected,0.833
 451,18.04,H27,Home,player,-8.08,10.9,detected,0.832
 451,18.04,H36,Home,player,-0.29,-25.01,detected,0.895
-451,18.04,H49,Home,player,-19.31,-6.22,detected,0.427
-451,18.04,H7,Home,player,1.47,-14.91,detected,0.769
+451,18.04,H49,Home,player,-19.23,-6.31,detected,0.427
+451,18.04,H7,Home,player,1.44,-14.95,detected,0.769
 451,18.04,H9,Home,player,8.93,-7.89,detected,0.858
 451,18.04,R1,,referee,-0.08,-2.97,detected,0.826
 451,18.04,R2,,referee,14.26,-34.17,detected,0.889
@@ -11808,8 +11865,8 @@ frame,time_s,track_id,team,role,x,y,source,confidence
 452,18.08,H21,Home,player,-14.9,-27.63,detected,0.854
 452,18.08,H27,Home,player,-8.11,10.84,detected,0.838
 452,18.08,H36,Home,player,-0.33,-25.03,detected,0.906
-452,18.08,H49,Home,player,-19.29,-6.2,detected,0.579
-452,18.08,H7,Home,player,1.33,-15.01,detected,0.811
+452,18.08,H49,Home,player,-19.21,-6.29,detected,0.579
+452,18.08,H7,Home,player,1.3,-15.04,detected,0.811
 452,18.08,H9,Home,player,8.84,-7.85,detected,0.839
 452,18.08,R1,,referee,-0.1,-2.96,detected,0.817
 452,18.08,R2,,referee,14.22,-34.17,detected,0.884
@@ -11834,7 +11891,7 @@ frame,time_s,track_id,team,role,x,y,source,confidence
 453,18.12,H21,Home,player,-14.9,-27.65,detected,0.864
 453,18.12,H27,Home,player,-8.13,10.78,detected,0.839
 453,18.12,H36,Home,player,-0.39,-25.05,detected,0.901
-453,18.12,H49,Home,player,-19.25,-6.2,detected,0.63
+453,18.12,H49,Home,player,-19.17,-6.29,detected,0.63
 453,18.12,H7,Home,player,1.18,-15.09,detected,0.811
 453,18.12,H9,Home,player,8.76,-7.82,detected,0.849
 453,18.12,R1,,referee,-0.12,-2.96,detected,0.815
@@ -11860,7 +11917,7 @@ frame,time_s,track_id,team,role,x,y,source,confidence
 454,18.16,H21,Home,player,-14.9,-27.67,detected,0.854
 454,18.16,H27,Home,player,-8.16,10.73,detected,0.815
 454,18.16,H36,Home,player,-0.46,-25.07,detected,0.905
-454,18.16,H49,Home,player,-19.2,-6.21,detected,0.646
+454,18.16,H49,Home,player,-19.12,-6.29,detected,0.646
 454,18.16,H7,Home,player,1.06,-15.14,detected,0.83
 454,18.16,H9,Home,player,8.67,-7.78,detected,0.87
 454,18.16,R1,,referee,-0.14,-2.98,detected,0.825
@@ -11886,7 +11943,7 @@ frame,time_s,track_id,team,role,x,y,source,confidence
 455,18.2,H21,Home,player,-14.9,-27.71,detected,0.857
 455,18.2,H27,Home,player,-8.18,10.68,detected,0.812
 455,18.2,H36,Home,player,-0.53,-25.09,detected,0.893
-455,18.2,H49,Home,player,-19.14,-6.25,detected,0.738
+455,18.2,H49,Home,player,-19.07,-6.32,detected,0.738
 455,18.2,H7,Home,player,0.94,-15.18,detected,0.836
 455,18.2,H9,Home,player,8.58,-7.74,detected,0.866
 455,18.2,R1,,referee,-0.16,-3.03,detected,0.832
@@ -11912,7 +11969,7 @@ frame,time_s,track_id,team,role,x,y,source,confidence
 456,18.24,H21,Home,player,-14.88,-27.78,detected,0.867
 456,18.24,H27,Home,player,-8.21,10.61,detected,0.816
 456,18.24,H36,Home,player,-0.61,-25.11,detected,0.875
-456,18.24,H49,Home,player,-19.07,-6.29,detected,0.778
+456,18.24,H49,Home,player,-19.01,-6.35,detected,0.778
 456,18.24,H7,Home,player,0.82,-15.22,detected,0.846
 456,18.24,H9,Home,player,8.5,-7.7,detected,0.876
 456,18.24,R1,,referee,-0.18,-3.08,detected,0.827
@@ -11938,7 +11995,7 @@ frame,time_s,track_id,team,role,x,y,source,confidence
 457,18.28,H21,Home,player,-14.85,-27.87,detected,0.857
 457,18.28,H27,Home,player,-8.23,10.53,detected,0.83
 457,18.28,H36,Home,player,-0.7,-25.12,detected,0.892
-457,18.28,H49,Home,player,-19.0,-6.34,detected,0.793
+457,18.28,H49,Home,player,-18.95,-6.4,detected,0.793
 457,18.28,H7,Home,player,0.69,-15.28,detected,0.848
 457,18.28,H9,Home,player,8.42,-7.66,detected,0.822
 457,18.28,R1,,referee,-0.2,-3.14,detected,0.815
@@ -11964,7 +12021,7 @@ frame,time_s,track_id,team,role,x,y,source,confidence
 458,18.32,H21,Home,player,-14.81,-27.98,detected,0.867
 458,18.32,H27,Home,player,-8.25,10.44,detected,0.827
 458,18.32,H36,Home,player,-0.78,-25.12,detected,0.891
-458,18.32,H49,Home,player,-18.92,-6.4,detected,0.731
+458,18.32,H49,Home,player,-18.87,-6.45,detected,0.731
 458,18.32,H7,Home,player,0.56,-15.35,detected,0.868
 458,18.32,H9,Home,player,8.32,-7.62,detected,0.834
 458,18.32,R1,,referee,-0.22,-3.2,detected,0.79
@@ -11990,7 +12047,7 @@ frame,time_s,track_id,team,role,x,y,source,confidence
 459,18.36,H21,Home,player,-14.76,-28.09,detected,0.873
 459,18.36,H27,Home,player,-8.27,10.36,detected,0.829
 459,18.36,H36,Home,player,-0.86,-25.13,detected,0.909
-459,18.36,H49,Home,player,-18.81,-6.45,detected,0.407
+459,18.36,H49,Home,player,-18.79,-6.5,detected,0.407
 459,18.36,H7,Home,player,0.42,-15.41,detected,0.86
 459,18.36,H9,Home,player,8.23,-7.6,detected,0.842
 459,18.36,R1,,referee,-0.23,-3.26,detected,0.792
@@ -12871,7 +12928,7 @@ frame,time_s,track_id,team,role,x,y,source,confidence
 493,19.72,H15,Home,player,-21.02,-14.49,detected,0.827
 493,19.72,H16,Home,player,-10.66,-13.27,detected,0.876
 493,19.72,H18,Home,player,-10.19,-23.56,detected,0.901
-493,19.72,H21,Home,player,-13.74,-29.05,detected,0.87
+493,19.72,H21,Home,player,-13.73,-29.05,detected,0.87
 493,19.72,H27,Home,player,-9.24,8.92,detected,0.842
 493,19.72,H36,Home,player,-3.55,-28.41,detected,0.884
 493,19.72,H49,Home,player,-18.3,-6.84,detected,0.873
@@ -12897,7 +12954,7 @@ frame,time_s,track_id,team,role,x,y,source,confidence
 494,19.76,H15,Home,player,-21.19,-14.54,detected,0.823
 494,19.76,H16,Home,player,-10.68,-13.33,detected,0.872
 494,19.76,H18,Home,player,-10.25,-23.56,detected,0.881
-494,19.76,H21,Home,player,-13.72,-29.02,detected,0.843
+494,19.76,H21,Home,player,-13.7,-29.02,detected,0.843
 494,19.76,H27,Home,player,-9.23,8.87,detected,0.85
 494,19.76,H36,Home,player,-3.59,-28.54,detected,0.888
 494,19.76,H49,Home,player,-18.31,-6.81,detected,0.87
@@ -12923,7 +12980,7 @@ frame,time_s,track_id,team,role,x,y,source,confidence
 495,19.8,H15,Home,player,-21.38,-14.6,detected,0.846
 495,19.8,H16,Home,player,-10.7,-13.39,detected,0.877
 495,19.8,H18,Home,player,-10.31,-23.55,detected,0.882
-495,19.8,H21,Home,player,-13.71,-28.98,detected,0.879
+495,19.8,H21,Home,player,-13.67,-29.0,detected,0.879
 495,19.8,H27,Home,player,-9.22,8.82,detected,0.845
 495,19.8,H36,Home,player,-3.62,-28.71,detected,0.891
 495,19.8,H49,Home,player,-18.33,-6.78,detected,0.875
@@ -12949,7 +13006,7 @@ frame,time_s,track_id,team,role,x,y,source,confidence
 496,19.84,H15,Home,player,-21.57,-14.66,detected,0.835
 496,19.84,H16,Home,player,-10.73,-13.44,detected,0.869
 496,19.84,H18,Home,player,-10.37,-23.55,detected,0.904
-496,19.84,H21,Home,player,-13.69,-28.97,detected,0.882
+496,19.84,H21,Home,player,-13.64,-28.99,detected,0.882
 496,19.84,H27,Home,player,-9.2,8.8,detected,0.841
 496,19.84,H36,Home,player,-3.65,-28.87,detected,0.869
 496,19.84,H49,Home,player,-18.34,-6.75,detected,0.877
@@ -12975,7 +13032,7 @@ frame,time_s,track_id,team,role,x,y,source,confidence
 497,19.88,H15,Home,player,-21.76,-14.72,detected,0.857
 497,19.88,H16,Home,player,-10.75,-13.48,detected,0.859
 497,19.88,H18,Home,player,-10.44,-23.56,detected,0.902
-497,19.88,H21,Home,player,-13.67,-28.96,detected,0.845
+497,19.88,H21,Home,player,-13.61,-28.98,detected,0.845
 497,19.88,H27,Home,player,-9.18,8.78,detected,0.844
 497,19.88,H36,Home,player,-3.69,-29.01,detected,0.87
 497,19.88,H49,Home,player,-18.35,-6.72,detected,0.864
@@ -13001,7 +13058,7 @@ frame,time_s,track_id,team,role,x,y,source,confidence
 498,19.92,H15,Home,player,-21.93,-14.78,detected,0.837
 498,19.92,H16,Home,player,-10.78,-13.52,detected,0.86
 498,19.92,H18,Home,player,-10.49,-23.57,detected,0.912
-498,19.92,H21,Home,player,-13.65,-28.96,detected,0.823
+498,19.92,H21,Home,player,-13.59,-29.0,detected,0.823
 498,19.92,H27,Home,player,-9.16,8.75,detected,0.836
 498,19.92,H36,Home,player,-3.73,-29.15,detected,0.905
 498,19.92,H49,Home,player,-18.37,-6.7,detected,0.877
@@ -13027,7 +13084,7 @@ frame,time_s,track_id,team,role,x,y,source,confidence
 499,19.96,H15,Home,player,-22.09,-14.86,detected,0.819
 499,19.96,H16,Home,player,-10.81,-13.54,detected,0.855
 499,19.96,H18,Home,player,-10.55,-23.58,detected,0.916
-499,19.96,H21,Home,player,-13.64,-28.97,detected,0.795
+499,19.96,H21,Home,player,-13.58,-29.02,detected,0.795
 499,19.96,H27,Home,player,-9.14,8.73,detected,0.836
 499,19.96,H36,Home,player,-3.77,-29.27,detected,0.909
 499,19.96,H49,Home,player,-18.39,-6.67,detected,0.877
@@ -13053,7 +13110,7 @@ frame,time_s,track_id,team,role,x,y,source,confidence
 500,20.0,H15,Home,player,-22.25,-14.93,detected,0.805
 500,20.0,H16,Home,player,-10.84,-13.57,detected,0.848
 500,20.0,H18,Home,player,-10.59,-23.6,detected,0.878
-500,20.0,H21,Home,player,-13.63,-28.97,detected,0.78
+500,20.0,H21,Home,player,-13.57,-29.04,detected,0.78
 500,20.0,H27,Home,player,-9.11,8.72,detected,0.813
 500,20.0,H36,Home,player,-3.81,-29.38,detected,0.896
 500,20.0,H49,Home,player,-18.41,-6.66,detected,0.887
@@ -13079,7 +13136,7 @@ frame,time_s,track_id,team,role,x,y,source,confidence
 501,20.04,H15,Home,player,-22.43,-14.99,detected,0.854
 501,20.04,H16,Home,player,-10.87,-13.6,detected,0.868
 501,20.04,H18,Home,player,-10.63,-23.61,detected,0.894
-501,20.04,H21,Home,player,-13.64,-28.98,detected,0.45
+501,20.04,H21,Home,player,-13.57,-29.06,detected,0.45
 501,20.04,H27,Home,player,-9.07,8.71,detected,0.777
 501,20.04,H36,Home,player,-3.84,-29.49,detected,0.911
 501,20.04,H49,Home,player,-18.43,-6.65,detected,0.888
@@ -13105,7 +13162,7 @@ frame,time_s,track_id,team,role,x,y,source,confidence
 502,20.08,H15,Home,player,-22.61,-15.05,detected,0.869
 502,20.08,H16,Home,player,-10.89,-13.64,detected,0.871
 502,20.08,H18,Home,player,-10.68,-23.64,detected,0.893
-502,20.08,H21,Home,player,-13.64,-29.0,detected,0.762
+502,20.08,H21,Home,player,-13.58,-29.08,detected,0.762
 502,20.08,H27,Home,player,-9.03,8.7,detected,0.785
 502,20.08,H36,Home,player,-3.88,-29.6,detected,0.895
 502,20.08,H49,Home,player,-18.45,-6.64,detected,0.887
@@ -13124,14 +13181,14 @@ frame,time_s,track_id,team,role,x,y,source,confidence
 503,20.12,A29,Away,player,14.4,-12.96,detected,0.915
 503,20.12,A40,Away,player,-11.57,-17.04,detected,0.855
 503,20.12,A47,Away,player,-18.3,-15.09,detected,0.819
-503,20.12,A50,Away,player,-10.98,23.79,detected,0.446
+503,20.12,A50,Away,player,-10.95,23.66,detected,0.446
 503,20.12,A6,Away,player,8.12,-27.46,detected,0.881
 503,20.12,A8,Away,player,-0.42,-17.53,detected,0.812
 503,20.12,H12,Home,player,-19.33,4.53,detected,0.762
 503,20.12,H15,Home,player,-22.81,-15.11,detected,0.872
 503,20.12,H16,Home,player,-10.91,-13.68,detected,0.872
 503,20.12,H18,Home,player,-10.71,-23.68,detected,0.891
-503,20.12,H21,Home,player,-13.64,-29.03,detected,0.792
+503,20.12,H21,Home,player,-13.59,-29.1,detected,0.792
 503,20.12,H27,Home,player,-8.99,8.69,detected,0.793
 503,20.12,H36,Home,player,-3.91,-29.72,detected,0.902
 503,20.12,H49,Home,player,-18.48,-6.63,detected,0.884
@@ -13150,14 +13207,14 @@ frame,time_s,track_id,team,role,x,y,source,confidence
 504,20.16,A29,Away,player,14.26,-12.89,detected,0.918
 504,20.16,A40,Away,player,-11.55,-17.24,detected,0.851
 504,20.16,A47,Away,player,-18.32,-15.02,detected,0.836
-504,20.16,A50,Away,player,-10.84,23.54,detected,0.206
+504,20.16,A50,Away,player,-10.75,23.25,detected,0.206
 504,20.16,A6,Away,player,8.12,-27.46,detected,0.882
 504,20.16,A8,Away,player,-0.49,-17.53,detected,0.875
 504,20.16,H12,Home,player,-19.32,4.57,detected,0.777
 504,20.16,H15,Home,player,-23.0,-15.17,detected,0.867
 504,20.16,H16,Home,player,-10.93,-13.74,detected,0.872
 504,20.16,H18,Home,player,-10.75,-23.73,detected,0.893
-504,20.16,H21,Home,player,-13.64,-29.06,detected,0.803
+504,20.16,H21,Home,player,-13.61,-29.13,detected,0.803
 504,20.16,H27,Home,player,-8.95,8.67,detected,0.751
 504,20.16,H36,Home,player,-3.94,-29.82,detected,0.887
 504,20.16,H49,Home,player,-18.51,-6.62,detected,0.871
@@ -13176,14 +13233,14 @@ frame,time_s,track_id,team,role,x,y,source,confidence
 505,20.2,A29,Away,player,14.13,-12.83,detected,0.932
 505,20.2,A40,Away,player,-11.54,-17.48,detected,0.869
 505,20.2,A47,Away,player,-18.34,-14.97,detected,0.83
-505,20.2,A50,Away,player,-10.69,23.15,detected,0.19
+505,20.2,A50,Away,player,-10.56,22.77,detected,0.19
 505,20.2,A6,Away,player,8.11,-27.46,detected,0.882
 505,20.2,A8,Away,player,-0.56,-17.53,detected,0.864
 505,20.2,H12,Home,player,-19.3,4.62,detected,0.755
 505,20.2,H15,Home,player,-23.18,-15.22,detected,0.868
 505,20.2,H16,Home,player,-10.95,-13.8,detected,0.861
 505,20.2,H18,Home,player,-10.78,-23.77,detected,0.893
-505,20.2,H21,Home,player,-13.65,-29.08,detected,0.86
+505,20.2,H21,Home,player,-13.63,-29.15,detected,0.86
 505,20.2,H27,Home,player,-8.9,8.66,detected,0.75
 505,20.2,H36,Home,player,-3.98,-29.92,detected,0.894
 505,20.2,H49,Home,player,-18.54,-6.61,detected,0.852
@@ -13203,14 +13260,14 @@ frame,time_s,track_id,team,role,x,y,source,confidence
 506,20.24,A29,Away,player,14.01,-12.76,detected,0.932
 506,20.24,A40,Away,player,-11.54,-17.71,detected,0.844
 506,20.24,A47,Away,player,-18.36,-14.92,detected,0.815
-506,20.24,A50,Away,player,-10.52,22.69,detected,0.41
+506,20.24,A50,Away,player,-10.37,22.29,detected,0.41
 506,20.24,A6,Away,player,8.11,-27.46,detected,0.882
 506,20.24,A8,Away,player,-0.63,-17.53,detected,0.886
 506,20.24,H12,Home,player,-19.3,4.67,detected,0.741
 506,20.24,H15,Home,player,-23.33,-15.28,detected,0.855
 506,20.24,H16,Home,player,-10.97,-13.85,detected,0.851
 506,20.24,H18,Home,player,-10.8,-23.8,detected,0.883
-506,20.24,H21,Home,player,-13.69,-29.11,detected,0.876
+506,20.24,H21,Home,player,-13.67,-29.17,detected,0.876
 506,20.24,H27,Home,player,-8.84,8.65,detected,0.741
 506,20.24,H36,Home,player,-4.01,-30.01,detected,0.9
 506,20.24,H49,Home,player,-18.57,-6.6,detected,0.841
@@ -13230,14 +13287,14 @@ frame,time_s,track_id,team,role,x,y,source,confidence
 507,20.28,A29,Away,player,13.87,-12.7,detected,0.911
 507,20.28,A40,Away,player,-11.53,-17.91,detected,0.849
 507,20.28,A47,Away,player,-18.38,-14.86,detected,0.816
-507,20.28,A50,Away,player,-10.34,22.36,detected,0.143
+507,20.28,A50,Away,player,-10.18,21.94,detected,0.143
 507,20.28,A6,Away,player,8.1,-27.45,detected,0.882
 507,20.28,A8,Away,player,-0.69,-17.53,detected,0.889
 507,20.28,H12,Home,player,-19.29,4.71,detected,0.735
 507,20.28,H15,Home,player,-23.49,-15.33,detected,0.814
 507,20.28,H16,Home,player,-11.0,-13.9,detected,0.85
 507,20.28,H18,Home,player,-10.82,-23.84,detected,0.863
-507,20.28,H21,Home,player,-13.72,-29.13,detected,0.883
+507,20.28,H21,Home,player,-13.72,-29.17,detected,0.883
 507,20.28,H27,Home,player,-8.79,8.63,detected,0.749
 507,20.28,H36,Home,player,-4.05,-30.09,detected,0.906
 507,20.28,H49,Home,player,-18.6,-6.59,detected,0.833
@@ -13257,14 +13314,14 @@ frame,time_s,track_id,team,role,x,y,source,confidence
 508,20.32,A29,Away,player,13.74,-12.64,detected,0.901
 508,20.32,A40,Away,player,-11.53,-18.09,detected,0.851
 508,20.32,A47,Away,player,-18.4,-14.8,detected,0.823
-508,20.32,A50,Away,player,-10.16,22.02,detected,0.253
+508,20.32,A50,Away,player,-10.0,21.6,detected,0.253
 508,20.32,A6,Away,player,8.1,-27.45,detected,0.885
 508,20.32,A8,Away,player,-0.73,-17.53,detected,0.883
 508,20.32,H12,Home,player,-19.29,4.76,detected,0.748
 508,20.32,H15,Home,player,-23.66,-15.37,detected,0.819
 508,20.32,H16,Home,player,-11.04,-13.94,detected,0.869
 508,20.32,H18,Home,player,-10.85,-23.87,detected,0.878
-508,20.32,H21,Home,player,-13.78,-29.13,detected,0.878
+508,20.32,H21,Home,player,-13.77,-29.17,detected,0.878
 508,20.32,H27,Home,player,-8.75,8.62,detected,0.749
 508,20.32,H36,Home,player,-4.09,-30.18,detected,0.917
 508,20.32,H49,Home,player,-18.63,-6.58,detected,0.842
@@ -13284,14 +13341,14 @@ frame,time_s,track_id,team,role,x,y,source,confidence
 509,20.36,A29,Away,player,13.61,-12.58,detected,0.853
 509,20.36,A40,Away,player,-11.55,-18.27,detected,0.857
 509,20.36,A47,Away,player,-18.41,-14.72,detected,0.839
-509,20.36,A50,Away,player,-9.99,21.68,detected,0.455
+509,20.36,A50,Away,player,-9.82,21.26,detected,0.455
 509,20.36,A6,Away,player,8.09,-27.45,detected,0.885
 509,20.36,A8,Away,player,-0.79,-17.53,detected,0.885
 509,20.36,H12,Home,player,-19.28,4.8,detected,0.757
 509,20.36,H15,Home,player,-23.85,-15.4,detected,0.874
 509,20.36,H16,Home,player,-11.09,-13.98,detected,0.882
 509,20.36,H18,Home,player,-10.88,-23.89,detected,0.893
-509,20.36,H21,Home,player,-13.86,-29.11,detected,0.896
+509,20.36,H21,Home,player,-13.86,-29.13,detected,0.896
 509,20.36,H27,Home,player,-8.7,8.6,detected,0.77
 509,20.36,H36,Home,player,-4.13,-30.26,detected,0.918
 509,20.36,H49,Home,player,-18.66,-6.57,detected,0.845
@@ -13311,7 +13368,7 @@ frame,time_s,track_id,team,role,x,y,source,confidence
 510,20.4,A29,Away,player,13.47,-12.53,detected,0.875
 510,20.4,A40,Away,player,-11.57,-18.44,detected,0.861
 510,20.4,A47,Away,player,-18.43,-14.6,detected,0.837
-510,20.4,A50,Away,player,-9.82,21.39,detected,0.569
+510,20.4,A50,Away,player,-9.65,20.97,detected,0.569
 510,20.4,A6,Away,player,8.08,-27.45,detected,0.884
 510,20.4,A8,Away,player,-0.83,-17.53,detected,0.869
 510,20.4,H12,Home,player,-19.28,4.85,detected,0.774
@@ -13338,7 +13395,7 @@ frame,time_s,track_id,team,role,x,y,source,confidence
 511,20.44,A29,Away,player,13.33,-12.49,detected,0.908
 511,20.44,A40,Away,player,-11.59,-18.67,detected,0.845
 511,20.44,A47,Away,player,-18.43,-14.48,detected,0.861
-511,20.44,A50,Away,player,-9.68,21.1,detected,0.601
+511,20.44,A50,Away,player,-9.52,20.67,detected,0.601
 511,20.44,A6,Away,player,8.08,-27.45,detected,0.884
 511,20.44,A8,Away,player,-0.88,-17.53,detected,0.874
 511,20.44,H12,Home,player,-19.27,4.88,detected,0.75
@@ -13365,7 +13422,7 @@ frame,time_s,track_id,team,role,x,y,source,confidence
 512,20.48,A29,Away,player,13.19,-12.44,detected,0.92
 512,20.48,A40,Away,player,-11.62,-18.93,detected,0.84
 512,20.48,A47,Away,player,-18.44,-14.37,detected,0.87
-512,20.48,A50,Away,player,-9.55,20.86,detected,0.595
+512,20.48,A50,Away,player,-9.43,20.57,detected,0.595
 512,20.48,A6,Away,player,8.07,-27.45,detected,0.879
 512,20.48,A8,Away,player,-0.93,-17.53,detected,0.832
 512,20.48,H12,Home,player,-19.27,4.92,detected,0.744
@@ -13392,7 +13449,7 @@ frame,time_s,track_id,team,role,x,y,source,confidence
 513,20.52,A29,Away,player,13.05,-12.4,detected,0.922
 513,20.52,A40,Away,player,-11.67,-19.14,detected,0.86
 513,20.52,A47,Away,player,-18.44,-14.26,detected,0.867
-513,20.52,A50,Away,player,-9.42,20.7,detected,0.639
+513,20.52,A50,Away,player,-9.34,20.57,detected,0.639
 513,20.52,A6,Away,player,8.06,-27.44,detected,0.88
 513,20.52,A8,Away,player,-0.99,-17.53,detected,0.841
 513,20.52,H12,Home,player,-19.27,4.97,detected,0.756
@@ -13419,7 +13476,7 @@ frame,time_s,track_id,team,role,x,y,source,confidence
 514,20.56,A29,Away,player,12.91,-12.36,detected,0.916
 514,20.56,A40,Away,player,-11.73,-19.34,detected,0.843
 514,20.56,A47,Away,player,-18.45,-14.15,detected,0.853
-514,20.56,A50,Away,player,-9.29,20.59,detected,0.651
+514,20.56,A50,Away,player,-9.25,20.54,detected,0.651
 514,20.56,A6,Away,player,8.06,-27.43,detected,0.877
 514,20.56,A8,Away,player,-1.04,-17.53,detected,0.864
 514,20.56,H12,Home,player,-19.28,5.04,detected,0.715
@@ -13446,7 +13503,7 @@ frame,time_s,track_id,team,role,x,y,source,confidence
 515,20.6,A29,Away,player,12.78,-12.32,detected,0.908
 515,20.6,A40,Away,player,-11.81,-19.5,detected,0.847
 515,20.6,A47,Away,player,-18.45,-14.03,detected,0.865
-515,20.6,A50,Away,player,-9.17,20.51,detected,0.647
+515,20.6,A50,Away,player,-9.16,20.48,detected,0.647
 515,20.6,A6,Away,player,8.05,-27.41,detected,0.876
 515,20.6,A8,Away,player,-1.1,-17.53,detected,0.887
 515,20.6,H12,Home,player,-19.28,5.12,detected,0.737
@@ -13473,7 +13530,7 @@ frame,time_s,track_id,team,role,x,y,source,confidence
 516,20.64,A29,Away,player,12.65,-12.27,detected,0.874
 516,20.64,A40,Away,player,-11.9,-19.68,detected,0.862
 516,20.64,A47,Away,player,-18.44,-13.89,detected,0.846
-516,20.64,A50,Away,player,-9.06,20.43,detected,0.655
+516,20.64,A50,Away,player,-9.05,20.42,detected,0.655
 516,20.64,A6,Away,player,8.04,-27.39,detected,0.883
 516,20.64,A8,Away,player,-1.17,-17.52,detected,0.894
 516,20.64,H12,Home,player,-19.28,5.2,detected,0.717
@@ -14181,7 +14238,7 @@ frame,time_s,track_id,team,role,x,y,source,confidence
 542,21.68,H12,Home,player,-19.46,6.49,detected,0.766
 542,21.68,H15,Home,player,-28.58,-17.49,detected,0.891
 542,21.68,H16,Home,player,-13.16,-14.53,detected,0.863
-542,21.68,H18,Home,player,-14.12,-23.27,detected,0.888
+542,21.68,H18,Home,player,-14.12,-23.28,detected,0.888
 542,21.68,H21,Home,player,-18.66,-27.06,detected,0.915
 542,21.68,H27,Home,player,-7.02,8.7,detected,0.842
 542,21.68,H36,Home,player,-6.12,-32.11,detected,0.904
@@ -14208,7 +14265,7 @@ frame,time_s,track_id,team,role,x,y,source,confidence
 543,21.72,H12,Home,player,-19.49,6.56,detected,0.79
 543,21.72,H15,Home,player,-28.71,-17.52,detected,0.892
 543,21.72,H16,Home,player,-13.26,-14.5,detected,0.86
-543,21.72,H18,Home,player,-14.23,-23.17,detected,0.876
+543,21.72,H18,Home,player,-14.23,-23.19,detected,0.876
 543,21.72,H21,Home,player,-18.79,-27.01,detected,0.917
 543,21.72,H27,Home,player,-6.96,8.68,detected,0.832
 543,21.72,H36,Home,player,-6.17,-32.13,detected,0.91
@@ -14235,7 +14292,7 @@ frame,time_s,track_id,team,role,x,y,source,confidence
 544,21.76,H12,Home,player,-19.52,6.63,detected,0.811
 544,21.76,H15,Home,player,-28.85,-17.56,detected,0.899
 544,21.76,H16,Home,player,-13.35,-14.48,detected,0.868
-544,21.76,H18,Home,player,-14.43,-22.85,detected,0.855
+544,21.76,H18,Home,player,-14.33,-23.09,detected,0.855
 544,21.76,H21,Home,player,-18.92,-26.96,detected,0.913
 544,21.76,H27,Home,player,-6.9,8.65,detected,0.826
 544,21.76,H36,Home,player,-6.21,-32.14,detected,0.911
@@ -14262,7 +14319,7 @@ frame,time_s,track_id,team,role,x,y,source,confidence
 545,21.8,H12,Home,player,-19.56,6.7,detected,0.78
 545,21.8,H15,Home,player,-28.99,-17.56,detected,0.9
 545,21.8,H16,Home,player,-13.44,-14.46,detected,0.869
-545,21.8,H18,Home,player,-14.63,-22.54,detected,0.842
+545,21.8,H18,Home,player,-14.43,-22.99,detected,0.842
 545,21.8,H21,Home,player,-19.06,-26.91,detected,0.919
 545,21.8,H27,Home,player,-6.84,8.63,detected,0.834
 545,21.8,H36,Home,player,-6.26,-32.16,detected,0.916
@@ -14289,7 +14346,7 @@ frame,time_s,track_id,team,role,x,y,source,confidence
 546,21.84,H12,Home,player,-19.61,6.81,detected,0.786
 546,21.84,H15,Home,player,-29.13,-17.55,detected,0.872
 546,21.84,H16,Home,player,-13.52,-14.43,detected,0.861
-546,21.84,H18,Home,player,-14.81,-22.24,detected,0.812
+546,21.84,H18,Home,player,-14.55,-22.87,detected,0.812
 546,21.84,H21,Home,player,-19.19,-26.86,detected,0.921
 546,21.84,H27,Home,player,-6.78,8.62,detected,0.84
 546,21.84,H36,Home,player,-6.3,-32.18,detected,0.921
@@ -14316,7 +14373,7 @@ frame,time_s,track_id,team,role,x,y,source,confidence
 547,21.88,H12,Home,player,-19.65,6.91,detected,0.809
 547,21.88,H15,Home,player,-29.27,-17.55,detected,0.872
 547,21.88,H16,Home,player,-13.61,-14.42,detected,0.878
-547,21.88,H18,Home,player,-14.99,-21.95,detected,0.835
+547,21.88,H18,Home,player,-14.66,-22.76,detected,0.835
 547,21.88,H21,Home,player,-19.32,-26.82,detected,0.908
 547,21.88,H27,Home,player,-6.73,8.6,detected,0.859
 547,21.88,H36,Home,player,-6.34,-32.21,detected,0.919
@@ -14343,7 +14400,7 @@ frame,time_s,track_id,team,role,x,y,source,confidence
 548,21.92,H12,Home,player,-19.7,7.01,detected,0.822
 548,21.92,H15,Home,player,-29.41,-17.58,detected,0.861
 548,21.92,H16,Home,player,-13.7,-14.39,detected,0.898
-548,21.92,H18,Home,player,-15.14,-21.68,detected,0.748
+548,21.92,H18,Home,player,-14.76,-22.64,detected,0.748
 548,21.92,H21,Home,player,-19.43,-26.79,detected,0.914
 548,21.92,H27,Home,player,-6.68,8.62,detected,0.871
 548,21.92,H36,Home,player,-6.38,-32.25,detected,0.908
@@ -14370,7 +14427,7 @@ frame,time_s,track_id,team,role,x,y,source,confidence
 549,21.96,H12,Home,player,-19.73,7.08,detected,0.823
 549,21.96,H15,Home,player,-29.52,-17.61,detected,0.889
 549,21.96,H16,Home,player,-13.81,-14.37,detected,0.892
-549,21.96,H18,Home,player,-15.26,-21.54,detected,0.791
+549,21.96,H18,Home,player,-14.87,-22.53,detected,0.791
 549,21.96,H21,Home,player,-19.55,-26.76,detected,0.901
 549,21.96,H27,Home,player,-6.64,8.64,detected,0.885
 549,21.96,H36,Home,player,-6.42,-32.3,detected,0.918
@@ -14397,7 +14454,7 @@ frame,time_s,track_id,team,role,x,y,source,confidence
 550,22.0,H12,Home,player,-19.77,7.17,detected,0.796
 550,22.0,H15,Home,player,-29.6,-17.65,detected,0.895
 550,22.0,H16,Home,player,-13.93,-14.35,detected,0.876
-550,22.0,H18,Home,player,-15.36,-21.44,detected,0.729
+550,22.0,H18,Home,player,-14.97,-22.43,detected,0.729
 550,22.0,H21,Home,player,-19.67,-26.74,detected,0.916
 550,22.0,H27,Home,player,-6.6,8.67,detected,0.88
 550,22.0,H36,Home,player,-6.46,-32.34,detected,0.893
@@ -14424,7 +14481,7 @@ frame,time_s,track_id,team,role,x,y,source,confidence
 551,22.04,H12,Home,player,-19.81,7.25,detected,0.797
 551,22.04,H15,Home,player,-29.66,-17.7,detected,0.882
 551,22.04,H16,Home,player,-14.06,-14.32,detected,0.826
-551,22.04,H18,Home,player,-15.45,-21.35,detected,0.77
+551,22.04,H18,Home,player,-15.05,-22.33,detected,0.77
 551,22.04,H21,Home,player,-19.78,-26.72,detected,0.91
 551,22.04,H27,Home,player,-6.56,8.71,detected,0.878
 551,22.04,H36,Home,player,-6.5,-32.38,detected,0.877
@@ -14451,7 +14508,7 @@ frame,time_s,track_id,team,role,x,y,source,confidence
 552,22.08,H12,Home,player,-19.84,7.3,detected,0.811
 552,22.08,H15,Home,player,-29.7,-17.75,detected,0.879
 552,22.08,H16,Home,player,-14.2,-14.3,detected,0.81
-552,22.08,H18,Home,player,-15.53,-21.27,detected,0.684
+552,22.08,H18,Home,player,-15.13,-22.25,detected,0.684
 552,22.08,H21,Home,player,-19.89,-26.7,detected,0.911
 552,22.08,H27,Home,player,-6.52,8.76,detected,0.874
 552,22.08,H36,Home,player,-6.53,-32.42,detected,0.86
@@ -14478,7 +14535,7 @@ frame,time_s,track_id,team,role,x,y,source,confidence
 553,22.12,H12,Home,player,-19.87,7.38,detected,0.827
 553,22.12,H15,Home,player,-29.74,-17.8,detected,0.885
 553,22.12,H16,Home,player,-14.34,-14.26,detected,0.815
-553,22.12,H18,Home,player,-15.5,-21.41,detected,0.796
+553,22.12,H18,Home,player,-15.2,-22.17,detected,0.796
 553,22.12,H21,Home,player,-19.99,-26.69,detected,0.925
 553,22.12,H27,Home,player,-6.48,8.82,detected,0.865
 553,22.12,H36,Home,player,-6.56,-32.46,detected,0.871
@@ -14505,7 +14562,7 @@ frame,time_s,track_id,team,role,x,y,source,confidence
 554,22.16,H12,Home,player,-19.91,7.46,detected,0.82
 554,22.16,H15,Home,player,-29.77,-17.84,detected,0.88
 554,22.16,H16,Home,player,-14.48,-14.23,detected,0.775
-554,22.16,H18,Home,player,-15.47,-21.54,detected,0.812
+554,22.16,H18,Home,player,-15.27,-22.09,detected,0.812
 554,22.16,H21,Home,player,-20.1,-26.67,detected,0.921
 554,22.16,H27,Home,player,-6.45,8.87,detected,0.838
 554,22.16,H36,Home,player,-6.59,-32.5,detected,0.891
@@ -14532,7 +14589,7 @@ frame,time_s,track_id,team,role,x,y,source,confidence
 555,22.2,H12,Home,player,-19.94,7.51,detected,0.829
 555,22.2,H15,Home,player,-29.79,-17.89,detected,0.885
 555,22.2,H16,Home,player,-14.62,-14.2,detected,0.859
-555,22.2,H18,Home,player,-15.45,-21.68,detected,0.839
+555,22.2,H18,Home,player,-15.32,-22.04,detected,0.839
 555,22.2,H21,Home,player,-20.21,-26.65,detected,0.913
 555,22.2,H27,Home,player,-6.41,8.93,detected,0.845
 555,22.2,H36,Home,player,-6.61,-32.54,detected,0.89
@@ -14559,7 +14616,7 @@ frame,time_s,track_id,team,role,x,y,source,confidence
 556,22.24,H12,Home,player,-19.97,7.56,detected,0.832
 556,22.24,H15,Home,player,-29.83,-17.92,detected,0.887
 556,22.24,H16,Home,player,-14.77,-14.17,detected,0.891
-556,22.24,H18,Home,player,-15.45,-21.8,detected,0.843
+556,22.24,H18,Home,player,-15.37,-21.99,detected,0.843
 556,22.24,H21,Home,player,-20.33,-26.64,detected,0.915
 556,22.24,H27,Home,player,-6.37,8.99,detected,0.842
 556,22.24,H36,Home,player,-6.63,-32.57,detected,0.899
@@ -14586,7 +14643,7 @@ frame,time_s,track_id,team,role,x,y,source,confidence
 557,22.28,H12,Home,player,-20.0,7.62,detected,0.813
 557,22.28,H15,Home,player,-29.88,-17.91,detected,0.894
 557,22.28,H16,Home,player,-14.94,-14.15,detected,0.892
-557,22.28,H18,Home,player,-15.45,-21.9,detected,0.853
+557,22.28,H18,Home,player,-15.43,-21.92,detected,0.853
 557,22.28,H21,Home,player,-20.47,-26.63,detected,0.905
 557,22.28,H27,Home,player,-6.32,9.02,detected,0.841
 557,22.28,H36,Home,player,-6.65,-32.59,detected,0.896
@@ -14619,7 +14676,7 @@ frame,time_s,track_id,team,role,x,y,source,confidence
 558,22.32,H36,Home,player,-6.67,-32.6,detected,0.898
 558,22.32,H49,Home,player,-22.82,-3.6,detected,0.821
 558,22.32,H7,Home,player,-5.05,-15.19,detected,0.872
-558,22.32,H9,Home,player,7.11,-6.16,detected,0.845
+558,22.32,H9,Home,player,7.11,-6.18,detected,0.845
 558,22.32,R1,,referee,-1.56,-4.71,detected,0.842
 558,22.32,R2,,referee,12.42,-34.18,detected,0.868
 558,22.32,R7,,referee,-43.85,34.49,detected,0.368
@@ -14646,7 +14703,7 @@ frame,time_s,track_id,team,role,x,y,source,confidence
 559,22.36,H36,Home,player,-6.69,-32.61,detected,0.899
 559,22.36,H49,Home,player,-22.99,-3.52,detected,0.844
 559,22.36,H7,Home,player,-5.05,-15.08,detected,0.846
-559,22.36,H9,Home,player,7.1,-6.04,detected,0.862
+559,22.36,H9,Home,player,7.09,-6.08,detected,0.862
 559,22.36,R1,,referee,-1.59,-4.73,detected,0.833
 559,22.36,R2,,referee,12.39,-34.19,detected,0.867
 559,22.36,R7,,referee,-43.84,34.49,detected,0.38
@@ -14673,7 +14730,7 @@ frame,time_s,track_id,team,role,x,y,source,confidence
 560,22.4,H36,Home,player,-6.71,-32.62,detected,0.901
 560,22.4,H49,Home,player,-23.16,-3.43,detected,0.813
 560,22.4,H7,Home,player,-5.06,-14.96,detected,0.849
-560,22.4,H9,Home,player,7.09,-5.93,detected,0.768
+560,22.4,H9,Home,player,7.08,-5.99,detected,0.768
 560,22.4,R1,,referee,-1.63,-4.77,detected,0.83
 560,22.4,R2,,referee,12.36,-34.2,detected,0.912
 560,22.4,R7,,referee,-43.84,34.48,detected,0.35
@@ -14700,7 +14757,7 @@ frame,time_s,track_id,team,role,x,y,source,confidence
 561,22.44,H36,Home,player,-6.73,-32.63,detected,0.909
 561,22.44,H49,Home,player,-23.33,-3.33,detected,0.83
 561,22.44,H7,Home,player,-5.07,-14.81,detected,0.841
-561,22.44,H9,Home,player,7.08,-5.82,detected,0.774
+561,22.44,H9,Home,player,7.07,-5.9,detected,0.774
 561,22.44,R1,,referee,-1.66,-4.8,detected,0.834
 561,22.44,R2,,referee,12.33,-34.21,detected,0.92
 561,22.44,R7,,referee,-43.84,34.47,detected,0.352
@@ -14727,7 +14784,7 @@ frame,time_s,track_id,team,role,x,y,source,confidence
 562,22.48,H36,Home,player,-6.75,-32.63,detected,0.914
 562,22.48,H49,Home,player,-23.53,-3.18,detected,0.838
 562,22.48,H7,Home,player,-5.09,-14.63,detected,0.816
-562,22.48,H9,Home,player,7.07,-5.71,detected,0.763
+562,22.48,H9,Home,player,7.06,-5.83,detected,0.763
 562,22.48,R1,,referee,-1.69,-4.83,detected,0.823
 562,22.48,R2,,referee,12.31,-34.22,detected,0.922
 562,22.48,R7,,referee,-43.84,34.47,detected,0.388
@@ -14754,7 +14811,7 @@ frame,time_s,track_id,team,role,x,y,source,confidence
 563,22.52,H36,Home,player,-6.77,-32.64,detected,0.909
 563,22.52,H49,Home,player,-23.73,-3.03,detected,0.846
 563,22.52,H7,Home,player,-5.11,-14.44,detected,0.808
-563,22.52,H9,Home,player,7.05,-5.65,detected,0.76
+563,22.52,H9,Home,player,7.04,-5.76,detected,0.76
 563,22.52,R1,,referee,-1.72,-4.87,detected,0.824
 563,22.52,R2,,referee,12.28,-34.23,detected,0.915
 563,22.52,R7,,referee,-43.84,34.47,detected,0.399
@@ -14781,7 +14838,7 @@ frame,time_s,track_id,team,role,x,y,source,confidence
 564,22.56,H36,Home,player,-6.78,-32.64,detected,0.915
 564,22.56,H49,Home,player,-23.93,-2.89,detected,0.821
 564,22.56,H7,Home,player,-5.13,-14.26,detected,0.816
-564,22.56,H9,Home,player,7.02,-5.59,detected,0.59
+564,22.56,H9,Home,player,7.01,-5.7,detected,0.59
 564,22.56,R1,,referee,-1.75,-4.9,detected,0.834
 564,22.56,R2,,referee,12.26,-34.23,detected,0.913
 564,22.56,R7,,referee,-43.84,34.47,detected,0.397
@@ -14808,7 +14865,7 @@ frame,time_s,track_id,team,role,x,y,source,confidence
 565,22.6,H36,Home,player,-6.8,-32.65,detected,0.914
 565,22.6,H49,Home,player,-24.12,-2.76,detected,0.835
 565,22.6,H7,Home,player,-5.15,-14.1,detected,0.805
-565,22.6,H9,Home,player,6.98,-5.56,detected,0.395
+565,22.6,H9,Home,player,6.97,-5.68,detected,0.395
 565,22.6,R1,,referee,-1.77,-4.94,detected,0.845
 565,22.6,R2,,referee,12.25,-34.24,detected,0.909
 565,22.6,R7,,referee,-43.84,34.48,detected,0.383
@@ -14829,13 +14886,13 @@ frame,time_s,track_id,team,role,x,y,source,confidence
 566,22.64,H12,Home,player,-20.51,8.52,detected,0.803
 566,22.64,H15,Home,player,-30.49,-17.4,detected,0.872
 566,22.64,H16,Home,player,-16.35,-13.66,detected,0.867
-566,22.64,H18,Home,player,-15.96,-21.17,detected,0.843
+566,22.64,H18,Home,player,-15.89,-21.33,detected,0.843
 566,22.64,H21,Home,player,-21.45,-26.69,detected,0.918
 566,22.64,H27,Home,player,-5.95,9.41,detected,0.829
 566,22.64,H36,Home,player,-6.8,-32.65,detected,0.913
 566,22.64,H49,Home,player,-24.31,-2.63,detected,0.852
 566,22.64,H7,Home,player,-5.18,-13.97,detected,0.825
-566,22.64,H9,Home,player,6.94,-5.53,detected,0.54
+566,22.64,H9,Home,player,6.93,-5.65,detected,0.54
 566,22.64,R1,,referee,-1.79,-4.97,detected,0.824
 566,22.64,R2,,referee,12.23,-34.24,detected,0.908
 566,22.64,R7,,referee,-43.85,34.48,detected,0.373
@@ -14856,13 +14913,13 @@ frame,time_s,track_id,team,role,x,y,source,confidence
 567,22.68,H12,Home,player,-20.59,8.69,detected,0.799
 567,22.68,H15,Home,player,-30.51,-17.37,detected,0.873
 567,22.68,H16,Home,player,-16.52,-13.58,detected,0.891
-567,22.68,H18,Home,player,-16.07,-20.94,detected,0.814
+567,22.68,H18,Home,player,-15.94,-21.24,detected,0.814
 567,22.68,H21,Home,player,-21.47,-26.73,detected,0.913
 567,22.68,H27,Home,player,-5.91,9.5,detected,0.836
 567,22.68,H36,Home,player,-6.8,-32.65,detected,0.915
 567,22.68,H49,Home,player,-24.52,-2.47,detected,0.85
 567,22.68,H7,Home,player,-5.2,-13.84,detected,0.824
-567,22.68,H9,Home,player,6.9,-5.54,detected,0.514
+567,22.68,H9,Home,player,6.89,-5.64,detected,0.514
 567,22.68,R1,,referee,-1.81,-5.01,detected,0.826
 567,22.68,R2,,referee,12.22,-34.24,detected,0.9
 567,22.68,R7,,referee,-43.85,34.49,detected,0.384
@@ -14883,13 +14940,13 @@ frame,time_s,track_id,team,role,x,y,source,confidence
 568,22.72,H12,Home,player,-20.67,8.86,detected,0.769
 568,22.72,H15,Home,player,-30.54,-17.32,detected,0.881
 568,22.72,H16,Home,player,-16.7,-13.49,detected,0.86
-568,22.72,H18,Home,player,-16.18,-20.71,detected,0.789
+568,22.72,H18,Home,player,-15.99,-21.14,detected,0.789
 568,22.72,H21,Home,player,-21.5,-26.76,detected,0.914
 568,22.72,H27,Home,player,-5.87,9.59,detected,0.839
 568,22.72,H36,Home,player,-6.79,-32.65,detected,0.918
 568,22.72,H49,Home,player,-24.72,-2.29,detected,0.811
 568,22.72,H7,Home,player,-5.23,-13.73,detected,0.826
-568,22.72,H9,Home,player,6.85,-5.57,detected,0.75
+568,22.72,H9,Home,player,6.84,-5.65,detected,0.75
 568,22.72,R1,,referee,-1.82,-5.05,detected,0.814
 568,22.72,R2,,referee,12.21,-34.23,detected,0.895
 568,22.72,R7,,referee,-43.85,34.5,detected,0.347
@@ -14910,13 +14967,13 @@ frame,time_s,track_id,team,role,x,y,source,confidence
 569,22.76,H12,Home,player,-20.74,9.0,detected,0.774
 569,22.76,H15,Home,player,-30.56,-17.26,detected,0.871
 569,22.76,H16,Home,player,-16.88,-13.42,detected,0.862
-569,22.76,H18,Home,player,-16.29,-20.49,detected,0.754
+569,22.76,H18,Home,player,-16.05,-21.01,detected,0.754
 569,22.76,H21,Home,player,-21.54,-26.8,detected,0.916
 569,22.76,H27,Home,player,-5.84,9.71,detected,0.835
 569,22.76,H36,Home,player,-6.78,-32.65,detected,0.908
 569,22.76,H49,Home,player,-24.93,-2.12,detected,0.8
 569,22.76,H7,Home,player,-5.25,-13.61,detected,0.807
-569,22.76,H9,Home,player,6.8,-5.59,detected,0.793
+569,22.76,H9,Home,player,6.8,-5.66,detected,0.793
 569,22.76,R1,,referee,-1.84,-5.08,detected,0.818
 569,22.76,R2,,referee,12.19,-34.23,detected,0.897
 569,22.76,R7,,referee,-43.86,34.51,detected,0.346
@@ -14937,13 +14994,13 @@ frame,time_s,track_id,team,role,x,y,source,confidence
 570,22.8,H12,Home,player,-20.8,9.13,detected,0.78
 570,22.8,H15,Home,player,-30.58,-17.21,detected,0.863
 570,22.8,H16,Home,player,-17.04,-13.36,detected,0.879
-570,22.8,H18,Home,player,-16.38,-20.27,detected,0.48
+570,22.8,H18,Home,player,-16.11,-20.88,detected,0.48
 570,22.8,H21,Home,player,-21.6,-26.84,detected,0.917
 570,22.8,H27,Home,player,-5.8,9.83,detected,0.829
 570,22.8,H36,Home,player,-6.77,-32.66,detected,0.906
 570,22.8,H49,Home,player,-25.11,-1.97,detected,0.809
 570,22.8,H7,Home,player,-5.28,-13.49,detected,0.812
-570,22.8,H9,Home,player,6.75,-5.61,detected,0.828
+570,22.8,H9,Home,player,6.75,-5.66,detected,0.828
 570,22.8,R1,,referee,-1.86,-5.1,detected,0.834
 570,22.8,R2,,referee,12.16,-34.23,detected,0.904
 570,22.8,R7,,referee,-43.87,34.53,detected,0.365
@@ -14964,13 +15021,13 @@ frame,time_s,track_id,team,role,x,y,source,confidence
 571,22.84,H12,Home,player,-20.86,9.25,detected,0.771
 571,22.84,H15,Home,player,-30.61,-17.15,detected,0.855
 571,22.84,H16,Home,player,-17.22,-13.32,detected,0.89
-571,22.84,H18,Home,player,-16.45,-20.12,detected,0.621
+571,22.84,H18,Home,player,-16.17,-20.76,detected,0.621
 571,22.84,H21,Home,player,-21.67,-26.87,detected,0.915
 571,22.84,H27,Home,player,-5.76,9.95,detected,0.835
 571,22.84,H36,Home,player,-6.75,-32.66,detected,0.913
 571,22.84,H49,Home,player,-25.27,-1.87,detected,0.817
 571,22.84,H7,Home,player,-5.31,-13.39,detected,0.789
-571,22.84,H9,Home,player,6.7,-5.62,detected,0.829
+571,22.84,H9,Home,player,6.7,-5.63,detected,0.829
 571,22.84,R1,,referee,-1.87,-5.13,detected,0.831
 571,22.84,R2,,referee,12.13,-34.22,detected,0.906
 571,22.84,R7,,referee,-43.88,34.55,detected,0.371
@@ -14991,13 +15048,13 @@ frame,time_s,track_id,team,role,x,y,source,confidence
 572,22.88,H12,Home,player,-20.95,9.43,detected,0.783
 572,22.88,H15,Home,player,-30.63,-17.09,detected,0.844
 572,22.88,H16,Home,player,-17.4,-13.27,detected,0.879
-572,22.88,H18,Home,player,-16.5,-20.01,detected,0.112
+572,22.88,H18,Home,player,-16.22,-20.65,detected,0.112
 572,22.88,H21,Home,player,-21.77,-26.89,detected,0.907
 572,22.88,H27,Home,player,-5.72,10.05,detected,0.841
 572,22.88,H36,Home,player,-6.73,-32.66,detected,0.915
 572,22.88,H49,Home,player,-25.45,-1.74,detected,0.853
 572,22.88,H7,Home,player,-5.34,-13.22,detected,0.795
-572,22.88,H9,Home,player,6.66,-5.58,detected,0.849
+572,22.88,H9,Home,player,6.66,-5.59,detected,0.849
 572,22.88,R1,,referee,-1.89,-5.15,detected,0.841
 572,22.88,R2,,referee,12.09,-34.22,detected,0.898
 572,22.88,R7,,referee,-43.89,34.56,detected,0.407
@@ -15018,13 +15075,13 @@ frame,time_s,track_id,team,role,x,y,source,confidence
 573,22.92,H12,Home,player,-21.03,9.61,detected,0.795
 573,22.92,H15,Home,player,-30.66,-17.03,detected,0.83
 573,22.92,H16,Home,player,-17.57,-13.23,detected,0.904
-573,22.92,H18,Home,player,-16.54,-19.93,detected,0.339
+573,22.92,H18,Home,player,-16.25,-20.57,detected,0.339
 573,22.92,H21,Home,player,-21.89,-26.9,detected,0.912
 573,22.92,H27,Home,player,-5.68,10.15,detected,0.834
 573,22.92,H36,Home,player,-6.7,-32.67,detected,0.915
 573,22.92,H49,Home,player,-25.63,-1.62,detected,0.85
 573,22.92,H7,Home,player,-5.38,-12.99,detected,0.764
-573,22.92,H9,Home,player,6.64,-5.53,detected,0.85
+573,22.92,H9,Home,player,6.64,-5.54,detected,0.85
 573,22.92,R1,,referee,-1.9,-5.17,detected,0.837
 573,22.92,R2,,referee,12.05,-34.21,detected,0.889
 573,22.92,R7,,referee,-43.89,34.58,detected,0.404
@@ -15045,7 +15102,7 @@ frame,time_s,track_id,team,role,x,y,source,confidence
 574,22.96,H12,Home,player,-21.1,9.76,detected,0.758
 574,22.96,H15,Home,player,-30.69,-16.97,detected,0.833
 574,22.96,H16,Home,player,-17.74,-13.19,detected,0.895
-574,22.96,H18,Home,player,-16.58,-19.86,detected,0.786
+574,22.96,H18,Home,player,-16.29,-20.5,detected,0.786
 574,22.96,H21,Home,player,-22.0,-26.91,detected,0.908
 574,22.96,H27,Home,player,-5.65,10.24,detected,0.815
 574,22.96,H36,Home,player,-6.68,-32.68,detected,0.915
@@ -15072,7 +15129,7 @@ frame,time_s,track_id,team,role,x,y,source,confidence
 575,23.0,H12,Home,player,-21.16,9.88,detected,0.736
 575,23.0,H15,Home,player,-30.72,-16.91,detected,0.82
 575,23.0,H16,Home,player,-17.93,-13.12,detected,0.86
-575,23.0,H18,Home,player,-16.55,-19.94,detected,0.807
+575,23.0,H18,Home,player,-16.33,-20.43,detected,0.807
 575,23.0,H21,Home,player,-22.12,-26.91,detected,0.917
 575,23.0,H27,Home,player,-5.61,10.31,detected,0.787
 575,23.0,H36,Home,player,-6.66,-32.7,detected,0.918
@@ -15099,7 +15156,7 @@ frame,time_s,track_id,team,role,x,y,source,confidence
 576,23.04,H12,Home,player,-21.23,10.02,detected,0.74
 576,23.04,H15,Home,player,-30.73,-16.85,detected,0.805
 576,23.04,H16,Home,player,-18.13,-13.05,detected,0.87
-576,23.04,H18,Home,player,-16.51,-20.03,detected,0.831
+576,23.04,H18,Home,player,-16.36,-20.37,detected,0.831
 576,23.04,H21,Home,player,-22.23,-26.92,detected,0.906
 576,23.04,H27,Home,player,-5.57,10.4,detected,0.776
 576,23.04,H36,Home,player,-6.63,-32.72,detected,0.917
@@ -15126,7 +15183,7 @@ frame,time_s,track_id,team,role,x,y,source,confidence
 577,23.08,H12,Home,player,-21.3,10.16,detected,0.768
 577,23.08,H15,Home,player,-30.74,-16.79,detected,0.815
 577,23.08,H16,Home,player,-18.3,-12.99,detected,0.864
-577,23.08,H18,Home,player,-16.48,-20.12,detected,0.855
+577,23.08,H18,Home,player,-16.38,-20.34,detected,0.855
 577,23.08,H21,Home,player,-22.34,-26.93,detected,0.886
 577,23.08,H27,Home,player,-5.54,10.49,detected,0.769
 577,23.08,H36,Home,player,-6.62,-32.74,detected,0.912
@@ -15153,7 +15210,7 @@ frame,time_s,track_id,team,role,x,y,source,confidence
 578,23.12,H12,Home,player,-21.37,10.33,detected,0.762
 578,23.12,H15,Home,player,-30.75,-16.73,detected,0.819
 578,23.12,H16,Home,player,-18.47,-12.93,detected,0.87
-578,23.12,H18,Home,player,-16.45,-20.21,detected,0.859
+578,23.12,H18,Home,player,-16.4,-20.32,detected,0.859
 578,23.12,H21,Home,player,-22.42,-26.96,detected,0.9
 578,23.12,H27,Home,player,-5.5,10.57,detected,0.8
 578,23.12,H36,Home,player,-6.6,-32.76,detected,0.912
@@ -15180,7 +15237,7 @@ frame,time_s,track_id,team,role,x,y,source,confidence
 579,23.16,H12,Home,player,-21.45,10.5,detected,0.768
 579,23.16,H15,Home,player,-30.76,-16.67,detected,0.825
 579,23.16,H16,Home,player,-18.64,-12.87,detected,0.875
-579,23.16,H18,Home,player,-16.43,-20.27,detected,0.866
+579,23.16,H18,Home,player,-16.41,-20.3,detected,0.866
 579,23.16,H21,Home,player,-22.49,-26.98,detected,0.906
 579,23.16,H27,Home,player,-5.47,10.63,detected,0.821
 579,23.16,H36,Home,player,-6.58,-32.78,detected,0.911
@@ -15207,7 +15264,7 @@ frame,time_s,track_id,team,role,x,y,source,confidence
 580,23.2,H12,Home,player,-21.53,10.67,detected,0.764
 580,23.2,H15,Home,player,-30.78,-16.6,detected,0.832
 580,23.2,H16,Home,player,-18.81,-12.81,detected,0.899
-580,23.2,H18,Home,player,-16.43,-20.26,detected,0.88
+580,23.2,H18,Home,player,-16.42,-20.26,detected,0.88
 580,23.2,H21,Home,player,-22.53,-27.01,detected,0.899
 580,23.2,H27,Home,player,-5.43,10.7,detected,0.828
 580,23.2,H36,Home,player,-6.56,-32.81,detected,0.912
@@ -15704,6 +15761,7 @@ frame,time_s,track_id,team,role,x,y,source,confidence
 598,23.92,R2,,referee,11.11,-34.25,detected,0.913
 598,23.92,R7,,referee,-43.95,34.71,detected,0.39
 598,23.92,R8,,referee,-22.72,34.7,detected,0.317
+599,23.96,ball,,ball,-30.8,-12.37,interpolated,
 599,23.96,A99,Away,goalkeeper,29.46,-3.16,detected,0.856
 599,23.96,H51,Home,goalkeeper,-43.38,-0.24,detected,0.743
 599,23.96,A11,Away,player,-26.44,-1.14,detected,0.743
@@ -15730,6 +15788,7 @@ frame,time_s,track_id,team,role,x,y,source,confidence
 599,23.96,R2,,referee,11.07,-34.25,detected,0.907
 599,23.96,R7,,referee,-43.95,34.71,detected,0.381
 599,23.96,R8,,referee,-22.78,34.6,detected,0.321
+600,24.0,ball,,ball,-30.85,-12.22,interpolated,
 600,24.0,A99,Away,goalkeeper,29.44,-3.12,detected,0.85
 600,24.0,H51,Home,goalkeeper,-43.48,-0.19,detected,0.593
 600,24.0,A11,Away,player,-26.66,-1.01,detected,0.673
@@ -15756,6 +15815,7 @@ frame,time_s,track_id,team,role,x,y,source,confidence
 600,24.0,R2,,referee,11.02,-34.24,detected,0.886
 600,24.0,R7,,referee,-43.96,34.71,detected,0.364
 600,24.0,R8,,referee,-22.81,34.52,detected,0.304
+601,24.04,ball,,ball,-30.9,-12.06,interpolated,
 601,24.04,A99,Away,goalkeeper,29.41,-3.08,detected,0.833
 601,24.04,H51,Home,goalkeeper,-43.57,-0.15,detected,0.684
 601,24.04,A11,Away,player,-26.88,-0.89,detected,0.665
@@ -15782,6 +15842,7 @@ frame,time_s,track_id,team,role,x,y,source,confidence
 601,24.04,R2,,referee,10.98,-34.24,detected,0.869
 601,24.04,R7,,referee,-43.96,34.71,detected,0.367
 601,24.04,R8,,referee,-22.85,34.45,detected,0.317
+602,24.08,ball,,ball,-30.95,-11.91,interpolated,
 602,24.08,A99,Away,goalkeeper,29.37,-3.04,detected,0.837
 602,24.08,H51,Home,goalkeeper,-43.66,-0.1,detected,0.747
 602,24.08,A11,Away,player,-27.05,-0.8,detected,0.711
@@ -15808,6 +15869,7 @@ frame,time_s,track_id,team,role,x,y,source,confidence
 602,24.08,R2,,referee,10.93,-34.24,detected,0.898
 602,24.08,R7,,referee,-43.96,34.71,detected,0.364
 602,24.08,R8,,referee,-22.91,34.4,detected,0.31
+603,24.12,ball,,ball,-31.0,-11.75,interpolated,
 603,24.12,A99,Away,goalkeeper,29.34,-3.02,detected,0.813
 603,24.12,H51,Home,goalkeeper,-43.75,-0.06,detected,0.599
 603,24.12,A11,Away,player,-27.19,-0.74,detected,0.642
@@ -15834,6 +15896,7 @@ frame,time_s,track_id,team,role,x,y,source,confidence
 603,24.12,R2,,referee,10.88,-34.23,detected,0.899
 603,24.12,R7,,referee,-43.96,34.71,detected,0.363
 603,24.12,R8,,referee,-22.96,34.39,detected,0.291
+604,24.16,ball,,ball,-31.05,-11.6,manual,
 604,24.16,A99,Away,goalkeeper,29.32,-3.0,detected,0.795
 604,24.16,H51,Home,goalkeeper,-43.83,-0.01,detected,0.574
 604,24.16,A11,Away,player,-27.31,-0.69,detected,0.679
@@ -15860,6 +15923,7 @@ frame,time_s,track_id,team,role,x,y,source,confidence
 604,24.16,R2,,referee,10.83,-34.23,detected,0.899
 604,24.16,R7,,referee,-43.96,34.71,detected,0.366
 604,24.16,R8,,referee,-23.02,34.38,detected,0.291
+605,24.2,ball,,ball,-31.04,-11.56,interpolated,
 605,24.2,A99,Away,goalkeeper,29.29,-2.98,detected,0.819
 605,24.2,H51,Home,goalkeeper,-43.91,0.03,detected,0.665
 605,24.2,A11,Away,player,-27.41,-0.69,detected,0.712
@@ -15886,6 +15950,7 @@ frame,time_s,track_id,team,role,x,y,source,confidence
 605,24.2,R2,,referee,10.78,-34.22,detected,0.878
 605,24.2,R7,,referee,-43.96,34.71,detected,0.351
 605,24.2,R8,,referee,-23.09,34.37,detected,0.277
+606,24.24,ball,,ball,-31.02,-11.51,interpolated,
 606,24.24,A99,Away,goalkeeper,29.26,-2.93,detected,0.821
 606,24.24,H51,Home,goalkeeper,-44.0,0.08,detected,0.768
 606,24.24,A11,Away,player,-27.56,-0.62,detected,0.741
@@ -15912,6 +15977,7 @@ frame,time_s,track_id,team,role,x,y,source,confidence
 606,24.24,R2,,referee,10.73,-34.21,detected,0.84
 606,24.24,R7,,referee,-43.96,34.71,detected,0.355
 606,24.24,R8,,referee,-23.16,34.37,detected,0.271
+607,24.28,ball,,ball,-31.0,-11.47,interpolated,
 607,24.28,A99,Away,goalkeeper,29.24,-2.86,detected,0.826
 607,24.28,H51,Home,goalkeeper,-44.08,0.13,detected,0.747
 607,24.28,A11,Away,player,-27.69,-0.54,detected,0.753
@@ -15938,6 +16004,7 @@ frame,time_s,track_id,team,role,x,y,source,confidence
 607,24.28,R2,,referee,10.67,-34.21,detected,0.891
 607,24.28,R7,,referee,-43.96,34.71,detected,0.362
 607,24.28,R8,,referee,-23.23,34.37,detected,0.261
+608,24.32,ball,,ball,-30.98,-11.43,interpolated,
 608,24.32,A99,Away,goalkeeper,29.23,-2.8,detected,0.827
 608,24.32,H51,Home,goalkeeper,-44.14,0.16,detected,0.788
 608,24.32,A11,Away,player,-27.8,-0.47,detected,0.742
@@ -15964,6 +16031,7 @@ frame,time_s,track_id,team,role,x,y,source,confidence
 608,24.32,R2,,referee,10.61,-34.2,detected,0.914
 608,24.32,R7,,referee,-43.96,34.71,detected,0.362
 608,24.32,R8,,referee,-23.31,34.36,detected,0.266
+609,24.36,ball,,ball,-30.96,-11.39,interpolated,
 609,24.36,A99,Away,goalkeeper,29.22,-2.72,detected,0.84
 609,24.36,H51,Home,goalkeeper,-44.19,0.19,detected,0.793
 609,24.36,A11,Away,player,-27.92,-0.38,detected,0.727
@@ -15990,6 +16058,7 @@ frame,time_s,track_id,team,role,x,y,source,confidence
 609,24.36,R2,,referee,10.56,-34.2,detected,0.921
 609,24.36,R7,,referee,-43.96,34.71,detected,0.362
 609,24.36,R8,,referee,-23.38,34.34,detected,0.319
+610,24.4,ball,,ball,-30.94,-11.34,interpolated,
 610,24.4,A99,Away,goalkeeper,29.22,-2.65,detected,0.848
 610,24.4,H51,Home,goalkeeper,-44.24,0.22,detected,0.814
 610,24.4,A11,Away,player,-28.03,-0.28,detected,0.711
@@ -16016,6 +16085,7 @@ frame,time_s,track_id,team,role,x,y,source,confidence
 610,24.4,R2,,referee,10.51,-34.2,detected,0.917
 610,24.4,R7,,referee,-43.96,34.71,detected,0.378
 610,24.4,R8,,referee,-23.44,34.34,detected,0.324
+611,24.44,ball,,ball,-30.92,-11.3,interpolated,
 611,24.44,A99,Away,goalkeeper,29.21,-2.58,detected,0.852
 611,24.44,H51,Home,goalkeeper,-44.3,0.25,detected,0.824
 611,24.44,A11,Away,player,-28.14,-0.19,detected,0.742
@@ -16042,6 +16112,7 @@ frame,time_s,track_id,team,role,x,y,source,confidence
 611,24.44,R2,,referee,10.47,-34.2,detected,0.925
 611,24.44,R7,,referee,-43.96,34.71,detected,0.368
 611,24.44,R8,,referee,-23.49,34.34,detected,0.339
+612,24.48,ball,,ball,-30.9,-11.26,manual,
 612,24.48,A99,Away,goalkeeper,29.2,-2.51,detected,0.855
 612,24.48,H51,Home,goalkeeper,-44.37,0.29,detected,0.828
 612,24.48,A11,Away,player,-28.24,-0.09,detected,0.741
@@ -16068,6 +16139,7 @@ frame,time_s,track_id,team,role,x,y,source,confidence
 612,24.48,R2,,referee,10.44,-34.2,detected,0.9
 612,24.48,R7,,referee,-43.96,34.71,detected,0.355
 612,24.48,R8,,referee,-23.53,34.34,detected,0.341
+613,24.52,ball,,ball,-30.83,-11.29,interpolated,
 613,24.52,A99,Away,goalkeeper,29.19,-2.44,detected,0.843
 613,24.52,H51,Home,goalkeeper,-44.43,0.32,detected,0.829
 613,24.52,A11,Away,player,-28.35,0.01,detected,0.78
@@ -16094,6 +16166,7 @@ frame,time_s,track_id,team,role,x,y,source,confidence
 613,24.52,R2,,referee,10.4,-34.2,detected,0.897
 613,24.52,R7,,referee,-43.96,34.71,detected,0.344
 613,24.52,R8,,referee,-23.57,34.34,detected,0.333
+614,24.56,ball,,ball,-30.77,-11.32,interpolated,
 614,24.56,A99,Away,goalkeeper,29.18,-2.36,detected,0.854
 614,24.56,H51,Home,goalkeeper,-44.5,0.35,detected,0.805
 614,24.56,A11,Away,player,-28.45,0.12,detected,0.758
@@ -16120,6 +16193,7 @@ frame,time_s,track_id,team,role,x,y,source,confidence
 614,24.56,R2,,referee,10.38,-34.2,detected,0.893
 614,24.56,R7,,referee,-43.96,34.71,detected,0.338
 614,24.56,R8,,referee,-23.62,34.33,detected,0.356
+615,24.6,ball,,ball,-30.71,-11.36,interpolated,
 615,24.6,A99,Away,goalkeeper,29.17,-2.32,detected,0.849
 615,24.6,H51,Home,goalkeeper,-44.59,0.4,detected,0.764
 615,24.6,A11,Away,player,-28.54,0.2,detected,0.724
@@ -16140,12 +16214,13 @@ frame,time_s,track_id,team,role,x,y,source,confidence
 615,24.6,H27,Home,player,-4.33,14.07,detected,0.78
 615,24.6,H36,Home,player,-5.59,-33.41,detected,0.907
 615,24.6,H49,Home,player,-32.58,4.05,detected,0.74
-615,24.6,H7,Home,player,-7.38,-6.36,detected,0.753
+615,24.6,H7,Home,player,-7.38,-6.38,detected,0.753
 615,24.6,H9,Home,player,5.41,-3.61,detected,0.825
 615,24.6,R1,,referee,-2.48,-6.06,detected,0.866
 615,24.6,R2,,referee,10.35,-34.2,detected,0.868
 615,24.6,R7,,referee,-43.96,34.71,detected,0.327
 615,24.6,R8,,referee,-23.68,34.33,detected,0.368
+616,24.64,ball,,ball,-30.64,-11.39,interpolated,
 616,24.64,A99,Away,goalkeeper,29.16,-2.28,detected,0.843
 616,24.64,H51,Home,goalkeeper,-44.68,0.45,detected,0.747
 616,24.64,A11,Away,player,-28.63,0.28,detected,0.728
@@ -16166,12 +16241,13 @@ frame,time_s,track_id,team,role,x,y,source,confidence
 616,24.64,H27,Home,player,-4.3,14.16,detected,0.786
 616,24.64,H36,Home,player,-5.56,-33.44,detected,0.907
 616,24.64,H49,Home,player,-32.69,4.22,detected,0.756
-616,24.64,H7,Home,player,-7.44,-6.13,detected,0.754
+616,24.64,H7,Home,player,-7.44,-6.18,detected,0.754
 616,24.64,H9,Home,player,5.38,-3.55,detected,0.834
 616,24.64,R1,,referee,-2.5,-6.07,detected,0.872
 616,24.64,R2,,referee,10.33,-34.2,detected,0.853
 616,24.64,R7,,referee,-43.96,34.71,detected,0.336
 616,24.64,R8,,referee,-23.74,34.33,detected,0.357
+617,24.68,ball,,ball,-30.58,-11.42,interpolated,
 617,24.68,A99,Away,goalkeeper,29.15,-2.23,detected,0.846
 617,24.68,H51,Home,goalkeeper,-44.77,0.5,detected,0.744
 617,24.68,A11,Away,player,-28.73,0.37,detected,0.722
@@ -16192,12 +16268,13 @@ frame,time_s,track_id,team,role,x,y,source,confidence
 617,24.68,H27,Home,player,-4.27,14.26,detected,0.785
 617,24.68,H36,Home,player,-5.53,-33.47,detected,0.913
 617,24.68,H49,Home,player,-32.77,4.36,detected,0.737
-617,24.68,H7,Home,player,-7.5,-5.82,detected,0.663
+617,24.68,H7,Home,player,-7.49,-5.98,detected,0.663
 617,24.68,H9,Home,player,5.36,-3.5,detected,0.83
 617,24.68,R1,,referee,-2.51,-6.08,detected,0.873
 617,24.68,R2,,referee,10.3,-34.21,detected,0.865
 617,24.68,R7,,referee,-43.96,34.71,detected,0.326
 617,24.68,R8,,referee,-23.81,34.34,detected,0.34
+618,24.72,ball,,ball,-30.52,-11.46,interpolated,
 618,24.72,A99,Away,goalkeeper,29.15,-2.19,detected,0.847
 618,24.72,H51,Home,goalkeeper,-44.87,0.56,detected,0.664
 618,24.72,A11,Away,player,-28.82,0.48,detected,0.727
@@ -16218,7 +16295,7 @@ frame,time_s,track_id,team,role,x,y,source,confidence
 618,24.72,H27,Home,player,-4.25,14.36,detected,0.797
 618,24.72,H36,Home,player,-5.51,-33.5,detected,0.914
 618,24.72,H49,Home,player,-32.85,4.49,detected,0.754
-618,24.72,H7,Home,player,-7.58,-5.41,detected,0.646
+618,24.72,H7,Home,player,-7.54,-5.79,detected,0.646
 618,24.72,H9,Home,player,5.33,-3.44,detected,0.844
 618,24.72,R1,,referee,-2.53,-6.07,detected,0.874
 618,24.72,R2,,referee,10.27,-34.21,detected,0.892
@@ -16245,7 +16322,7 @@ frame,time_s,track_id,team,role,x,y,source,confidence
 619,24.76,H27,Home,player,-4.22,14.42,detected,0.803
 619,24.76,H36,Home,player,-5.48,-33.53,detected,0.912
 619,24.76,H49,Home,player,-32.93,4.62,detected,0.737
-619,24.76,H7,Home,player,-7.62,-5.22,detected,0.525
+619,24.76,H7,Home,player,-7.57,-5.64,detected,0.525
 619,24.76,H9,Home,player,5.31,-3.39,detected,0.839
 619,24.76,R1,,referee,-2.55,-6.07,detected,0.87
 619,24.76,R2,,referee,10.23,-34.22,detected,0.887
@@ -16272,7 +16349,7 @@ frame,time_s,track_id,team,role,x,y,source,confidence
 620,24.8,H27,Home,player,-4.2,14.46,detected,0.805
 620,24.8,H36,Home,player,-5.46,-33.56,detected,0.912
 620,24.8,H49,Home,player,-33.0,4.73,detected,0.729
-620,24.8,H7,Home,player,-7.66,-5.04,detected,0.325
+620,24.8,H7,Home,player,-7.6,-5.52,detected,0.325
 620,24.8,H9,Home,player,5.29,-3.34,detected,0.824
 620,24.8,R1,,referee,-2.57,-6.06,detected,0.86
 620,24.8,R2,,referee,10.2,-34.23,detected,0.903
@@ -16299,7 +16376,7 @@ frame,time_s,track_id,team,role,x,y,source,confidence
 621,24.84,H27,Home,player,-4.19,14.48,detected,0.807
 621,24.84,H36,Home,player,-5.45,-33.58,detected,0.912
 621,24.84,H49,Home,player,-33.05,4.8,detected,0.716
-621,24.84,H7,Home,player,-7.69,-4.9,detected,0.38
+621,24.84,H7,Home,player,-7.62,-5.46,detected,0.38
 621,24.84,H9,Home,player,5.28,-3.31,detected,0.822
 621,24.84,R1,,referee,-2.58,-6.06,detected,0.87
 621,24.84,R2,,referee,10.18,-34.24,detected,0.903
@@ -16326,7 +16403,7 @@ frame,time_s,track_id,team,role,x,y,source,confidence
 622,24.88,H27,Home,player,-4.18,14.5,detected,0.806
 622,24.88,H36,Home,player,-5.44,-33.59,detected,0.914
 622,24.88,H49,Home,player,-33.08,4.86,detected,0.703
-622,24.88,H7,Home,player,-7.72,-4.75,detected,0.132
+622,24.88,H7,Home,player,-7.64,-5.42,detected,0.132
 622,24.88,H9,Home,player,5.27,-3.28,detected,0.843
 622,24.88,R1,,referee,-2.59,-6.06,detected,0.863
 622,24.88,R2,,referee,10.16,-34.24,detected,0.905

@@ -41,3 +41,29 @@ ball_drop:
   - [101, 102]
   - [160, 170]
   - [607, 607]
+
+# Where the ball is on the ground, in pixels of the video, read from the picture by eye.
+ball:
+  # Lying still at A99's feet.
+  0: [3239, 319]
+  # A99's long kick reaches A18, who heads it down, and it bounces towards A6. In the air the
+  # ball looks further away than it is, so its shadow gives the row and the ball the column.
+  184: [2621, 303]
+  186: [2630, 310]
+  190: [2645, 327]
+  194: [2659, 345]
+  199: [2675, 358]
+  205: [2693, 377]
+  212: [2710, 403]
+  220: [2739, 432]
+  228: [2764, 468]
+  232: [2780, 484]
+  # At H15's feet.
+  604: [1008, 370]
+  612: [1018, 367]
+
+# Straight lines between the frames above and the detections at each end.
+ball_lines:
+  - [0, 18]
+  - [138, 232]
+  - [598, 619]

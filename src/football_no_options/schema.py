@@ -62,6 +62,11 @@ class Clip:
     tracking: pd.DataFrame
     events: pd.DataFrame
 
+    @property
+    def is_labels(self) -> bool:
+        """Are the positions the dataset's labels, and not our own tracking?"""
+        return bool((self.tracking["source"] == "label").any())
+
 
 # ---------------------------------------------------------------------------
 # Reading and writing

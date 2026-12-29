@@ -136,6 +136,26 @@ button:hover {
   max-height: max(340px, calc(100vh - 440px));
 }
 
+.positions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 8px;
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+.positions button {
+  min-height: 32px;
+  padding: 2px 10px;
+}
+
+.positions button[aria-pressed="true"] {
+  color: var(--ink);
+  background: var(--grass);
+  font-weight: 600;
+}
+
 .side {
   display: grid;
   align-content: start;

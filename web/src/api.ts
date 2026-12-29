@@ -19,6 +19,7 @@ export interface Clip {
   pitch_width: number;
   credit: string;
   has_video: boolean;
+  positions: "tracking" | "labels";
   passes: Pass[];
 }
 

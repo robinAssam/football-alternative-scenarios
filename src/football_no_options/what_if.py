@@ -21,11 +21,21 @@ from .pass_model import DEFAULT, pass_chance
 from .schema import BALL_ID, Clip
 from .threat import threat
 
-# From `scripts/tune_smoothing.py`: the window that recovers speeds best from positions
-# rounded to SoccerTrack's grid, and the errors that are left (per axis).
-WINDOW = 51  # frames, 2 seconds
-POSITION_ERROR = 0.15  # metres
-VELOCITY_ERROR = 0.2  # metres per second
+WINDOW = 51  # frames, 2 seconds: the best for the labels, and good for our tracking
+
+
+@dataclass(frozen=True)
+class Errors:
+    """Typical errors left after smoothing, per axis."""
+
+    position: float  # metres
+    velocity: float  # metres per second
+
+
+# From `scripts/tune_smoothing.py`: what rounding to SoccerTrack's grid leaves behind.
+LABEL_ERRORS = Errors(0.15, 0.2)
+# From `scripts/measure_tracking_error.py`: how much our tracking and the labels vary against each other.
+TRACKING_ERRORS = Errors(0.6, 0.3)
 
 REPEATS = 50
 RANGE = (10, 90)  # percentiles: 8 of 10 repeats fall inside
@@ -73,6 +83,7 @@ class WhatIf:
     def __init__(self, clip: Clip):
         self.clip = clip
         self.table = wide_table(clip)
+        self.errors = LABEL_ERRORS if clip.is_labels else TRACKING_ERRORS
         keepers = clip.tracking[clip.tracking.role == "goalkeeper"].drop_duplicates("team")
         self.goalkeepers = {team: i[1:] for team, i in zip(keepers.team, keepers.track_id, strict=True)}
 
@@ -144,7 +155,7 @@ class WhatIf:
         size = self.clip.info.pitch_length, self.clip.info.pitch_width
         own, opponents = (threat(target, team, *size) for team in self._teams(passer_id))
         result, value = score(table)
-        repeats = [score(row) for row in shifted(table)]
+        repeats = [score(row) for row in shifted(table, self.errors)]
         chance_low, chance_high = np.percentile([r.chance for r, _ in repeats], RANGE)
         value_low, value_high = np.percentile([v for _, v in repeats], RANGE)
         return Estimate(
@@ -204,11 +215,11 @@ def meeting_point(row: pd.Series, receiver_id: str) -> tuple[float, float]:
     return float(x), float(y)
 
 
-def shifted(table: pd.DataFrame) -> list[pd.DataFrame]:
+def shifted(table: pd.DataFrame, errors: Errors) -> list[pd.DataFrame]:
     """Copies of one frame with every position and velocity off by a typical error.
 
     The same shifts every time, so asking the same question twice gives the same answer.
     """
-    error = np.array([VELOCITY_ERROR if c.endswith(("_vx", "_vy")) else POSITION_ERROR for c in table])
+    error = np.array([errors.velocity if c.endswith(("_vx", "_vy")) else errors.position for c in table])
     shifts = np.random.default_rng(0).normal(size=(REPEATS, len(error))) * error
     return [table + shift for shift in shifts]

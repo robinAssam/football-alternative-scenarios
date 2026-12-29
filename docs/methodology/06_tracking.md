@@ -13,7 +13,8 @@ detector runs through ONNX Runtime. Windows Smart App Control blocks PyTorch, an
 2. **Follow them.** ByteTrack. BoT-SORT gave the same positions but 4 id swaps instead of 2.
 3. **Teams.** The middle shirt colour over a whole track, grouped by likeness. The two most common shirts are the teams.
    A track is cut where two people swap shirts, because then the tracker has mixed them up.
-4. **To metres.** A camera model fitted to the dataset's 65 marked points. Feet are the bottom centre of each box.
+4. **To metres.** A camera model fitted to the dataset's 65 marked points. Feet are the bottom centre of each box, or
+   worked out from the player's height when someone hides them ([step 7](07_our_tracking.md)).
 5. **Clean up.** Positions are smoothed over 0.36 s. Gaps up to 0.5 s are filled and marked `interpolated`.
 6. **Corrections by hand**, in [`117093.yaml`](../../data/corrections/117093.yaml).
 
@@ -31,10 +32,10 @@ Compared with the dataset's labels, on all 625 frames. "Before" is fully automat
 
 | | Target | Before | After | Before, flat pitch | After, flat pitch |
 |---|---|---|---|---|---|
-| Players within 2 m of their label | 95% | **61.5%** | 61.6% | 91.1% | 91.2% |
+| Players within 2 m of their label | 95% | **61.5%** | 61.4% | 91.2% | 91.2% |
 | Players within 4 m | | 99.2% | 99.2% | 99.9% | 99.9% |
-| Median distance | 1.0 m | **1.60 m** | 1.60 m | 0.83 m | 0.83 m |
-| 95% within | 2.5 m | **3.23 m** | 3.23 m | 2.38 m | 2.36 m |
+| Median distance | 1.0 m | **1.61 m** | 1.61 m | 0.83 m | 0.83 m |
+| 95% within | 2.5 m | **3.23 m** | 3.23 m | 2.37 m | 2.36 m |
 | Id swaps | 0 after | 2 | 0 | 2 | 0 |
 | Tracks on the right team | 100% after | 100% | 100% | 100% | 100% |
 
@@ -54,20 +55,20 @@ The detector itself does not miss people: 99.2% have a match within 4 m. So it w
 - **Names.** Automatic ids are H1, H2 and so on. Nine shirt numbers can be read in the video. The other 13 were **taken from
   the labels**, so a video without labels would not have them.
 - **One mix-up.** A8 runs in front of H7 and their tracks break into pieces. The frames were found with the labels.
-- **The ball.** Six detections that were a mark on the grass, a boot or a shirt number were removed.
+- **The ball.** Six detections that were a mark on the grass, a boot or a shirt number were removed. Thirteen positions were
+  placed by hand, and the frames between them filled with straight lines.
 
 ## The ball
-It has a position in 88% of frames. Of 28 random automatic detections checked by eye, 27 were the ball. There are gaps in
-frames 146–184 and 599–618. The labels' ball is only a straight line between events, so the distance to it (1.3 m)
-is not a measure of accuracy.
+Detection alone gives a position in 93% of frames. Of 28 random ones checked by eye, 27 were the ball. After the corrections
+it has a position in every frame. The labels' ball is only a straight line between events, so the distance to it is not
+a measure of accuracy.
 
 ## Limits
 - **One clip, and the rules were adjusted while looking at it.** Shirt limits, the swap rule and the ball rules were changed
   until this clip came out right. Expect worse on another match.
-- **A ball in the air is placed as if on the ground**, so it appears too far from the camera until it lands.
-- **Some positions jump.** In 63 player-frames (0.5%) someone moves faster than 9 m/s, up to 16 m/s, which is not
-  believable. Only 2 of them are within 2.5 m of another player, so crossings do not explain it. The cause is not
-  known yet; speeds need more smoothing before the what-if uses them.
+- **A ball in the air is placed as if on the ground**, so it appears too far from the camera until it lands. The one long
+  kick was corrected by hand.
+- **A few positions still jump** when someone runs in front of a player and hides part of their legs.
 - **Marked points are needed** for each camera. The dataset has them; a new video would need them clicked by hand.
 - **Goalkeepers and referees** are found by standing furthest left or right, and by wearing neither shirt. A
   goalkeeper dressed like either team would be missed.

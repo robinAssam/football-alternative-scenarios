@@ -8,6 +8,7 @@ import argparse
 from dataclasses import replace
 from pathlib import Path
 
+import numpy as np
 import pandas as pd
 
 from football_no_options.schema import Clip, load_clip, save_clip
@@ -38,9 +39,9 @@ def main() -> None:
         _list_ids(tidy(on_flat.rows(), fps, count), labels.tracking)
     corrections = Corrections() if args.botsort else Corrections.load(args.corrections)
     columns = {}
-    for name, rows in (("", tracks.rows()), ("flat ", on_flat.rows())):
+    for name, rows, by in (("", tracks.rows(), camera), ("flat ", on_flat.rows(), flat)):
         columns[f"{name}before"] = score(tidy(rows, fps, count), labels.tracking)
-        columns[f"{name}after"] = score(tidy(correct(rows, corrections), fps, count), labels.tracking)
+        columns[f"{name}after"] = score(tidy(correct(rows, corrections, by), fps, count), labels.tracking)
     print(pd.DataFrame(columns).round(3).to_string())
     if args.botsort:
         return
@@ -48,14 +49,14 @@ def main() -> None:
     info = replace(
         labels.info, model_versions={"detector": f"{MODEL}@{MODEL_REVISION[:7]}", "tracker": "ByteTrack"}
     )
-    table = tidy(correct(tracks.rows(), corrections), fps, count)
+    table = tidy(correct(tracks.rows(), corrections, camera), fps, count)
     save_clip(Clip(info, table, labels.events), args.output)
     print(f"saved {args.output}")
 
 
 def _moved(boxes: pd.DataFrame, camera: Camera) -> pd.DataFrame:
     """The same boxes, placed on the pitch by another camera."""
-    x, y = camera.to_pitch(boxes.assign(u=(boxes.left + boxes.right) / 2)[["u", "bottom"]].to_numpy()).T
+    x, y = camera.to_pitch(np.c_[(boxes.left + boxes.right) / 2, boxes.get("foot", boxes.bottom)]).T
     return boxes.assign(x=x, y=y)
 
 
