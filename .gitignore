@@ -1,0 +1,20 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+*.egg-info/
+
+# IDE
+.idea/
+.vscode/
+
+# Secrets
+.env
+
+# Downloaded or generated, never committed: match video, labels and full clips
+data/raw/
+data/clips/
+*.mp4

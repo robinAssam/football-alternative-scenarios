@@ -1,0 +1,7 @@
+# Exact versions, used on the laptop and by the GitHub checks.
+# Windows Smart App Control blocks some newer NumPy and pandas builds; these load.
+numpy==2.3.5
+pandas==2.3.3
+pytest==9.2.0
+ruff==0.17.8
+-e .
