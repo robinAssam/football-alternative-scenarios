@@ -69,6 +69,7 @@ function Player({ id, versions, shown, onChoose, onClip }: Props) {
     const onKey = (event: KeyboardEvent) => {
       if (event.ctrlKey || event.metaKey || event.altKey) return;
       if ((event.target as Element).closest?.("dialog")) return; // the menu needs these keys itself
+      if (event.key === " " && (event.target as Element).matches?.("[role=switch]")) return; // it turns the switch
       const actions: Record<string, () => void> = {
         " ": toggle,
         ArrowLeft: () => step(-1),
@@ -145,16 +146,27 @@ function Player({ id, versions, shown, onChoose, onClip }: Props) {
         </output>
       </div>
 
-      <div className="choices" role="group" aria-label="Positions shown">
-        <span>Positions:</span>
-        {versions.map(({ clip: { id: version, positions } }, index) => (
-          <button key={version} type="button" aria-pressed={version === clip.id} onClick={() => onChoose(index)}>
-            {POSITIONS[positions]}
-          </button>
-        ))}
-        {clip.positions === "tracking" && (
-          <span>Faded players were hidden for a moment, so their position is filled in.</span>
-        )}
+      <div className="toolbar">
+        <div className="choices" role="group" aria-label="Positions shown">
+          <span>Positions:</span>
+          {versions.map(({ clip: { id: version, positions } }, index) => (
+            <button key={version} type="button" aria-pressed={version === clip.id} onClick={() => onChoose(index)}>
+              {POSITIONS[positions]}
+            </button>
+          ))}
+          {clip.positions === "tracking" && (
+            <span>Faded players were hidden for a moment, so their position is filled in.</span>
+          )}
+        </div>
+        <label className="switch">
+          <input
+            type="checkbox"
+            role="switch"
+            checked={settings.pitchControl}
+            onChange={(event) => change({ pitchControl: event.target.checked })}
+          />
+          Pitch control
+        </label>
       </div>
 
       <div className="below">
@@ -167,7 +179,9 @@ function Player({ id, versions, shown, onChoose, onClip }: Props) {
                 ? "Pause to see pitch control."
                 : control.error
                   ? `No pitch control here. ${control.error}`
-                  : "Pitch control: blue where Home would probably win the ball if it were played there now, orange where Away would. Plain grass is even."}
+                  : !control.image
+                    ? "Calculating pitch control…"
+                    : "Pitch control: blue where Home would probably win the ball if it were played there now, orange where Away would. Plain grass is even."}
             </p>
           )}
           <Explanation />

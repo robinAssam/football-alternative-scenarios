@@ -1,0 +1,349 @@
+{
+ "real": [
+  {
+   "frame": 61,
+   "target": [
+    -21.559033311752774,
+    -9.833013246716693
+   ],
+   "receiver_id": "H98",
+   "offside": false,
+   "chance": 0.9876839301144253,
+   "chance_low": 0.9872289448012802,
+   "chance_high": 0.988287477857766,
+   "safety": 84,
+   "safety_low": 81,
+   "safety_high": 84,
+   "value": 0.005798943988417606,
+   "value_low": 0.005788142322739772,
+   "value_high": 0.005813272628828245,
+   "threat_id": "A38",
+   "threat_gap": 4.408480112335399
+  },
+  {
+   "frame": 136,
+   "target": [
+    -5.158412280344228,
+    -6.119999999998964
+   ],
+   "receiver_id": "H68",
+   "offside": false,
+   "chance": 0.88600963198287,
+   "chance_low": 0.8740947588421045,
+   "chance_high": 0.8932883293663325,
+   "safety": 30,
+   "safety_low": 29,
+   "safety_high": 32,
+   "value": 0.0063359743419338635,
+   "value_low": 0.006101981834549269,
+   "value_high": 0.006478918427962183,
+   "threat_id": "A38",
+   "threat_gap": 5.081036922551617
+  },
+  {
+   "frame": 165,
+   "target": [
+    -17.743546015786926,
+    -2.3901630538325667
+   ],
+   "receiver_id": "H98",
+   "offside": false,
+   "chance": 0.9863762006468251,
+   "chance_low": 0.9856390619184163,
+   "chance_high": 0.9873428444815935,
+   "safety": 79,
+   "safety_low": 79,
+   "safety_high": 81,
+   "value": 0.006302952821754942,
+   "value_low": 0.006286372363829511,
+   "value_high": 0.006324695536950292,
+   "threat_id": "A11",
+   "threat_gap": 4.120322141991625
+  },
+  {
+   "frame": 207,
+   "target": [
+    -11.57576679567102,
+    16.457990379887388
+   ],
+   "receiver_id": "H99",
+   "offside": false,
+   "chance": 0.9875280126555013,
+   "chance_low": 0.9867624761362896,
+   "chance_high": 0.9881048881235122,
+   "safety": 84,
+   "safety_low": 81,
+   "safety_high": 84,
+   "value": 0.0069679951477326805,
+   "value_low": 0.006952894314464477,
+   "value_high": 0.006979374487633958,
+   "threat_id": "A8",
+   "threat_gap": 8.527940102052364
+  },
+  {
+   "frame": 285,
+   "target": [
+    24.31780537717842,
+    17.312206858034045
+   ],
+   "receiver_id": "H26",
+   "offside": false,
+   "chance": 0.2956419987186972,
+   "chance_low": 0.2664299684863073,
+   "chance_high": 0.34654143824409367,
+   "safety": 2,
+   "safety_low": 1,
+   "safety_high": 2,
+   "value": 0.001367209650433228,
+   "value_low": 0.000684680100150223,
+   "value_high": 0.0025564584391191397,
+   "threat_id": "A13",
+   "threat_gap": 0.7071237987777712
+  },
+  {
+   "frame": 355,
+   "target": [
+    17.06236038967445,
+    20.7603233902938
+   ],
+   "receiver_id": "A13",
+   "offside": false,
+   "chance": 0.9829175427419012,
+   "chance_low": 0.9791828912856783,
+   "chance_high": 0.9830450456119906,
+   "safety": 74,
+   "safety_low": 69,
+   "safety_high": 74,
+   "value": 0.005898224676546453,
+   "value_low": 0.0058223267255525495,
+   "value_high": 0.0059008158705839845,
+   "threat_id": "H26",
+   "threat_gap": 5.398109295902344
+  },
+  {
+   "frame": 407,
+   "target": [
+    13.384714232498855,
+    10.074425258364174
+   ],
+   "receiver_id": "A11",
+   "offside": false,
+   "chance": 0.9180938019905143,
+   "chance_low": 0.9021408563799023,
+   "chance_high": 0.9272399449291522,
+   "safety": 38,
+   "safety_low": 34,
+   "safety_high": 41,
+   "value": 0.005437856626065079,
+   "value_low": 0.005106443844694078,
+   "value_high": 0.005627862205228738,
+   "threat_id": "H68",
+   "threat_gap": 3.687026276870899
+  },
+  {
+   "frame": 533,
+   "target": [
+    22.58739754268542,
+    3.8055169976682817
+   ],
+   "receiver_id": "H76",
+   "offside": false,
+   "chance": 0.8655694403987495,
+   "chance_low": 0.8482313361709058,
+   "chance_high": 0.879302778040752,
+   "safety": 28,
+   "safety_low": 25,
+   "safety_high": 29,
+   "value": 0.015219801716727016,
+   "value_low": 0.014793075397557674,
+   "value_high": 0.015557807334000334,
+   "threat_id": "A14",
+   "threat_gap": 3.854783849068304
+  },
+  {
+   "frame": 566,
+   "target": [
+    19.55437437598209,
+    -0.5643332045747905
+   ],
+   "receiver_id": "H30",
+   "offside": false,
+   "chance": 0.8223777167648236,
+   "chance_low": 0.8024351177948493,
+   "chance_high": 0.8363798577594912,
+   "safety": 22,
+   "safety_low": 20,
+   "safety_high": 23,
+   "value": 0.012739088007570372,
+   "value_low": 0.012274505854251511,
+   "value_high": 0.013065281440240365,
+   "threat_id": "A14",
+   "threat_gap": 1.2660963675175883
+  },
+  {
+   "frame": 578,
+   "target": [
+    21.64364051016309,
+    1.182158586657463
+   ],
+   "receiver_id": "H76",
+   "offside": false,
+   "chance": 0.7929803797103582,
+   "chance_low": 0.7641816834976802,
+   "chance_high": 0.8121266110407173,
+   "safety": 19,
+   "safety_low": 17,
+   "safety_high": 21,
+   "value": 0.013008568964943632,
+   "value_low": 0.01231099517836513,
+   "value_high": 0.0134723368032233,
+   "threat_id": null,
+   "threat_gap": null
+  }
+ ],
+ "safer": [
+  null,
+  {
+   "frame": 136,
+   "target": [
+    -13.868605991483983,
+    14.476521428455316
+   ],
+   "receiver_id": "H99",
+   "offside": false,
+   "chance": 0.9851634733111688,
+   "chance_low": 0.9840337936988661,
+   "chance_high": 0.9859016253138049,
+   "safety": 77,
+   "safety_low": 75,
+   "safety_high": 79,
+   "value": 0.006648519456035443,
+   "value_low": 0.006625353833693234,
+   "value_high": 0.0066636562703480924,
+   "threat_id": "A8",
+   "threat_gap": 5.210109994507768
+  },
+  null,
+  {
+   "frame": 207,
+   "target": [
+    -32.029065842235546,
+    3.1728598631136724
+   ],
+   "receiver_id": "H1",
+   "offside": false,
+   "chance": 0.9903067396179034,
+   "chance_low": 0.9903067396177807,
+   "chance_high": 0.990306739617937,
+   "safety": 99,
+   "safety_low": 99,
+   "safety_high": 99,
+   "value": 0.004611481731690538,
+   "value_low": 0.004611481731684926,
+   "value_high": 0.004611481731692078,
+   "threat_id": "A11",
+   "threat_gap": 14.49002164642314
+  },
+  {
+   "frame": 285,
+   "target": [
+    14.370108410208447,
+    -27.42880959123373
+   ],
+   "receiver_id": "H57",
+   "offside": false,
+   "chance": 0.9593973489928612,
+   "chance_low": 0.9542436547417988,
+   "chance_high": 0.9646007822612854,
+   "safety": 53,
+   "safety_low": 51,
+   "safety_high": 56,
+   "value": 0.01162761720676443,
+   "value_low": 0.011532794370485511,
+   "value_high": 0.011723355191375828,
+   "threat_id": "A8",
+   "threat_gap": 1.2364134620222407
+  },
+  {
+   "frame": 355,
+   "target": [
+    44.141403494578384,
+    17.415906983703874
+   ],
+   "receiver_id": "A99",
+   "offside": false,
+   "chance": 0.988701364022048,
+   "chance_low": 0.9885086365706672,
+   "chance_high": 0.989247484069823,
+   "safety": 87,
+   "safety_low": 87,
+   "safety_high": 87,
+   "value": 0.002893779100956388,
+   "value_low": 0.0028875104165302827,
+   "value_high": 0.002911542290443637,
+   "threat_id": "H26",
+   "threat_gap": 3.978416594299613
+  },
+  {
+   "frame": 407,
+   "target": [
+    27.29999999999465,
+    -2.5484761277184687
+   ],
+   "receiver_id": "A14",
+   "offside": false,
+   "chance": 0.9884772074033844,
+   "chance_low": 0.9878376272202143,
+   "chance_high": 0.9892676173127823,
+   "safety": 84,
+   "safety_low": 84,
+   "safety_high": 87,
+   "value": 0.0052287577427565304,
+   "value_low": 0.005209728057734602,
+   "value_high": 0.005252275124954806,
+   "threat_id": "H76",
+   "threat_gap": 5.54964654347403
+  },
+  {
+   "frame": 533,
+   "target": [
+    16.350737610440998,
+    8.580019380773052
+   ],
+   "receiver_id": "H26",
+   "offside": false,
+   "chance": 0.9197873745788391,
+   "chance_low": 0.9106891921671422,
+   "chance_high": 0.9259163329504074,
+   "safety": 39,
+   "safety_low": 36,
+   "safety_high": 40,
+   "value": 0.013122924533659057,
+   "value_low": 0.012926579126608629,
+   "value_high": 0.013255191922001766,
+   "threat_id": "A11",
+   "threat_gap": 2.7086920479232113
+  },
+  null,
+  {
+   "frame": 578,
+   "target": [
+    9.406485825020555,
+    2.6894960645904784
+   ],
+   "receiver_id": "H68",
+   "offside": false,
+   "chance": 0.9456431440656531,
+   "chance_low": 0.9386087373764471,
+   "chance_high": 0.9501433608188883,
+   "safety": 47,
+   "safety_low": 44,
+   "safety_high": 49,
+   "value": 0.011315572105004596,
+   "value_low": 0.011173758238645411,
+   "value_high": 0.011406296620294553,
+   "threat_id": "A13",
+   "threat_gap": 1.6303838335517784
+  }
+ ]
+}

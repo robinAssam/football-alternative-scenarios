@@ -312,6 +312,57 @@ button:hover {
   font-weight: 600;
 }
 
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px 16px;
+}
+
+.switch {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 36px;
+  font-size: 0.9rem;
+  cursor: pointer;
+}
+
+.switch input {
+  appearance: none;
+  position: relative;
+  width: 40px;
+  height: 22px;
+  margin: 0;
+  background: var(--soft);
+  border: 1px solid var(--muted);
+  border-radius: 11px;
+  cursor: pointer;
+}
+
+.switch input::before {
+  content: "";
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 14px;
+  height: 14px;
+  background: var(--muted);
+  border-radius: 50%;
+  transition: transform 0.15s;
+}
+
+.switch input:checked {
+  background: var(--accent);
+  border-color: var(--accent);
+}
+
+.switch input:checked::before {
+  background: var(--on-accent);
+  transform: translateX(18px);
+}
+
 .side {
   display: grid;
   align-content: start;
@@ -376,8 +427,12 @@ button:hover {
   font-size: 0.8rem;
 }
 
-.what-if .clear {
-  justify-self: start;
+.what-if .actions {
+  display: flex;
+  gap: 8px;
+}
+
+.what-if .actions button {
   padding: 0 12px;
 }
 
@@ -385,7 +440,7 @@ button:hover {
   cursor: crosshair;
 }
 
-.asking .person {
+.movable .person[data-id] {
   cursor: grab;
   touch-action: none; /* so a finger drags the player, not the page */
 }
@@ -615,6 +670,10 @@ header .key.Away {
 @media (prefers-reduced-motion: reduce) {
   .menu[open] {
     animation: none;
+  }
+
+  .switch input::before {
+    transition: none;
   }
 }
 

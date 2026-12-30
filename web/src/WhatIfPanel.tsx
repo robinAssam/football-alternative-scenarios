@@ -12,7 +12,7 @@ interface Props {
 }
 
 export function WhatIfPanel({ whatIf, playing, frame, fps }: Props) {
-  const { holder, realPass, answer, real, safer, asked, moved, clear } = whatIf;
+  const { holder, realPass, answer, real, safer, asked, moved, undo, clear } = whatIf;
   const yours = answer?.estimate;
   const passes = realPass ? [yours, real?.estimate, safer?.estimate] : [yours, undefined];
 
@@ -23,13 +23,13 @@ export function WhatIfPanel({ whatIf, playing, frame, fps }: Props) {
         <p>
           {playing
             ? "Pause when a player has the ball."
-            : "Nobody has the ball in this frame. Pick a pass from the list, or step to when a player has it."}
+            : "Nobody has the ball in this frame. You can still drag players to move them. To try a pass, pick one from the list, or step to when a player has the ball."}
         </p>
       ) : (
         <>
           <p>
-            <strong>{shirt(holder)}</strong> has the ball. Click a teammate or a spot to pass there. Drag a player to move
-            them first.
+            <strong>{shirt(holder)}</strong> has the ball. Click a teammate or a spot to pass there. Drag any other player
+            to move them first, as many as you like.
           </p>
           {(yours || real?.estimate) && (
             <table>
@@ -84,16 +84,29 @@ export function WhatIfPanel({ whatIf, playing, frame, fps }: Props) {
               {realPass.completed ? " and it arrived." : " and it was lost."} The model is not told that.
             </p>
           )}
-          {(asked || moved) && (
-            <button type="button" className="clear" onClick={clear}>
-              Clear
-            </button>
-          )}
           <p className="note">
             *See "How the scores are calculated". These are model estimates, not predictions of what would have happened.
             The small ranges cover errors in the positions only.
           </p>
         </>
+      )}
+      {moved.length > 0 && (
+        <p>
+          Moved: {moved.map(({ id }) => `${id[0] === "H" ? "Home" : "Away"} ${shirt(id)}`).join(", ")}.
+          {holder && " Your pass uses the new positions. The real and safer passes use the original ones."}
+        </p>
+      )}
+      {(asked || moved.length > 0) && (
+        <div className="actions">
+          {moved.length > 0 && (
+            <button type="button" onClick={undo}>
+              Undo last move
+            </button>
+          )}
+          <button type="button" className="clear" onClick={clear}>
+            Reset
+          </button>
+        </div>
       )}
     </section>
   );

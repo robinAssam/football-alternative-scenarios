@@ -12,6 +12,21 @@ uses it, so the first visit can take about a minute to load. Runs smoother local
 See the [notes](docs/methodology/README.md)
 for how it works.
 
+## Features
+- **Video and tactics board together.** The match video and a bird's-eye view of the pitch show the same moment, on three
+  clips.
+- **Try a different pass.** Pause when a player has the ball and click a teammate or a spot. The page compares your pass with
+  the real one, and with a safer one if there was one.
+- **Correct several players' positions.** Pause and drag as many players as you like, as a coach would when going through a
+  clip. Dashed lines show where they came from. Undo one move at a time, or reset them all.
+- **See who controls the pitch.** Switch on pitch control above the pitch or in the menu: blue areas favour Home and orange ones Away. It is redrawn
+  every time you move a player.
+
+![Dragging three blue players: the pitch control changes, and the pass to #6 becomes much riskier](docs/images/move_players.gif)
+
+In this example, #8 could have made a safe pass to #6. After three blue players are moved, the safety of that pass drops from 81
+to 10 out of 99. These are a model's estimates, not proof of what would have happened.
+
 ## Quick start
 Requires Python 3.11+, and Node.js 22.12+ to build the page.
 

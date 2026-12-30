@@ -1,5 +1,5 @@
 import type { Clip, Track } from "./api";
-import { passAt, positionAt, shirt } from "./frames";
+import { latest, passAt, positionAt, shirt } from "./frames";
 import type { Settings } from "./settings";
 import { usePointer } from "./usePointer";
 import type { useWhatIf } from "./useWhatIf";
@@ -20,9 +20,9 @@ interface Props {
 /** The bird's-eye view. SVG's y axis points down and ours up, hence the minus signs. */
 export function Pitch({ clip, tracks, frame, whatIf, settings, control }: Props) {
   const { pitch_length: length, pitch_width: width } = clip;
-  const { holder, answer, aim, move } = whatIf;
-  const { dragged, handlers } = usePointer({ holder, length, width, onAim: aim, onMove: move });
-  const moved = dragged ?? whatIf.moved;
+  const { holder, canMove, answer, aim, move } = whatIf;
+  const { dragged, handlers } = usePointer({ enabled: canMove, holder, length, width, onAim: aim, onMove: move });
+  const moved = dragged ? latest([...whatIf.moved, dragged]) : whatIf.moved;
   const pass = settings.passLines ? passAt(clip.passes, frame) : undefined;
   const passer = pass && positionAt(tracks.find((t) => t.id === pass.from_id), pass.start_frame);
   const ball = positionAt(
@@ -34,7 +34,7 @@ export function Pitch({ clip, tracks, frame, whatIf, settings, control }: Props)
 
   return (
     <svg
-      className={`pitch ${holder ? "asking" : ""}`}
+      className={`pitch ${canMove ? "movable" : ""} ${holder ? "asking" : ""}`}
       viewBox={box.join(" ")}
       role={holder ? "group" : "img"}
       aria-label="Bird's-eye view of the pitch"
@@ -63,12 +63,17 @@ export function Pitch({ clip, tracks, frame, whatIf, settings, control }: Props)
         const real = positionAt(track, frame);
         if (!real || track.role === "ball") return null;
         if (track.role === "referee" && !settings.officials) return null;
-        const at = moved?.id === track.id ? moved : real;
+        const at = moved.find(({ id }) => id === track.id) ?? real;
         const guessed = track.source[frame] === "interpolated" ? "guessed" : "";
         const teammate = holder && track.id !== holder && track.id[0] === holder[0];
         return (
           <g key={track.id}>
-            {at !== real && <circle className="was" cx={real.x} cy={-real.y} r={1.5} />}
+            {at !== real && (
+              <g className="was">
+                <circle cx={real.x} cy={-real.y} r={1.5} />
+                <line x1={real.x} y1={-real.y} x2={at.x} y2={-at.y} />
+              </g>
+            )}
             <g
               data-id={track.team ? track.id : undefined}
               className={`person ${track.team ?? ""} ${track.role} ${guessed} ${track.id === holder ? "holder" : ""}`}

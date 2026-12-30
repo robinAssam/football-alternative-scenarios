@@ -4,7 +4,8 @@ import type { Aim, Moved } from "./api";
 const DRAG = 1; // metres before a press becomes a drag
 
 interface Options {
-  holder: string | undefined; // the what-if is off without one
+  enabled: boolean;
+  holder: string | undefined; // no pass can be aimed without one
   length: number;
   width: number;
   onAim: (aim: Aim) => void;
@@ -12,7 +13,7 @@ interface Options {
 }
 
 /** Turns presses on the pitch into questions: a click aims the pass, a drag moves a player. */
-export function usePointer({ holder, length, width, onAim, onMove }: Options) {
+export function usePointer({ enabled, holder, length, width, onAim, onMove }: Options) {
   const press = useRef<{ id?: string; x: number; y: number }>(undefined);
   const [dragged, setDragged] = useState<Moved>();
 
@@ -30,7 +31,7 @@ export function usePointer({ holder, length, width, onAim, onMove }: Options) {
 
   const handlers = {
     onPointerDown: (event: PointerEvent<SVGSVGElement>) => {
-      if (!holder || event.button !== 0) return;
+      if (!enabled || event.button !== 0) return;
       const person = (event.target as Element).closest<SVGGElement>("[data-id]");
       press.current = { id: person?.dataset.id, ...at(event) };
       if (person) event.currentTarget.setPointerCapture(event.pointerId);
@@ -44,8 +45,9 @@ export function usePointer({ holder, length, width, onAim, onMove }: Options) {
     onPointerUp: () => {
       const start = press.current;
       cancel();
-      if (!holder || !start) return;
+      if (!enabled || !start) return;
       if (dragged) onMove(dragged);
+      else if (!holder) return;
       else if (start.id && start.id !== holder && start.id[0] === holder[0]) onAim({ receiver_id: start.id });
       else if (start.id !== holder) onAim({ target: [start.x, start.y] });
     },

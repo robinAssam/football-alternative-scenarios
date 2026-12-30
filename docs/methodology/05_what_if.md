@@ -10,7 +10,8 @@ positions. The page now uses our own tracking, with a wider range: see [step 7](
 
 ## Using it
 - **Click a teammate** to pass where the ball would meet them, or **click a spot** to pass there.
-- **Drag one player** first to ask "what if they had stood here?".
+- **Drag other players** first, as many as you like, to ask "what if they had stood here?". This works in any paused
+  frame, also when nobody has the ball. The player on the ball stays where they are.
 - With the keyboard, Tab moves between teammates and Enter passes to one.
 
 ## What the numbers mean
@@ -53,7 +54,7 @@ you paused, and the page says so when the two differ.
 Safety says how likely the ball is to be kept, not where it would be lost. That is part of Worth.
 
 ## Pitch control on the pitch
-A switch in the side menu colours the pitch by who would probably win the ball if it were played there now: blue for Home,
+A switch above the pitch, also in the side menu, colours the pitch by who would probably win the ball if it were played there now: blue for Home,
 orange for Away, plain grass where it is even. It is off at first, shows only while paused, and is redrawn when you move a
 player.
 
@@ -86,6 +87,8 @@ The range uses 0.2 m/s and 0.15 m. The labels may have other errors that this do
 
 ## Checks
 - An answer takes about 0.2 seconds on the laptop, with the 50 repeats. The target was under 1 second.
+- The real and safer passes of the three clips never change, so they are scored once by `scripts/score_passes.py` and saved
+  in `passes.json`. The free server took 5 seconds or more for each of them. A test checks that they are up to date.
 - In headless Edge: clicking a teammate and a spot, dragging, clearing, the keyboard, and a narrow window all worked,
   with no errors. The video and pitch still showed the same frame.
 
@@ -93,12 +96,14 @@ The range uses 0.2 m/s and 0.15 m. The labels may have other errors that this do
 - **It is an estimate, not a prediction** of what would have happened. Nothing here can prove an alternative right.
 - **Threat looks only at where the ball is.** It does not know how many defenders are in front of the receiver.
 - **A Premier League grid** is used for a university match.
-- **A moved player keeps their speed**, and nobody else reacts to the move.
+- **A moved player keeps their speed**, and nobody else reacts to the move. The real and safer passes keep the original
+  positions.
 - **Who has the ball** comes from the pass list. While the ball is on its way, no question can be asked.
 
 ## Run it
 ```bash
 python scripts/build_threat.py       # remakes the threat grid from StatsBomb (about a minute)
 python scripts/build_safety.py       # remakes the safety table; needs the Metrica data
+python scripts/score_passes.py       # scores the clips' real passes again, after a change to a clip or the model
 python scripts/tune_smoothing.py     # the smoothing table; needs the Metrica data
 ```

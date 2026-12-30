@@ -24,6 +24,7 @@ ROOT = Path(__file__).resolve().parents[2]
 DATA = ROOT / "data"
 PAGE = ROOT / "web" / "dist"
 VIDEO = "web.mp4"  # the small copy: scripts/make_web_video.py
+SCORES = "passes.json"  # the real passes, scored in advance: scripts/score_passes.py
 
 
 @dataclass(frozen=True)
@@ -86,13 +87,13 @@ class Moved(BaseModel):
 
 
 class Question(BaseModel):
-    """A pass to `target`, or to the teammate `receiver_id`. One other player may be moved first."""
+    """A pass to `target`, or to the teammate `receiver_id`. Other players may be moved first."""
 
     frame: int
     passer_id: str = Field(pattern=r"^[HA]\d+$")
     target: tuple[FiniteFloat, FiniteFloat] | None = None
     receiver_id: str | None = Field(None, pattern=r"^[HA]\d+$")
-    moved_player: Moved | None = None
+    moved: list[Moved] = Field([], max_length=30)
 
 
 class Answer(BaseModel):
@@ -120,12 +121,19 @@ class Answer(BaseModel):
     threat_gap: float | None
 
 
+class Scores(BaseModel):
+    """What the model says about every real pass of a clip, in order."""
+
+    real: list[Answer]
+    safer: list[Answer | None]
+
+
 class ControlQuestion(BaseModel):
-    """Who would win the ball where, if `team` played it now? One player may be moved first."""
+    """Who would win the ball where, if `team` played it now? Players may be moved first."""
 
     frame: int
     team: Literal["Home", "Away"]
-    moved_player: Moved | None = None
+    moved: list[Moved] = Field([], max_length=30)
 
 
 class Control(BaseModel):
@@ -175,7 +183,6 @@ def create_app(clips: dict[str, Source], page: Path) -> FastAPI:
     @app.post("/clips/{clip_id}/what-if")
     def what_if(clip_id: str, question: Question) -> Answer:
         """An imagined pass."""
-        moved = question.moved_player
         try:
             return Answer.model_validate(
                 engine(clip_id).ask(
@@ -183,7 +190,7 @@ def create_app(clips: dict[str, Source], page: Path) -> FastAPI:
                     question.passer_id,
                     question.target,
                     question.receiver_id,
-                    moved={moved.id: (moved.x, moved.y)} if moved else None,
+                    moved=places(question.moved),
                 )
             )
         except WhatIfError as reason:
@@ -191,22 +198,28 @@ def create_app(clips: dict[str, Source], page: Path) -> FastAPI:
 
     @app.post("/clips/{clip_id}/pitch-control")
     def pitch_control(clip_id: str, question: ControlQuestion) -> Control:
-        moved = question.moved_player
         try:
-            home = engine(clip_id).control(
-                question.frame, question.team, {moved.id: (moved.x, moved.y)} if moved else None
-            )
+            home = engine(clip_id).control(question.frame, question.team, places(question.moved))
         except WhatIfError as reason:
             raise HTTPException(422, str(reason)) from reason
         rows, columns = home.shape
         return Control(columns=columns, rows=rows, home=(home * 100).round().astype(int).ravel().tolist())
 
     @cache
+    def saved(clip_id: str) -> Scores | None:
+        path = source(clip_id).folder / SCORES
+        return Scores.model_validate_json(path.read_text(encoding="utf-8")) if path.exists() else None
+
+    @cache
     def real_pass(clip_id: str, index: int) -> Answer:
+        if scores := saved(clip_id):
+            return scores.real[index]
         return Answer.model_validate(engine(clip_id).real(index))
 
     @cache
     def safer_pass(clip_id: str, index: int) -> Answer | None:
+        if scores := saved(clip_id):
+            return scores.safer[index]
         found = engine(clip_id).safer(index)
         return found and Answer.model_validate(found)
 
@@ -234,6 +247,24 @@ def create_app(clips: dict[str, Source], page: Path) -> FastAPI:
     if page.exists():
         app.mount("/", StaticFiles(directory=page, html=True))
     return app
+
+
+def places(moved: list[Moved]) -> dict[str, tuple[float, float]]:
+    return {player.id: (player.x, player.y) for player in moved}
+
+
+def save_scores(folder: Path) -> int:
+    """Score all real passes of the clip in `folder` and save them there. Gives their number."""
+    engine = WhatIf(load_clip(folder))
+    passes = range(len(engine.clip.events))
+    safer = [engine.safer(i) for i in passes]
+    scores = Scores(
+        real=[Answer.model_validate(engine.real(i)) for i in passes],
+        safer=[found and Answer.model_validate(found) for found in safer],
+    )
+    text = scores.model_dump_json(indent=1)
+    (folder / SCORES).write_text(text + "\n", encoding="utf-8", newline="\n")
+    return len(passes)
 
 
 def frame_count(clip: Clip) -> int:

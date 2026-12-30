@@ -6,7 +6,7 @@ const WAIT = 150; // ms on the same frame before asking, so that dragging the sl
 const STRONGEST = 0.7; // how solid the colour is at 100%: the players and the grass stay visible
 
 /** Pitch control for the paused frame, or nothing while it is switched off or the clip plays. */
-export function usePitchControl(clip: Clip, frame: number, moved: Moved | undefined, on: boolean) {
+export function usePitchControl(clip: Clip, frame: number, moved: Moved[], on: boolean) {
   const [loaded, setLoaded] = useState<{ for: string; control?: Control; error?: string }>();
   const team = attackingAt(clip.passes, frame);
   const question = on && team ? JSON.stringify([clip.id, frame, team, moved]) : undefined;
@@ -14,7 +14,7 @@ export function usePitchControl(clip: Clip, frame: number, moved: Moved | undefi
   useEffect(() => {
     if (!question) return;
     let current = true;
-    const [id, ...rest] = JSON.parse(question) as [string, number, "Home" | "Away", Moved | null];
+    const [id, ...rest] = JSON.parse(question) as [string, number, "Home" | "Away", Moved[]];
     const timer = setTimeout(() => {
       getControl(id, ...rest).then(
         (control) => current && setLoaded({ for: question, control }),
