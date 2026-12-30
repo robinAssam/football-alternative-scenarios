@@ -376,8 +376,12 @@ button:hover {
   font-size: 0.8rem;
 }
 
-.what-if .clear {
-  justify-self: start;
+.what-if .actions {
+  display: flex;
+  gap: 8px;
+}
+
+.what-if .actions button {
   padding: 0 12px;
 }
 
@@ -385,7 +389,7 @@ button:hover {
   cursor: crosshair;
 }
 
-.asking .person {
+.movable .person[data-id] {
   cursor: grab;
   touch-action: none; /* so a finger drags the player, not the page */
 }

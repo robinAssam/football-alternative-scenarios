@@ -91,7 +91,7 @@ const post = (body: unknown): RequestInit => ({
   headers: { "Content-Type": "application/json" },
   body: JSON.stringify(body),
 });
-export const askWhatIf = (id: string, frame: number, passer: string, aim: Aim, moved?: Moved) =>
-  get<Estimate>(`/clips/${id}/what-if`, post({ frame, passer_id: passer, ...aim, moved_player: moved ?? null }));
-export const getControl = (id: string, frame: number, team: Team, moved: Moved | null) =>
-  get<Control>(`/clips/${id}/pitch-control`, post({ frame, team, moved_player: moved }));
+export const askWhatIf = (id: string, frame: number, passer: string, aim: Aim, moved: Moved[]) =>
+  get<Estimate>(`/clips/${id}/what-if`, post({ frame, passer_id: passer, ...aim, moved }));
+export const getControl = (id: string, frame: number, team: Team, moved: Moved[]) =>
+  get<Control>(`/clips/${id}/pitch-control`, post({ frame, team, moved }));

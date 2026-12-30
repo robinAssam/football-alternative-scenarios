@@ -1,4 +1,4 @@
-import type { Estimate, Pass, Team, Track } from "./api";
+import type { Estimate, Moved, Pass, Team, Track } from "./api";
 
 export const clampFrame = (frame: number, frames: number) => Math.min(Math.max(frame, 0), frames - 1);
 
@@ -50,6 +50,9 @@ export function attackingAt(passes: Pass[], frame: number): Team | undefined {
   if (pass || !last) return pass?.team;
   return last.completed === (last.team === "Home") ? "Home" : "Away"; // a lost last pass changes the team
 }
+
+/** Where each moved player ended up, after any number of moves. */
+export const latest = (moves: Moved[]) => [...new Map(moves.map((move) => [move.id, move])).values()];
 
 /** Index of the next pass this player really played. */
 export function nextPassBy(passes: Pass[], id: string, frame: number): number | undefined {

@@ -123,7 +123,7 @@ def test_api(clip, tmp_path):
         "frame": 5,
         "passer_id": "H4",
         "target": [-10, 5],
-        "moved_player": {"id": "A5", "x": 0, "y": 0},
+        "moved": [{"id": "A5", "x": 0, "y": 0}, {"id": "H7", "x": -20, "y": 9}],
     }
     answer = client.post("/clips/test/what-if", json=question)
     assert answer.status_code == 200
@@ -140,7 +140,7 @@ def test_api(clip, tmp_path):
     control = client.post("/clips/test/pitch-control", json={"frame": 5, "team": "Home"}).json()
     assert len(control["home"]) == control["columns"] * control["rows"]
     assert client.post("/clips/test/pitch-control", json={"frame": 999, "team": "Home"}).status_code == 422
-    strange = {"frame": 5, "team": "Home", "moved_player": {"id": "?", "x": 0, "y": 0}}
+    strange = {"frame": 5, "team": "Home", "moved": [{"id": "?", "x": 0, "y": 0}]}
     assert client.post("/clips/test/pitch-control", json=strange).status_code == 422
 
     assert client.get("/clips/test/passes/0/estimate").json()["receiver_id"] == "H7"
@@ -184,6 +184,23 @@ def test_pitch_control_follows_the_players(engine):
     after = engine.control(LOST_PASS, "Away", {"H7": (52, 33)})
     assert after[-1, -1] > corner + 0.3
     assert (engine.control(LOST_PASS, "Away") == before).all()
+
+
+def test_several_players_can_be_moved_together(engine):
+    lost = engine.control(LOST_PASS, "Away")
+    moves = {"H7": (45, 30), "H9": (45, -30), "H21": (30, 0)}
+    together = engine.control(LOST_PASS, "Away", moves)
+    for player, (x, y) in moves.items():
+        cell = int((y + 34) / 68 * 32), int((x + 52.5) / 105 * 50)
+        assert abs(together[cell] - lost[cell]) > 0.05, player
+    assert not np.allclose(together, engine.control(LOST_PASS, "Away", {"H7": (45, 30)}))
+
+    target = ask(engine).target
+    row = engine.table.loc[LOST_PASS]
+    lane = [(target[0] * w + row.ball_x * (1 - w), target[1] * w + row.ball_y * (1 - w)) for w in (0.4, 0.6)]
+    one = ask(engine, moved={"H9": lane[0]})
+    both = ask(engine, moved={"H9": lane[0], "H7": lane[1]})
+    assert both.chance < one.chance < ask(engine).chance
 
 
 def test_pitch_control_agrees_with_the_model_behind_the_passes(engine):

@@ -10,7 +10,8 @@ positions. The page now uses our own tracking, with a wider range: see [step 7](
 
 ## Using it
 - **Click a teammate** to pass where the ball would meet them, or **click a spot** to pass there.
-- **Drag one player** first to ask "what if they had stood here?".
+- **Drag other players** first, as many as you like, to ask "what if they had stood here?". This works in any paused
+  frame, also when nobody has the ball. The player on the ball stays where they are.
 - With the keyboard, Tab moves between teammates and Enter passes to one.
 
 ## What the numbers mean
@@ -95,7 +96,8 @@ The range uses 0.2 m/s and 0.15 m. The labels may have other errors that this do
 - **It is an estimate, not a prediction** of what would have happened. Nothing here can prove an alternative right.
 - **Threat looks only at where the ball is.** It does not know how many defenders are in front of the receiver.
 - **A Premier League grid** is used for a university match.
-- **A moved player keeps their speed**, and nobody else reacts to the move.
+- **A moved player keeps their speed**, and nobody else reacts to the move. The real and safer passes keep the original
+  positions.
 - **Who has the ball** comes from the pass list. While the ball is on its way, no question can be asked.
 
 ## Run it

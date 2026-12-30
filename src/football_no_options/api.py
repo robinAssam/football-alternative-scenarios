@@ -87,13 +87,13 @@ class Moved(BaseModel):
 
 
 class Question(BaseModel):
-    """A pass to `target`, or to the teammate `receiver_id`. One other player may be moved first."""
+    """A pass to `target`, or to the teammate `receiver_id`. Other players may be moved first."""
 
     frame: int
     passer_id: str = Field(pattern=r"^[HA]\d+$")
     target: tuple[FiniteFloat, FiniteFloat] | None = None
     receiver_id: str | None = Field(None, pattern=r"^[HA]\d+$")
-    moved_player: Moved | None = None
+    moved: list[Moved] = Field([], max_length=30)
 
 
 class Answer(BaseModel):
@@ -129,11 +129,11 @@ class Scores(BaseModel):
 
 
 class ControlQuestion(BaseModel):
-    """Who would win the ball where, if `team` played it now? One player may be moved first."""
+    """Who would win the ball where, if `team` played it now? Players may be moved first."""
 
     frame: int
     team: Literal["Home", "Away"]
-    moved_player: Moved | None = None
+    moved: list[Moved] = Field([], max_length=30)
 
 
 class Control(BaseModel):
@@ -183,7 +183,6 @@ def create_app(clips: dict[str, Source], page: Path) -> FastAPI:
     @app.post("/clips/{clip_id}/what-if")
     def what_if(clip_id: str, question: Question) -> Answer:
         """An imagined pass."""
-        moved = question.moved_player
         try:
             return Answer.model_validate(
                 engine(clip_id).ask(
@@ -191,7 +190,7 @@ def create_app(clips: dict[str, Source], page: Path) -> FastAPI:
                     question.passer_id,
                     question.target,
                     question.receiver_id,
-                    moved={moved.id: (moved.x, moved.y)} if moved else None,
+                    moved=places(question.moved),
                 )
             )
         except WhatIfError as reason:
@@ -199,11 +198,8 @@ def create_app(clips: dict[str, Source], page: Path) -> FastAPI:
 
     @app.post("/clips/{clip_id}/pitch-control")
     def pitch_control(clip_id: str, question: ControlQuestion) -> Control:
-        moved = question.moved_player
         try:
-            home = engine(clip_id).control(
-                question.frame, question.team, {moved.id: (moved.x, moved.y)} if moved else None
-            )
+            home = engine(clip_id).control(question.frame, question.team, places(question.moved))
         except WhatIfError as reason:
             raise HTTPException(422, str(reason)) from reason
         rows, columns = home.shape
@@ -251,6 +247,10 @@ def create_app(clips: dict[str, Source], page: Path) -> FastAPI:
     if page.exists():
         app.mount("/", StaticFiles(directory=page, html=True))
     return app
+
+
+def places(moved: list[Moved]) -> dict[str, tuple[float, float]]:
+    return {player.id: (player.x, player.y) for player in moved}
 
 
 def save_scores(folder: Path) -> int:
