@@ -16,7 +16,7 @@ the bottom of it, the feet are now placed from the head and the player's height.
 distance to the label fell from 3.1 to 1.3 m (on a flat pitch, see [step 6](06_tracking.md)). The 70% was chosen by that comparison:
 above it, a hidden leg cannot be told from a crouch.
 
-**The ball.** It now has a position in every frame: 446 detected, 13 placed by hand and 166 on straight lines between
+**The ball.** It now has a position in every frame: 433 detected, 14 placed by hand and 178 on straight lines between
 those. By hand are the long kick from #99 to #18, where the ball's shadow shows the spot on the ground, a dribble by #15,
 and the start, where it lies still.
 
@@ -44,9 +44,9 @@ Those eight differ by one point at most. So on this clip the page gives nearly t
 positions. Nine passes, most of them easy, are too few to say so in general.
 
 ## Limits
-- In 41 player-frames (0.3%) someone still moves faster than 9 m/s. Ten are #6 sprinting, which looks real. Most of the rest
+- In 46 player-frames (0.3%) someone still moves faster than 9 m/s. Ten are #6 sprinting, which looks real. Most of the rest
   have someone passing in front.
-- #7 is missing in the first 9 frames and the last 2, hidden behind another player.
+- #7 is missing in the first 9 frames and the last 3, hidden behind another player.
 - Dark dots without a number include people on the touchline who may not be officials.
 - The limits of [step 6](06_tracking.md#limits) still hold: rules adjusted on this clip, passes and 13 shirt numbers from the
   dataset.
