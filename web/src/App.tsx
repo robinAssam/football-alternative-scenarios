@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { type Clip, getClip, getTracking, type Track, videoUrl } from "./api";
+import { Explanation } from "./Explanation";
 import { formatTime, passAt, shirt } from "./frames";
 import { Menu } from "./Menu";
 import { Pitch } from "./Pitch";
@@ -134,7 +135,10 @@ function Player({ versions, shown, onChoose }: Props) {
       </div>
 
       <div className="below">
-        <Pitch clip={clip} tracks={tracks} frame={frame} whatIf={whatIf} settings={settings} />
+        <div className="field">
+          <Pitch clip={clip} tracks={tracks} frame={frame} whatIf={whatIf} settings={settings} />
+          <Explanation />
+        </div>
         <div className="side">
           <section className="passes" aria-labelledby="passes-title">
             <h2 id="passes-title">Passes</h2>

@@ -83,7 +83,7 @@ body {
 }
 
 main {
-  max-width: 1240px;
+  max-width: 1440px;
   margin: 0 auto;
   padding: 12px 20px;
   display: grid;
@@ -200,7 +200,51 @@ button:hover {
 .pitch {
   display: block;
   width: 100%;
-  max-height: max(340px, calc(100vh - 440px));
+}
+
+.field {
+  display: grid;
+  align-content: start;
+  gap: 14px;
+}
+
+.explanation {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px 28px;
+  padding: 12px 16px 14px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  font-size: 0.9rem;
+  line-height: 1.45;
+}
+
+.explanation h2 {
+  grid-column: 1 / -1;
+  padding: 0;
+}
+
+.explanation h3 {
+  margin: 0;
+  font-size: 0.9rem;
+}
+
+.explanation p,
+.explanation ol {
+  margin: 0 0 6px;
+  color: var(--muted);
+}
+
+.explanation ol {
+  padding-left: 1.3em;
+}
+
+.explanation .formula {
+  padding: 6px 10px;
+  color: var(--ink);
+  background: var(--soft);
+  border-radius: 4px;
 }
 
 .positions {
@@ -601,6 +645,16 @@ header .key.Away {
 
 @media (max-width: 800px) {
   .below {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  /* On a phone the explanation comes after the options table. */
+  .field {
+    display: contents;
+  }
+
+  .explanation {
+    order: 1;
     grid-template-columns: minmax(0, 1fr);
   }
 }

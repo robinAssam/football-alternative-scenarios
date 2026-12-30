@@ -82,9 +82,8 @@ export function WhatIfPanel({ whatIf, playing, fps }: Props) {
             </button>
           )}
           <p className="note">
-            *Safety runs from 1 to 99 and compares the pass with 3,016 real ones: 80 means at least as safe as 80% of
-            them. Worth is goals per 100 passes like this, after taking off the risk of losing the ball there. These are model
-            estimates, not predictions of what would have happened. The range covers errors in the positions only.
+            *See "How the scores are calculated". These are model estimates, not predictions of what would have happened.
+            The small ranges cover errors in the positions only.
           </p>
         </>
       )}
