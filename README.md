@@ -4,7 +4,7 @@ Turn a short football clip into a live tactics-board pause it, and ask what woul
 somewhere else.
 
 **[Try it live](https://football-alternative-scenarios.onrender.com)**. It runs on a free server that sleeps when nobody
-uses it, so the first visit can take about a minute to load.
+uses it, so the first visit can take about a minute to load. Runs smoother locally.
 
 ![The page: the match video, a 2D pitch, and an imagined pass compared with the real one](docs/images/our_tracking.jpg)
 
