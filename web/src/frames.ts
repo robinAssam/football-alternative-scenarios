@@ -61,9 +61,13 @@ export function formatWorth(value: number) {
   return (value < 0 ? "−" : "+") + text;
 }
 
+const SAFER = 10; // points of safety, the same as SAFER in what_if.py
+
 /** One sentence on the safer pass, saying what it would have given up. */
 export function compareSafer(real: Estimate, safer?: Estimate) {
-  if (!safer?.receiver_id) return "No teammate offered a clearly safer pass.";
+  if (!safer?.receiver_id) {
+    return `No teammate offered a clearly safer pass, which means at least ${SAFER} safety points more than the real one.`;
+  }
   const [before, after] = [real.value, safer.value].map(formatWorth);
   const worth =
     before === after ? "worth the same" : `worth ${safer.value > real.value ? "more" : "less"} (${after} against ${before})`;

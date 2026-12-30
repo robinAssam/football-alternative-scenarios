@@ -47,6 +47,9 @@ So above 60 a higher score hardly matters. Code: [`safety.py`](../../src/footbal
 teammates are left out, and so are passes with a defender within 1 m of the line, because the model is too kind to those.
 At 17.6 s, #8's lost pass to #18 scores 41 and is worth +0.9. A pass to #6 scores 81 and is worth +0.6.
 
+The real and safer passes are always scored at the moment the real one was played. A pass you try is scored at the moment
+you paused, and the page says so when the two differ.
+
 Safety says how likely the ball is to be kept, not where it would be lost. That is part of Worth.
 
 ## Fair comparison

@@ -41,7 +41,7 @@ TRACKING_ERRORS = Errors(0.6, 0.3)
 REPEATS = 50
 RANGE = (10, 90)  # percentiles: 8 of 10 repeats fall inside
 
-SAFER = 10  # points of safety a pass must gain to be called safer
+SAFER = 10  # points of safety a pass must gain to be called safer (the page says so too, in frames.ts)
 ON_THE_LINE = 1.0  # metres: with a defender this near the ball's path, the model is too kind
 
 

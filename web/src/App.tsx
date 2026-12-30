@@ -158,7 +158,7 @@ function Player({ versions, shown, onChoose }: Props) {
               ))}
             </ol>
           </section>
-          <WhatIfPanel whatIf={whatIf} playing={playing} fps={clip.fps} />
+          <WhatIfPanel whatIf={whatIf} playing={playing} frame={frame} fps={clip.fps} />
         </div>
       </div>
 

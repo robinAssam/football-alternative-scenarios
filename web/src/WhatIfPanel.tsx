@@ -7,10 +7,11 @@ const ON_THE_LINE = 1; // metres: a defender this near the ball's path is in the
 interface Props {
   whatIf: ReturnType<typeof useWhatIf>;
   playing: boolean;
+  frame: number;
   fps: number;
 }
 
-export function WhatIfPanel({ whatIf, playing, fps }: Props) {
+export function WhatIfPanel({ whatIf, playing, frame, fps }: Props) {
   const { holder, realPass, answer, real, safer, asked, moved, clear } = whatIf;
   const yours = answer?.estimate;
   const passes = realPass ? [yours, real?.estimate, safer?.estimate] : [yours, undefined];
@@ -69,6 +70,13 @@ export function WhatIfPanel({ whatIf, playing, fps }: Props) {
           </div>
           {real?.estimate && safer && !safer.error && (
             <p>{compareSafer(real.estimate, safer.estimate)}</p>
+          )}
+          {realPass && realPass.start_frame !== frame && (
+            <p>
+              You are paused at {formatTime(frame, fps)}, and your pass is scored at this moment. The real and safer passes
+              are scored at {formatTime(realPass.start_frame, fps)}, when the real one was played. To compare them at the same
+              moment, choose the pass in the list.
+            </p>
           )}
           {realPass && (
             <p className="note">

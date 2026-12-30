@@ -15,6 +15,10 @@ export function Explanation() {
             That chance is compared with 3,016 passes from real matches. A score of 80 means at least as safe as 80% of
             them.
           </li>
+          <li>
+            Another pass is called clearly safer if it scores at least 10 points more, as smaller gaps can come from errors
+            in the positions. The teammate must be onside, with no defender within 1 m of the ball's path.
+          </li>
         </ol>
       </div>
       <div>

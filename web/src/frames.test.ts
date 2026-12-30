@@ -69,5 +69,7 @@ test("the safer pass is compared in words", () => {
   );
   expect(compareSafer(real, pass("A6", 80, 0.012))).toContain("worth more (+1.2 against +0.9)");
   expect(compareSafer(real, pass("A6", 80, 0.00901))).toContain("worth the same");
-  expect(compareSafer(real)).toBe("No teammate offered a clearly safer pass.");
+  expect(compareSafer(real)).toBe(
+    "No teammate offered a clearly safer pass, which means at least 10 safety points more than the real one.",
+  );
 });
