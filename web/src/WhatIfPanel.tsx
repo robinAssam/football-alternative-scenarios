@@ -1,5 +1,5 @@
 import type { Estimate } from "./api";
-import { compareSafer, formatRange, formatTime, formatWorth, shirt } from "./frames";
+import { compareSafer, fullName, formatRange, formatTime, formatWorth, shirt } from "./frames";
 import type { useWhatIf } from "./useWhatIf";
 
 const ON_THE_LINE = 1; // metres: a defender this near the ball's path is in the way
@@ -92,7 +92,7 @@ export function WhatIfPanel({ whatIf, playing, frame, fps }: Props) {
       )}
       {moved.length > 0 && (
         <p>
-          Moved: {moved.map(({ id }) => `${id[0] === "H" ? "Home" : "Away"} ${shirt(id)}`).join(", ")}.
+          Moved: {moved.map(({ id }) => fullName(id)).join(", ")}.
           {holder && " Your pass uses the new positions. The real and safer passes use the original ones."}
         </p>
       )}

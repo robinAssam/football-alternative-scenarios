@@ -163,14 +163,18 @@ class WhatIf:
 
     def control(
         self, frame: int, team: str, moved: dict[str, tuple[float, float]] | None = None
-    ) -> np.ndarray:
-        """Home's chance of winning the ball if `team` plays it to each cell. The first row is the bottom."""
+    ) -> tuple[np.ndarray, list[str]]:
+        """Home's chance of winning the ball if `team` plays it to each cell, and who is offside.
+
+        The first row is the bottom. Players who are offside win nothing: they may not receive the ball.
+        """
         size = PitchDimensions(self.clip.info.pitch_length, self.clip.info.pitch_width)
         surface = pitch_control_at_frame(
             self._frame(frame, moved), frame, team, self.goalkeepers, make_grid(size), DEFAULT.control
         )
         home = surface.attack if team == "Home" else surface.defence
-        return home / (surface.attack + surface.defence)  # the model stops at 99% shared out
+        share = home / (surface.attack + surface.defence)  # the model stops at 99% shared out
+        return share, [track(name) for name in surface.offside_players]
 
     def _frame(self, frame: int, moved: dict[str, tuple[float, float]] | None = None) -> pd.DataFrame:
         if frame not in self.table.index:

@@ -30,7 +30,7 @@ export function usePitchControl(clip: Clip, frame: number, moved: Moved[], on: b
   // An earlier frame's colours are never shown for this one.
   const now = question && loaded?.for === question ? loaded : undefined;
   const image = useMemo(() => now?.control && paint(now.control), [now?.control]);
-  return { image, error: now?.error };
+  return { image, offside: now?.control?.offside ?? [], error: now?.error };
 }
 
 /** One pixel per cell, in the colour of the team more likely to win the ball there. Even is clear. */

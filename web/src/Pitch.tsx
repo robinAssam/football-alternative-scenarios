@@ -15,10 +15,12 @@ interface Props {
   settings: Settings;
   /** Pitch control as a picture, if it is shown. */
   control: string | undefined;
+  /** Players it leaves out. */
+  offside: string[];
 }
 
 /** The bird's-eye view. SVG's y axis points down and ours up, hence the minus signs. */
-export function Pitch({ clip, tracks, frame, whatIf, settings, control }: Props) {
+export function Pitch({ clip, tracks, frame, whatIf, settings, control, offside }: Props) {
   const { pitch_length: length, pitch_width: width } = clip;
   const { holder, canMove, answer, aim, move } = whatIf;
   const { dragged, handlers } = usePointer({ enabled: canMove, holder, length, width, onAim: aim, onMove: move });
@@ -87,6 +89,11 @@ export function Pitch({ clip, tracks, frame, whatIf, settings, control }: Props)
             >
               <circle r={1.5} />
               {track.team && <text dy="0.36em">{track.id.slice(1)}</text>}
+              {offside.includes(track.id) && track.id !== dragged?.id && (
+                <text className="offside" y={3.1}>
+                  offside
+                </text>
+              )}
             </g>
           </g>
         );

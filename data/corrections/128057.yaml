@@ -47,6 +47,8 @@ ball:
   61: [1381, 415]
   268: [1894, 185]
   276: [1920, 183]
+  # A lofted pass: it leaves H99's foot at 284 and bounces at 307.
+  284: [1942, 184]
   387: [2379, 187]
   412: [2365, 200]
   445: [2355, 220]
@@ -56,7 +58,10 @@ ball:
 # Straight lines between the frames above and the detections around them.
 ball_lines:
   - [54, 78]
-  - [246, 285]
+  - [246, 284]
+  # In the air, the ball is not above the spot where it seems to be. At 325 it lands at A24's feet.
+  - [284, 307]
+  - [307, 325]
   - [368, 474]
   - [516, 532]
   - [573, 593]
