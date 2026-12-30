@@ -4,14 +4,10 @@ import numpy as np
 import pandas as pd
 from scipy.cluster.hierarchy import fcluster, linkage
 
-EVERY = 3  # frames between looks at a shirt
 SAME_SHIRT = 38.0  # in weighted units. On the sample, same shirts are within 25 and others over 50 apart
 COLOUR = ["light", "a", "b", "colourful"]  # Lab, and how far from grey
 # Brightness and colourfulness count less: shade changes them more than it changes the hue.
 WEIGHTS = np.array([0.4, 1, 1, 0.5])
-VOTES = 8  # looks (1 s) before and after a change of shirt
-CROSSING = 3.0  # metres: a track can only jump to someone this close
-CHANGED = 0.75  # how many more of the looks must say the other team
 
 
 def shirt_colour(picture: np.ndarray, box) -> np.ndarray | None:
@@ -33,11 +29,11 @@ def shirt_colour(picture: np.ndarray, box) -> np.ndarray | None:
 
 
 def look_at_shirts(tracks: pd.DataFrame, pictures) -> pd.DataFrame:
-    """The shirt colour of every track, several times a second. The index is that of the box in `tracks`."""
+    """The shirt colour in every box, where enough of it is seen. The index is that of the box in `tracks`."""
     looks = []
     by_frame = dict(list(tracks.groupby("frame")))
     for frame, picture in pictures:
-        if frame % EVERY or frame not in by_frame:
+        if frame not in by_frame:
             continue
         for row in by_frame[frame].itertuples():
             colour = shirt_colour(picture, (row.left, row.top, row.right, row.bottom))
@@ -49,58 +45,6 @@ def look_at_shirts(tracks: pd.DataFrame, pictures) -> pd.DataFrame:
 def track_colours(looks: pd.DataFrame) -> pd.DataFrame:
     """One colour per track: the middle of many looks, so a bad frame does not matter."""
     return looks.groupby("track")[COLOUR].median()
-
-
-def split_at_shirt_changes(tracks: pd.DataFrame, looks: pd.DataFrame, group: pd.Series) -> pd.DataFrame:
-    """Nobody changes shirt, so a track that does has jumped to another person: cut it there.
-
-    A white shirt can look blue for seconds in its own shade. So a change counts only
-    if it lasts for `VOTES` looks, and someone within reach who wore the new shirt
-    stops wearing it at the same time: when two tracks are mixed up, both change.
-    """
-    teams = [name for name in ("one", "two") if (group == name).any()]
-    if len(teams) < 2:
-        return tracks
-    middle = track_colours(looks).groupby(group).median().loc[teams].to_numpy() * WEIGHTS
-    looks = looks[looks.track.map(group).isin(teams)].sort_values("frame")
-    away = np.linalg.norm(looks[COLOUR].to_numpy()[:, None] * WEIGHTS - middle, axis=2)
-    looks = looks.assign(second=(away[:, 1] < away[:, 0]).astype(float))  # 1 when it looks like team two
-    votes = {track: own.set_index("frame").second for track, own in looks.groupby("track")}
-
-    result, next_track = tracks.copy(), int(tracks.track.max()) + 1
-    for track, second in votes.items():
-        # The team most of the looks before a moment agree on, against most of those after it.
-        before = second.rolling(VOTES).mean()
-        after = second[::-1].rolling(VOTES).mean()[::-1].shift(-1)
-        change = (after - before).abs().dropna()
-        start = -1
-        while (rest := change[change.index > start]).size and rest.max() >= CHANGED:
-            first = rest[rest >= CHANGED].index[0]
-            cut = rest[(rest.index >= first) & (rest.index < first + VOTES * EVERY)].idxmax()
-            start = cut + VOTES * EVERY
-            if _gave_up(votes, _neighbours(tracks, track, cut), cut, after[cut] > before[cut]):
-                result.loc[(tracks.track == track) & (tracks.frame > cut), "track"] = next_track
-                next_track += 1
-    return result
-
-
-def _neighbours(tracks: pd.DataFrame, track: int, frame: int) -> list[int]:
-    """Tracks that came within `CROSSING` of this one, up to a second before or after a frame."""
-    close = tracks[tracks.frame.between(frame - VOTES * EVERY, frame + VOTES * EVERY)]
-    own = close[close.track == track][["frame", "x", "y"]]
-    both = own.merge(close[close.track != track], on="frame", suffixes=("", "_other"))
-    return list(both.track[np.hypot(both.x - both.x_other, both.y - both.y_other) <= CROSSING].unique())
-
-
-def _gave_up(votes: dict[int, pd.Series], tracks: list[int], frame: int, second: bool) -> bool:
-    """Did any of these tracks wear that team's shirt before a frame, and not after it?"""
-    for track in tracks:
-        own = votes.get(track, pd.Series(dtype=float))
-        earlier, later = own.loc[:frame].tail(VOTES), own.loc[frame + 1 :].head(VOTES)
-        if len(earlier) and (earlier.mean() > 0.5) == second:
-            if later.empty or (later.mean() > 0.5) != second:
-                return True
-    return False
 
 
 def group_shirts(colours: pd.DataFrame, frames: pd.Series) -> pd.Series:
