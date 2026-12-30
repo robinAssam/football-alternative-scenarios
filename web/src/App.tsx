@@ -69,7 +69,7 @@ function Player({ versions, shown, onChoose }: Props) {
   return (
     <main>
       <header>
-        <h1>Football No Options</h1>
+        <h1>Football Alternative Scenarios</h1>
         <p>
           <span className="key Home" /> Home attacks right <span className="key Away" /> Away attacks left
         </p>

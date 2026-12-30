@@ -1,4 +1,4 @@
-# Football No Options
+# Football Alternative Scenarios
 
 Turn a short football clip into a bird's-eye view, pause it, and ask what would have happened if the pass had gone
 somewhere else.

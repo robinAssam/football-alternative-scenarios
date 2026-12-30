@@ -16,7 +16,7 @@ export function WhatIfPanel({ whatIf, playing, fps }: Props) {
 
   return (
     <section className="what-if" aria-labelledby="what-if-title">
-      <h2 id="what-if-title">What if?</h2>
+      <h2 id="what-if-title">Alternative options</h2>
       {!holder ? (
         <p>
           {playing

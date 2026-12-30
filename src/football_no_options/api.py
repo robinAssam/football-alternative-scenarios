@@ -111,7 +111,7 @@ class Answer(BaseModel):
 
 
 def create_app(clips: dict[str, Source], page: Path) -> FastAPI:
-    app = FastAPI(title="Football No Options")
+    app = FastAPI(title="Football Alternative Scenarios")
     app.add_middleware(GZipMiddleware, minimum_size=1000)
 
     def source(clip_id: str) -> Source:

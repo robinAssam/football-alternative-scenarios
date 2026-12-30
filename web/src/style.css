@@ -6,6 +6,9 @@
   --line: #d5dcd6;
   --page: #ffffff;
   --grass: #f1f5ef;
+  --turf: #3f8f46;
+  --turf-dark: #37833e;
+  --imagined: #ffe45c;
   color-scheme: light;
   font-family: system-ui, sans-serif;
   color: var(--ink);
@@ -252,14 +255,14 @@ button:hover {
 }
 
 .imagined line {
-  stroke: var(--ink);
+  stroke: var(--imagined);
   stroke-width: 0.4;
 }
 
 .imagined circle,
 .was {
   fill: none;
-  stroke: var(--ink);
+  stroke: var(--imagined);
   stroke-width: 0.3;
 }
 
@@ -320,20 +323,31 @@ header .key.Away {
 
 .markings {
   fill: none;
-  stroke: #94a297;
-  stroke-width: 0.15;
+  stroke: #fff;
+  stroke-width: 0.2;
 }
 
+.markings .surround,
 .markings .grass {
-  fill: var(--grass);
+  fill: var(--turf);
+  stroke: none;
+}
+
+.markings .surround,
+.markings .dark {
+  fill: var(--turf-dark);
 }
 
 .markings .spot {
-  fill: #94a297;
+  fill: #fff;
+}
+
+.markings .goal {
+  fill: rgb(255 255 255 / 25%);
 }
 
 .person circle {
-  fill: var(--muted);
+  fill: #2b2f2c;
   stroke: #fff;
   stroke-width: 0.2;
 }
@@ -375,7 +389,13 @@ header .key.Away {
 }
 
 .pass {
-  stroke-width: 0.35;
+  stroke-width: 0.4;
+}
+
+/* A white edge, so both team colours stand out on the grass. */
+.pass.edge {
+  stroke: #fff;
+  stroke-width: 0.8;
 }
 
 .pass.Home {

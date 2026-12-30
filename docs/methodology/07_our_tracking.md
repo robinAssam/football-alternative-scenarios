@@ -45,7 +45,7 @@ positions. Nine passes, most of them easy, are too few to say so in general.
 - In 41 player-frames (0.3%) someone still moves faster than 9 m/s. Ten are #6 sprinting, which looks real. Most of the rest
   have someone passing in front.
 - #7 is missing in the first 9 frames and the last 2, hidden behind another player.
-- Grey dots include people on the touchline who may not be officials.
+- Dark dots without a number include people on the touchline who may not be officials.
 - The limits of [step 6](06_tracking.md#limits) still hold: one clip, rules adjusted on it, passes and 13 shirt numbers from
   the dataset.
 
