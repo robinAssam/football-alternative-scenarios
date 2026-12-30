@@ -61,7 +61,8 @@ player.
 It is the same [pitch control model](https://github.com/robinAssam/spearman-pitch-control) (Spearman, 2018) that scores the
 end of a pass, worked out for 50 × 32 cells. Three differences and limits matter when reading it:
 - **It is not the chance of a pass.** It ignores defenders on the way there, which the pass scores include.
-- **Attackers who are offside count for nothing**, as they may not receive the ball.
+- **Attackers who are offside count for nothing**, as they may not receive the ball. The page marks
+  them, because moving someone past the last defender would otherwise seem to do nothing.
 - **It has no range.** Edges between the colours can move with small errors in the positions.
 
 The team on the ball comes from the pass list. Without a ball position there is no map, and the page says so. One takes

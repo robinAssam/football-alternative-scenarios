@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { type Clip, getClip, getTracking, type Track, videoUrl } from "./api";
 import { Credits } from "./Credits";
 import { Explanation } from "./Explanation";
-import { formatTime, passAt, shirt } from "./frames";
+import { formatTime, fullName, passAt, shirt } from "./frames";
 import { Menu } from "./Menu";
 import { Pitch } from "./Pitch";
 import { useSettings } from "./settings";
@@ -171,7 +171,7 @@ function Player({ id, versions, shown, onChoose, onClip }: Props) {
 
       <div className="below">
         <div className="field">
-          <Pitch clip={clip} tracks={tracks} frame={frame} whatIf={whatIf} settings={settings} control={control.image} />
+          <Pitch clip={clip} tracks={tracks} frame={frame} whatIf={whatIf} settings={settings} control={control.image} offside={control.offside} />
           {settings.pitchControl && (
             <p className="control-key">
               <span className="scale" aria-hidden="true" />
@@ -182,6 +182,8 @@ function Player({ id, versions, shown, onChoose, onClip }: Props) {
                   : !control.image
                     ? "Calculating pitch control…"
                     : "Pitch control: blue where Home would probably win the ball if it were played there now, orange where Away would. Plain grass is even."}
+              {control.offside.length > 0 &&
+                ` Offside and left out, because they may not receive the ball: ${control.offside.map(fullName).join(", ")}.`}
             </p>
           )}
           <Explanation />

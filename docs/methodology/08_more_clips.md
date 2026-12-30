@@ -58,12 +58,12 @@ checked in the video.
 |---|---|---|---|
 | Identities put right | 0 | 3 changes | 0 |
 | Shirt numbers | all 22 matched to the labels | same | same |
-| Frames with a ball position, after | 100% | 92.2% | 94.2% |
+| Frames with a ball position, after | 100% | 95.0% | 94.2% |
 
 After this no player is ever more than 6 m from their own label.
 
 ## Does it change the answers?
-The chance of each real pass, from our tracking and from the labels, differs by at most 7 points over the 30 passes, and by
+The chance of each real pass, from our tracking and from the labels, differs by at most 9 points over the 30 passes, and by
 3 or less for 23 of them. One pass in clip 3 (#6 to #91) has a range of 6–82%: small shifts in position decide the answer
 there, so it says little.
 
@@ -71,7 +71,8 @@ there, so it says little.
 - **Three clips, one ground, one camera position, blue against white.** Nothing here shows how it does elsewhere.
 - **Players in the same shirt can still swap** when they challenge for the ball together. Shirt colour cannot help.
 - **The ball is still the weakest part.** It is lost when hidden or in the air. Gaps over half a second are left empty, because
-  guesses there were mostly wrong.
+  guesses there were mostly wrong. The one lofted pass that left a gap, in clip 2, was put right by hand: straight lines from
+  the kick to the bounce, and on to where it landed.
 - **The domed pitch is less certain than step 6 suggests.** On clip 2 the marked points fit a flat pitch better at the median
   (0.38 m against 0.44 m), though not at the 90% mark (1.37 m against 1.12 m). On clip 3 the two are about equal.
 - **Passes and most shirt numbers come from the dataset.**

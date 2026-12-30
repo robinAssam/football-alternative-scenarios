@@ -170,7 +170,7 @@ def test_no_safer_pass_than_the_safest(engine):
 
 
 def test_pitch_control_follows_the_players(engine):
-    before = engine.control(LOST_PASS, "Away")
+    before, _ = engine.control(LOST_PASS, "Away")
     assert before.shape == (32, 50)  # rows from the bottom, columns from Home's goal
     assert before.min() >= 0 and before.max() <= 1
     keepers = engine.clip.tracking[
@@ -181,19 +181,19 @@ def test_pitch_control_follows_the_players(engine):
         assert there > 0.9 if keeper.team == "Home" else there < 0.1
 
     corner = before[-1, -1]  # top right, far from Home
-    after = engine.control(LOST_PASS, "Away", {"H7": (52, 33)})
+    after, _ = engine.control(LOST_PASS, "Away", {"H7": (52, 33)})
     assert after[-1, -1] > corner + 0.3
-    assert (engine.control(LOST_PASS, "Away") == before).all()
+    assert (engine.control(LOST_PASS, "Away")[0] == before).all()
 
 
 def test_several_players_can_be_moved_together(engine):
-    lost = engine.control(LOST_PASS, "Away")
+    lost, _ = engine.control(LOST_PASS, "Away")
     moves = {"H7": (45, 30), "H9": (45, -30), "H21": (30, 0)}
-    together = engine.control(LOST_PASS, "Away", moves)
+    together, _ = engine.control(LOST_PASS, "Away", moves)
     for player, (x, y) in moves.items():
         cell = int((y + 34) / 68 * 32), int((x + 52.5) / 105 * 50)
         assert abs(together[cell] - lost[cell]) > 0.05, player
-    assert not np.allclose(together, engine.control(LOST_PASS, "Away", {"H7": (45, 30)}))
+    assert not np.allclose(together, engine.control(LOST_PASS, "Away", {"H7": (45, 30)})[0])
 
     target = ask(engine).target
     row = engine.table.loc[LOST_PASS]
@@ -203,11 +203,21 @@ def test_several_players_can_be_moved_together(engine):
     assert both.chance < one.chance < ask(engine).chance
 
 
+def test_a_player_moved_offside_is_named_and_wins_nothing(engine):
+    """Away attacks to the left, so past Home's last defenders is offside."""
+    behind = (-45, 25)
+    cell = int((behind[1] + 34) / 68 * 32), int((behind[0] + 52.5) / 105 * 50)
+    before, offside = engine.control(LOST_PASS, "Away")
+    after, now = engine.control(LOST_PASS, "Away", {"A6": behind})
+    assert "A6" not in offside and "A6" in now
+    assert after[cell] == pytest.approx(before[cell], abs=0.05)
+
+
 def test_pitch_control_agrees_with_the_model_behind_the_passes(engine):
     row = engine.table.loc[[LOST_PASS]]
     centre = np.array([[1.05, 1.0625]])  # the middle of the cell just right of and above the centre spot
     point = pitch_control_at_points(row, LOST_PASS, "Away", engine.goalkeepers, centre)
-    assert engine.control(LOST_PASS, "Away")[16, 25] == pytest.approx(point.defence[0], abs=0.011)
+    assert engine.control(LOST_PASS, "Away")[0][16, 25] == pytest.approx(point.defence[0], abs=0.011)
 
 
 def test_pitch_control_needs_the_ball(clip):

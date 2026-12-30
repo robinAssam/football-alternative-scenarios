@@ -142,6 +142,7 @@ class Control(BaseModel):
     columns: int
     rows: int
     home: list[int]
+    offside: list[str]  # left out, because they may not receive the ball
 
 
 def create_app(clips: dict[str, Source], page: Path) -> FastAPI:
@@ -199,11 +200,12 @@ def create_app(clips: dict[str, Source], page: Path) -> FastAPI:
     @app.post("/clips/{clip_id}/pitch-control")
     def pitch_control(clip_id: str, question: ControlQuestion) -> Control:
         try:
-            home = engine(clip_id).control(question.frame, question.team, places(question.moved))
+            home, offside = engine(clip_id).control(question.frame, question.team, places(question.moved))
         except WhatIfError as reason:
             raise HTTPException(422, str(reason)) from reason
         rows, columns = home.shape
-        return Control(columns=columns, rows=rows, home=(home * 100).round().astype(int).ravel().tolist())
+        percent = (home * 100).round().astype(int).ravel().tolist()
+        return Control(columns=columns, rows=rows, home=percent, offside=offside)
 
     @cache
     def saved(clip_id: str) -> Scores | None:

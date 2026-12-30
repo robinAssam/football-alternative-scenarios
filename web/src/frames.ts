@@ -14,6 +14,8 @@ export const formatTime = (frame: number, fps: number) => `${(frame / fps).toFix
 
 export const shirt = (id: string) => `#${id.slice(1)}`;
 
+export const fullName = (id: string) => `${id[0] === "H" ? "Home" : "Away"} ${shirt(id)}`;
+
 export const passAt = (passes: Pass[], frame: number) =>
   passes.find((pass) => pass.start_frame <= frame && frame < pass.end_frame);
 
