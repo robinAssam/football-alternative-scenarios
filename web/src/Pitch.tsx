@@ -1,5 +1,6 @@
 import type { Clip, Track } from "./api";
 import { passAt, positionAt, shirt } from "./frames";
+import type { Settings } from "./settings";
 import { usePointer } from "./usePointer";
 import type { useWhatIf } from "./useWhatIf";
 
@@ -11,15 +12,16 @@ interface Props {
   tracks: Track[];
   frame: number;
   whatIf: ReturnType<typeof useWhatIf>;
+  settings: Settings;
 }
 
 /** The bird's-eye view. SVG's y axis points down and ours up, hence the minus signs. */
-export function Pitch({ clip, tracks, frame, whatIf }: Props) {
+export function Pitch({ clip, tracks, frame, whatIf, settings }: Props) {
   const { pitch_length: length, pitch_width: width } = clip;
   const { holder, answer, aim, move } = whatIf;
   const { dragged, handlers } = usePointer({ holder, length, width, onAim: aim, onMove: move });
   const moved = dragged ?? whatIf.moved;
-  const pass = passAt(clip.passes, frame);
+  const pass = settings.passLines ? passAt(clip.passes, frame) : undefined;
   const passer = pass && positionAt(tracks.find((t) => t.id === pass.from_id), pass.start_frame);
   const ball = positionAt(
     tracks.find((t) => t.role === "ball"),
@@ -58,6 +60,7 @@ export function Pitch({ clip, tracks, frame, whatIf }: Props) {
       {tracks.map((track) => {
         const real = positionAt(track, frame);
         if (!real || track.role === "ball") return null;
+        if (track.role === "referee" && !settings.officials) return null;
         const at = moved?.id === track.id ? moved : real;
         const guessed = track.source[frame] === "interpolated" ? "guessed" : "";
         const teammate = holder && track.id !== holder && track.id[0] === holder[0];

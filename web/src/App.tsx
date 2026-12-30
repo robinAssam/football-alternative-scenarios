@@ -1,7 +1,9 @@
 import { useEffect, useRef, useState } from "react";
 import { type Clip, getClip, getTracking, type Track, videoUrl } from "./api";
 import { formatTime, passAt, shirt } from "./frames";
+import { Menu } from "./Menu";
 import { Pitch } from "./Pitch";
+import { useSettings } from "./settings";
 import { usePlayback } from "./usePlayback";
 import { useWhatIf } from "./useWhatIf";
 import { WhatIfPanel } from "./WhatIfPanel";
@@ -41,15 +43,17 @@ interface Props {
 
 function Player({ versions, shown, onChoose }: Props) {
   const { clip, tracks } = shown;
+  const { settings, change } = useSettings();
   const video = useRef<HTMLVideoElement>(null);
   const [videoFailed, setVideoFailed] = useState(false);
   const hasVideo = clip.has_video && !videoFailed;
-  const { frame, playing, seek, step, toggle } = usePlayback(video, hasVideo, clip.fps, clip.frames);
+  const { frame, playing, seek, step, toggle } = usePlayback(video, hasVideo, clip.fps, clip.frames, settings.speed);
   const whatIf = useWhatIf(clip, tracks, frame, playing);
 
   useEffect(() => {
     const onKey = (event: KeyboardEvent) => {
       if (event.ctrlKey || event.metaKey || event.altKey) return;
+      if ((event.target as Element).closest?.("dialog")) return; // the menu needs these keys itself
       const actions: Record<string, () => void> = {
         " ": toggle,
         ArrowLeft: () => step(-1),
@@ -69,6 +73,7 @@ function Player({ versions, shown, onChoose }: Props) {
   return (
     <main>
       <header>
+        <Menu settings={settings} onChange={change} />
         <h1>Football Alternative Scenarios</h1>
         <p>
           <span className="key Home" /> Home attacks right <span className="key Away" /> Away attacks left
@@ -129,7 +134,7 @@ function Player({ versions, shown, onChoose }: Props) {
       </div>
 
       <div className="below">
-        <Pitch clip={clip} tracks={tracks} frame={frame} whatIf={whatIf} />
+        <Pitch clip={clip} tracks={tracks} frame={frame} whatIf={whatIf} settings={settings} />
         <div className="side">
           <section className="passes" aria-labelledby="passes-title">
             <h2 id="passes-title">Passes</h2>

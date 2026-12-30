@@ -1,19 +1,74 @@
-:root {
-  --home: #1f5fbf;
-  --away: #c9480f;
-  --ink: #1d2420;
-  --muted: #5a665e;
-  --line: #d5dcd6;
+/* Each theme gives the same names. The menu's samples use them too. */
+:root,
+[data-theme="light"] {
   --page: #ffffff;
   --panel: #ffffff;
   --soft: #f1f5ef;
+  --line: #d5dcd6;
+  --ink: #1d2420;
+  --muted: #5a665e;
   --accent: #1d2420;
   --on-accent: #ffffff;
   --warning: #fff4d6;
+  --scheme: light;
+}
+
+[data-theme="navy"] {
+  --page: #0b1430;
+  --panel: #14204a;
+  --soft: #1f2e63;
+  --line: #30427f;
+  --ink: #eef2ff;
+  --muted: #a5b3dc;
+  --accent: #5b8cff;
+  --on-accent: #060d24;
+}
+
+[data-theme="slate"] {
+  --page: #101417;
+  --panel: #191f24;
+  --soft: #232a31;
+  --line: #33404b;
+  --ink: #eef2f5;
+  --muted: #9fb0bd;
+  --accent: #3d9bff;
+  --on-accent: #06121f;
+}
+
+[data-theme="charcoal"] {
+  --page: #252525;
+  --panel: #303030;
+  --soft: #3d3d3d;
+  --line: #505050;
+  --ink: #f5f5f5;
+  --muted: #b4b4b4;
+  --accent: #3cfe6c;
+  --on-accent: #0b2212;
+}
+
+[data-theme="black"] {
+  --page: #050505;
+  --panel: #141414;
+  --soft: #222222;
+  --line: #363636;
+  --ink: #f4f4f4;
+  --muted: #a6a6a6;
+  --accent: #cdf256;
+  --on-accent: #182000;
+}
+
+[data-theme]:not([data-theme="light"]) {
+  --warning: #4a3a12;
+  --scheme: dark;
+}
+
+:root {
+  --home: #1f5fbf;
+  --away: #c9480f;
   --turf: #3f8f46;
   --turf-dark: #37833e;
   --imagined: #ffe45c;
-  color-scheme: light;
+  color-scheme: var(--scheme);
   font-family: system-ui, sans-serif;
   color: var(--ink);
   background: var(--page);
@@ -39,9 +94,8 @@ main {
 header {
   display: flex;
   flex-wrap: wrap;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 4px 24px;
+  align-items: center;
+  gap: 4px 12px;
 }
 
 h1,
@@ -57,6 +111,10 @@ h1 {
 h2 {
   font-size: 0.95rem;
   padding: 0 8px 6px;
+}
+
+header p {
+  margin-left: auto;
 }
 
 header p,
@@ -314,6 +372,7 @@ button:hover {
   height: 0.7em;
   margin: 0 0.35em 0 0;
   border-radius: 50%;
+  box-shadow: 0 0 0 1px #fff; /* as on the pitch, so the blue shows on dark themes */
 }
 
 header .key.Away {
@@ -415,6 +474,129 @@ header .key.Away {
 
 .pass.lost {
   stroke-dasharray: 1.2 0.8;
+}
+
+.icon {
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.icon .dot {
+  fill: currentColor;
+  stroke: none;
+}
+
+.menu-button,
+.menu-top button {
+  display: grid;
+  place-items: center;
+}
+
+.menu {
+  width: min(300px, 86vw);
+  height: 100dvh;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  color: var(--ink);
+  background: var(--panel);
+  border: 0;
+  border-right: 1px solid var(--line);
+}
+
+.menu::backdrop {
+  background: rgb(0 0 0 / 50%);
+}
+
+.menu[open] {
+  animation: slide-in 0.18s ease-out;
+}
+
+@keyframes slide-in {
+  from {
+    transform: translateX(-100%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .menu[open] {
+    animation: none;
+  }
+}
+
+.menu-content {
+  display: grid;
+  align-content: start;
+  gap: 22px;
+  min-height: 100%;
+  padding: 12px 16px 20px;
+}
+
+.menu-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.menu h2 {
+  padding: 0;
+  font-size: 1.05rem;
+}
+
+.menu fieldset {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.menu legend {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 0 6px;
+  font-weight: 600;
+}
+
+.choice {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 40px;
+  padding: 0 8px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.choice:hover,
+.choice:has([type="radio"]:checked) {
+  background: var(--soft);
+}
+
+.choice input {
+  width: 16px;
+  height: 16px;
+  margin: 0;
+  accent-color: var(--accent);
+}
+
+.speeds {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+}
+
+/* A sample of the theme: its background, with its main colour in the corner. */
+.swatch {
+  width: 34px;
+  height: 22px;
+  background: linear-gradient(135deg, var(--page) 58%, var(--accent) 58%);
+  border: 1px solid #8a94a0;
+  border-radius: 4px;
 }
 
 @media (max-width: 800px) {

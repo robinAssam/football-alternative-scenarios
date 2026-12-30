@@ -12,6 +12,7 @@ export function usePlayback(
   hasVideo: boolean,
   fps: number,
   frames: number,
+  speed: number,
 ) {
   const [frame, setFrame] = useState(0);
   const [playing, setPlaying] = useState(false);
@@ -57,13 +58,17 @@ export function usePlayback(
     let start: number | undefined;
     let request = requestAnimationFrame(function tick(now) {
       start ??= now;
-      const next = frameAt(from / fps + (now - start) / 1000, fps, frames);
+      const next = frameAt(from / fps + ((now - start) / 1000) * speed, fps, frames);
       show(next);
       if (next === frames - 1) setPlaying(false);
       else request = requestAnimationFrame(tick);
     });
     return () => cancelAnimationFrame(request);
-  }, [hasVideo, playing, fps, frames, show]);
+  }, [hasVideo, playing, fps, frames, speed, show]);
+
+  useEffect(() => {
+    if (video.current) video.current.playbackRate = speed;
+  }, [video, hasVideo, speed]);
 
   const pause = useCallback(() => {
     if (hasVideo) video.current?.pause();

@@ -32,3 +32,13 @@ The clips are `sample` (our tracking) and `sample-labels` (the same clip with th
 
 These browser checks were done by hand. The automatic tests cover the API and the frame arithmetic. Measure speed in a browser window
 that is in front: browsers slow down pages that are hidden, which looks like a slow page.
+## Settings
+The three-line button opens a side menu. The browser remembers the choices.
+- **Theme:** four dark themes and a light one. Navy and blue is the default. The dark colours follow the websites of
+  Hudl StatsBomb, SkillCorner and Metrica Sports. Text has a contrast of at least 5 to 1 in all five.
+- **Playback speed:** 0.25×, 0.5× or 1×.
+- **Show on the pitch:** the lines of real passes, and the dark dots for referees and others.
+
+The colours are in [`style.css`](../../web/src/style.css) and the rest in [`settings.ts`](../../web/src/settings.ts) and
+[`Menu.tsx`](../../web/src/Menu.tsx).
+
