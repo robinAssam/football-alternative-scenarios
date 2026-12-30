@@ -61,7 +61,7 @@ export function WhatIfPanel({ whatIf, playing, frame, fps }: Props) {
           )}
           <div aria-live="polite">
             {answer?.error && <p className="warning">{answer.error}</p>}
-            {asked && !answer && <p>Calculating…</p>}
+            {((asked && !answer) || (realPass && !(real && safer))) && <p>Calculating…</p>}
             {yours?.offside && yours.receiver_id && (
               <p className="warning">{shirt(yours.receiver_id)} is offside, so they may not receive this pass.</p>
             )}
