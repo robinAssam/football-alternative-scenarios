@@ -67,6 +67,10 @@ jobs:
           done
           curl -sSf -w "\nwhat-if: %{time_total} s\n" -H "Content-Type: application/json" \
             -d '{"frame": 441, "passer_id": "A8", "receiver_id": "A6"}' $site/clips/sample/what-if
+          for clip in 128057 132877; do
+            curl -sSf -o /dev/null -w "$clip video: %{size_download} bytes\n" $site/clips/$clip/video
+            curl -sSf -o /dev/null -w "$clip pass: %{time_total} s\n" $site/clips/$clip/passes/1/estimate
+          done
           docker stats --no-stream site
       - if: failure()
         run: docker logs site

@@ -10,9 +10,8 @@ import { usePlayback } from "./usePlayback";
 import { useWhatIf } from "./useWhatIf";
 import { WhatIfPanel } from "./WhatIfPanel";
 
-// The same clip and video with two sets of positions. Ours is shown at the start.
-const VIDEO = "sample";
-const CLIP_IDS = [VIDEO, "sample-labels"];
+// Each clip has one video and two sets of positions: ours, shown at the start, and `<id>-labels`.
+const CLIPS = ["sample", "128057", "132877"];
 const POSITIONS = { tracking: "Our tracking", labels: "Dataset's labels" };
 
 interface Loaded {
@@ -21,29 +20,41 @@ interface Loaded {
 }
 
 export function App() {
+  const [id, setId] = useState("sample");
+  // The key starts each clip afresh, from its first frame.
+  return <ClipPage key={id} id={id} onClip={setId} />;
+}
+
+function ClipPage({ id, onClip }: { id: string; onClip: (id: string) => void }) {
   const [versions, setVersions] = useState<Loaded[]>();
   const [chosen, setChosen] = useState(0);
   const [error, setError] = useState<string>();
 
   useEffect(() => {
-    Promise.all(CLIP_IDS.map(async (id) => ({ clip: await getClip(id), tracks: await getTracking(id) })))
-      .then(setVersions)
-      .catch((reason: Error) => setError(reason.message));
-  }, []);
+    let current = true; // another clip may be chosen before this one has loaded
+    Promise.all([id, `${id}-labels`].map(async (name) => ({ clip: await getClip(name), tracks: await getTracking(name) })))
+      .then((loaded) => current && setVersions(loaded))
+      .catch((reason: Error) => current && setError(reason.message));
+    return () => {
+      current = false;
+    };
+  }, [id]);
 
   if (error) return <p className="message">The clip could not be loaded: {error}. Is the API running?</p>;
   const shown = versions?.[chosen];
   if (!versions || !shown) return <p className="message">Loading the clip…</p>;
-  return <Player versions={versions} shown={shown} onChoose={setChosen} />;
+  return <Player id={id} versions={versions} shown={shown} onChoose={setChosen} onClip={onClip} />;
 }
 
 interface Props {
+  id: string;
   versions: Loaded[];
   shown: Loaded;
   onChoose: (index: number) => void;
+  onClip: (id: string) => void;
 }
 
-function Player({ versions, shown, onChoose }: Props) {
+function Player({ id, versions, shown, onChoose, onClip }: Props) {
   const { clip, tracks } = shown;
   const { settings, change } = useSettings();
   const video = useRef<HTMLVideoElement>(null);
@@ -82,10 +93,19 @@ function Player({ versions, shown, onChoose }: Props) {
         </p>
       </header>
 
+      <div className="choices" role="group" aria-label="Clip shown">
+        <span>Clip:</span>
+        {CLIPS.map((other, index) => (
+          <button key={other} type="button" aria-pressed={other === id} onClick={() => onClip(other)}>
+            {index + 1}
+          </button>
+        ))}
+      </div>
+
       {hasVideo ? (
         <video
           ref={video}
-          src={videoUrl(VIDEO)}
+          src={videoUrl(id)}
           muted
           playsInline
           preload="auto"
@@ -123,10 +143,10 @@ function Player({ versions, shown, onChoose }: Props) {
         </output>
       </div>
 
-      <div className="positions" role="group" aria-label="Positions shown">
+      <div className="choices" role="group" aria-label="Positions shown">
         <span>Positions:</span>
-        {versions.map(({ clip: { id, positions } }, index) => (
-          <button key={id} type="button" aria-pressed={id === clip.id} onClick={() => onChoose(index)}>
+        {versions.map(({ clip: { id: version, positions } }, index) => (
+          <button key={version} type="button" aria-pressed={version === clip.id} onClick={() => onChoose(index)}>
             {POSITIONS[positions]}
           </button>
         ))}

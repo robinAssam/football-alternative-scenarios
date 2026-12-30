@@ -60,6 +60,18 @@ def test_the_sample_has_our_tracking_and_the_labels():
     assert client.get("/clips/sample/passes/99/safer").status_code == 404
 
 
+@pytest.mark.parametrize("name", [name for name in CLIPS if not name.endswith("-labels")])
+def test_every_clip_is_complete(name):
+    client = TestClient(create_app(CLIPS, PAGE))
+    ours, labels = (client.get(f"/clips/{i}").json() for i in (name, f"{name}-labels"))
+    assert (ours["positions"], labels["positions"]) == ("tracking", "labels")
+    assert ours["passes"] == labels["passes"]
+    assert ours["frames"] == labels["frames"] == 625
+    assert ours["has_video"]
+    for index in range(len(ours["passes"])):
+        assert client.get(f"/clips/{name}/passes/{index}/estimate").status_code == 200
+
+
 @pytest.mark.parametrize("path", ["", "/tracking", "/video"])
 def test_unknown_clip(client, path):
     assert client.get(f"/clips/other{path}").status_code == 404

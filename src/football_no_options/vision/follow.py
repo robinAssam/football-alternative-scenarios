@@ -7,14 +7,17 @@ from .camera import Camera
 
 MARGIN = 1.5  # metres outside the lines that still count as on the pitch
 CERTAIN = 0.5  # a new track needs a detection this confident
-MAX_GAP = 75  # frames (3 s): the longest break in a track that is joined up
-SPEED = 9.0  # metres per second: nobody runs faster for long
-SLACK = 2.0  # metres: position error allowed when joining
+MAX_GAP = 75  # frames (3 s): the longest time the ball can be out of sight
+SLACK = 2.0  # metres: position error allowed for the ball
 
 HIDDEN = 0.7  # less of a person than this in the box, with someone in front: their feet are hidden
 BUILD = 0.1  # a person's height is taken to be within 10% of the average
 
 BALL_CONFIDENCE = 0.1
+DOUBT = 0.2  # sightings less sure than this count against a path, so weak ones never add up
+PENALTY_SPOT = 11.0  # metres from the goal line
+ON_THE_SPOT = 1.0  # metres
+HELD = 8  # pixels beside an official's box: what is in their hand
 STILL = 8  # pixels: a ball that moves less than this is lying still
 BALL_SPEED = 35.0  # metres per second
 BALL_MISS = 0.6  # cost of leaving the ball out of a frame, in units of confidence
@@ -57,50 +60,6 @@ def follow(people: pd.DataFrame, fps: float, tracker=None) -> pd.DataFrame:
     tracks = pd.concat(parts)
     tracks = tracks[tracks.track >= 0].drop_duplicates("row", keep="last").set_index("row")
     return people.join(tracks, how="inner")
-
-
-def join_tracks(tracks: pd.DataFrame, group: pd.Series, fps: float, max_gap: int = MAX_GAP) -> dict[int, int]:
-    """Which broken tracks are the same person: {track: first track of that person}.
-
-    A track may continue another of the same group (shirt colour) that ended
-    shortly before, if a person could have covered the distance. The best fits
-    are joined first.
-    """
-    ends = tracks.sort_values("frame").groupby("track").agg(
-        first=("frame", "first"), last=("frame", "last"),
-        x0=("x", "first"), y0=("y", "first"), x1=("x", "last"), y1=("y", "last"),
-    )  # fmt: skip
-    speed = {t: _end_velocity(rows, fps) for t, rows in tracks.groupby("track")}
-    options = []
-    for a in ends.itertuples():
-        for b in ends.itertuples():
-            gap = b.first - a.last
-            if not 0 < gap <= max_gap or group[a.Index] != group[b.Index]:
-                continue
-            seconds = gap / fps
-            away = np.hypot(b.x0 - a.x1, b.y0 - a.y1)
-            if away > SLACK + SPEED * seconds:
-                continue
-            coast = min(seconds, 1.0)  # running on in the same direction, for a second at most
-            guess = np.array([a.x1, a.y1]) + speed[a.Index] * coast
-            options.append((np.hypot(*(guess - [b.x0, b.y0])) + 2 * seconds, a.Index, b.Index))
-    after, before = {}, {}
-    for _, a, b in sorted(options):
-        if a not in after and b not in before:
-            after[a], before[b] = b, a
-    person = {}
-    for track in ends.index[np.argsort(ends["first"].to_numpy())]:
-        person[track] = person[before[track]] if track in before else track
-    return person
-
-
-def _end_velocity(rows: pd.DataFrame, fps: float, frames: int = 13) -> np.ndarray:
-    """Metres per second over the last half second of a track."""
-    last = rows.sort_values("frame").tail(frames)
-    if len(last) < 5:
-        return np.zeros(2)
-    seconds = last.frame.to_numpy() / fps
-    return np.array([np.polyfit(seconds, last[axis], 1)[0] for axis in ("x", "y")])
 
 
 def find_hidden_feet(people: pd.DataFrame, camera: Camera) -> pd.DataFrame:
@@ -153,6 +112,19 @@ def lying_still(balls: pd.DataFrame) -> pd.Series:
     return counts > MAX_GAP
 
 
+def not_the_ball(balls: pd.DataFrame, officials: pd.DataFrame, pitch=(105.0, 68.0)) -> pd.Series:
+    """True for a penalty spot, and for what an official holds, such as a flag."""
+    marks = np.hypot(balls.x.abs() - (pitch[0] / 2 - PENALTY_SPOT), balls.y) < ON_THE_SPOT
+    middle = pd.DataFrame(
+        {"frame": balls.frame, "u": (balls.left + balls.right) / 2, "v": (balls.top + balls.bottom) / 2}
+    )
+    pairs = middle.reset_index(names="ball").merge(officials[["frame", "left", "top", "right", "bottom"]])
+    held = pairs[
+        pairs.u.between(pairs.left - HELD, pairs.right + HELD) & pairs.v.between(pairs.top, pairs.bottom)
+    ]
+    return marks | balls.index.isin(held.ball)
+
+
 def find_ball(balls: pd.DataFrame, fps: float) -> pd.DataFrame:
     """The most believable path through the ball detections, at most one per frame.
 
@@ -164,7 +136,7 @@ def find_ball(balls: pd.DataFrame, fps: float) -> pd.DataFrame:
     if balls.empty:
         return balls
     frame, x, y = (balls[c].to_numpy(float) for c in ("frame", "x", "y"))
-    score, previous = balls.confidence.to_numpy(float).copy(), np.full(len(balls), -1)
+    score, previous = balls.confidence.to_numpy(float) - DOUBT, np.full(len(balls), -1)
     for i in range(len(balls)):
         gap = frame[i] - frame
         near = (gap > 0) & (gap <= MAX_GAP)

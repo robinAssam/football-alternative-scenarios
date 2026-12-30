@@ -6,11 +6,12 @@
 !src
 !data/sample
 !data/tracked
+!data/clips
 !web
 **/__pycache__
 **/*.egg-info
 web/node_modules
 web/dist
-data/sample/detections*.csv
-data/sample/video.mp4
-data/tracked/annotated.mp4
+data/**/detections*.csv
+data/**/video.mp4
+data/**/annotated.mp4

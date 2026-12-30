@@ -6,8 +6,9 @@ import pandas as pd
 
 from .camera import Camera
 from .clean import ball_rows, person_rows
-from .follow import find_ball, find_hidden_feet, follow, join_tracks, locate
-from .teams import group_shirts, look_at_shirts, name_teams, split_at_shirt_changes, track_colours
+from .crossings import separate, touching
+from .follow import find_ball, find_hidden_feet, follow, locate, not_the_ball
+from .teams import COLOUR, WEIGHTS, group_shirts, look_at_shirts, name_teams, track_colours
 
 
 @dataclass(frozen=True)
@@ -26,17 +27,14 @@ def build(detections: pd.DataFrame, camera: Camera, pictures, fps: float, pitch=
     people = follow(placed[placed.kind == "person"], fps, tracker)
 
     looks = look_at_shirts(people, pictures)
-    people = people[people.track.isin(looks.track)]
-    people = split_at_shirt_changes(people, looks, _groups(people, looks))
-    looks = looks.assign(track=people.track)  # the same boxes, with the new numbers
-    people = people[people.track.isin(looks.track)]
-    groups = _groups(people, looks)
+    people = separate(people, looks[COLOUR] * WEIGHTS, fps)
 
-    people = people.assign(track=people.track.map(join_tracks(people, groups, fps)))
-    names = name_teams(people, groups[groups.index.isin(people.track)], pitch)
+    # Teams, from the frames where nobody is in the way.
+    looks = looks.drop(columns="track").join(people.track[~touching(people)], how="inner")
+    people = people[people.track.isin(looks.track)]
+    groups = group_shirts(track_colours(looks), people.groupby("track").size())
+    names = name_teams(people, groups, pitch)
     people = find_hidden_feet(people.join(names, on="track"), camera)
-    return Tracks(people, find_ball(placed[placed.kind == "ball"], fps))
-
-
-def _groups(people: pd.DataFrame, looks: pd.DataFrame) -> pd.Series:
-    return group_shirts(track_colours(looks), people.groupby("track").size())
+    balls = placed[placed.kind == "ball"]
+    balls = balls[~not_the_ball(balls, people[people.role == "referee"], pitch)]
+    return Tracks(people, find_ball(balls, fps))

@@ -8,7 +8,7 @@ uses it, so the first visit can take about a minute to load. Runs smoother local
 
 ![The page: the match video, a 2D pitch, and an imagined pass compared with the real one](docs/images/our_tracking.jpg)
 
-**Status:** **Work in progress** The tracking needs some corrections, some passes still come from dataset and yet to be tried on more clips.
+**Status:** **Work in progress** The tracking needs some corrections, passes still come from dataset and it has only been tried on three clips from the same ground.
 See the [notes](docs/methodology/README.md)
 for how it works.
 
@@ -30,8 +30,8 @@ npm --prefix web run build
 python -m uvicorn football_no_options.api:app
 ```
 
-Space plays and pauses, and the arrow keys move one frame. The sample's positions and a small copy of its video
-are included.
+Space plays and pauses, and the arrow keys move one frame. The positions and small copies of the videos
+of three clips are included.
 
 Other commands:
 
@@ -63,13 +63,14 @@ web/                       the page (React, TypeScript)
 scripts/                   find, build, validate and plot clips; tune and test the pass model; track the video
 data/sample/               the sample clip, with the dataset's positions
 data/tracked/              the same clip, with our own tracking and corrections by hand
+data/clips/                two more clips, each with both kinds of positions
 tests/                     pytest
 docs/                      how it works, one short note per part, in methodology/
 ```
 
 ## Licence
-MIT, see [LICENSE](LICENSE). The sample clip and its video are from SoccerTrack v2, CC BY 4.0: see
-[data/sample](data/sample/README.md). The detector is
+MIT, see [LICENSE](LICENSE). The clips and their videos are from SoccerTrack v2, CC BY 4.0: see
+[data/sample](data/sample/README.md) and [data/clips](data/clips/README.md). The detector is
 [RF-DETR medium](https://huggingface.co/onnx-community/rfdetr_medium-ONNX) (Apache 2.0), downloaded when first used. The pass model is tuned and tested on
 [Metrica Sports' sample data](https://github.com/metrica-sports/sample-data), which is not included. The threat grid is
 calculated from [StatsBomb open data](https://github.com/statsbomb/open-data). StatsBomb's logo belongs to StatsBomb.

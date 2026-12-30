@@ -1,0 +1,11 @@
+start_frame,end_frame,team,from_id,to_id,end_x,end_y,completed
+61,95,Home,H77,H98,-22.03,-9.84,true
+136,165,Home,H98,H68,-6.73,-5.69,true
+165,184,Home,H68,H98,-18.12,-2.04,true
+207,255,Home,H98,H99,-9.78,18.77,true
+285,328,Home,H99,,24.62,23.78,false
+355,378,Away,A24,A13,17.12,23.18,true
+407,427,Away,A13,A11,13.72,11.11,true
+533,566,Home,H45,H76,22.66,3.81,true
+566,578,Home,H76,H30,20.34,0.56,true
+578,593,Home,H30,H76,22.25,1.28,true

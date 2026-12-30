@@ -6,6 +6,7 @@ import pytest
 
 from football_no_options.vision.camera import Camera, fit, held_out_errors, read_marked_points
 from football_no_options.vision.clean import Corrections, automatic_ids, correct, person_rows, tidy
+from football_no_options.vision.crossings import separate
 from football_no_options.vision.detect import (
     COLUMNS,
     OVERLAP,
@@ -15,14 +16,13 @@ from football_no_options.vision.detect import (
     overlap,
     tile_starts,
 )
-from football_no_options.vision.follow import find_ball, find_hidden_feet, follow, join_tracks, locate
+from football_no_options.vision.follow import find_ball, find_hidden_feet, follow, locate, not_the_ball
 from football_no_options.vision.score import id_swaps, pair_up, score
 from football_no_options.vision.teams import (
     COLOUR,
     group_shirts,
     name_teams,
     shirt_colour,
-    split_at_shirt_changes,
 )
 
 CAMERA = Camera(1500, 2000, 500, 0.0, 0.0, -0.3, 0.0, 0.0, 0.0, -50.0, 8.0)
@@ -137,18 +137,47 @@ def track(number, start, frames, x, speed=0.0, y=0.0):
     return pd.DataFrame({"track": number, "frame": f, "x": x + speed * (f - start) / 25, "y": y})
 
 
+def shirts(tracks, colour_of):
+    """A shirt colour per box, from the team of the person really in it."""
+    colours = {"blue": (58.0, 128.0, 88.0, 65.0), "white": (96.0, 127.0, 128.0, 8.0)}
+    return pd.DataFrame([colours[colour_of(row)] for row in tracks.itertuples()], index=tracks.index)
+
+
+def boxed(tracks):
+    """Boxes 20 pixels wide, at 20 pixels per metre."""
+    left = 1000 + 20 * tracks.x
+    top = 300 - 20 * tracks.y
+    return tracks.assign(left=left, right=left + 20, top=top, bottom=top + 50).reset_index(drop=True)
+
+
 def test_a_broken_track_is_joined_to_the_right_one():
     # 1 runs at 5 m/s and is lost for a second. 2 continues it; 3 is too far away; 4 wears another shirt.
-    tracks = pd.concat(
-        [track(1, 0, 50, 0, 5), track(2, 75, 50, 15, 5), track(3, 75, 50, 40), track(4, 75, 50, 15)]
+    tracks = boxed(
+        pd.concat(
+            [track(1, 0, 50, 0, 5), track(2, 75, 50, 15, 5), track(3, 75, 50, 40), track(4, 75, 50, 15, y=4)]
+        )
     )
-    group = pd.Series({1: "one", 2: "one", 3: "one", 4: "two"})
-    assert join_tracks(tracks, group, 25) == {1: 1, 2: 1, 3: 3, 4: 4}
+    people = separate(tracks, shirts(tracks, lambda row: "white" if row.track == 4 else "blue"), 25)
+    who = people.groupby(tracks.track).track.first()
+    assert who[1] == who[2]
+    assert who.nunique() == 3
 
 
 def test_people_seen_together_are_never_joined():
-    tracks = pd.concat([track(1, 0, 50, 0), track(2, 30, 50, 0)])
-    assert join_tracks(tracks, pd.Series({1: "one", 2: "one"}), 25) == {1: 1, 2: 2}
+    tracks = boxed(pd.concat([track(1, 0, 50, 0), track(2, 30, 50, 0, y=5)]))
+    assert separate(tracks, shirts(tracks, lambda row: "blue"), 25).track.nunique() == 2
+
+
+def test_people_who_cross_keep_their_own_shirts():
+    # Blue runs right and white runs left. They meet in frame 50, where the tracker mixes them up.
+    right, left = track(1, 0, 101, -8, 4), track(2, 0, 101, 8, -4)
+    late = right.frame > 50
+    right.loc[late, "track"], left.loc[late, "track"] = 2, 1
+    tracks = boxed(pd.concat([right.assign(real="blue"), left.assign(real="white")]))
+    people = separate(tracks, shirts(tracks, lambda row: row.real), 25)
+    assert people.track.nunique() == 2
+    assert people.groupby("track").real.nunique().eq(1).all()
+    assert len(people) == len(tracks)
 
 
 def test_ball_path_ignores_spare_balls_and_impossible_jumps():
@@ -160,6 +189,28 @@ def test_ball_path_ignores_spare_balls_and_impossible_jumps():
     assert path.frame.is_unique
     assert (path.y == 0).all() and (path.x >= 0).all()
     assert len(path) > 120
+
+
+def test_penalty_spots_and_flags_are_not_the_ball():
+    columns = ["frame", "left", "top", "right", "bottom", "x", "y"]
+    balls = pd.DataFrame(
+        [
+            (0, 500, 500, 510, 510, 41.4, 0.1),  # the penalty spot
+            (0, 100, 140, 110, 150, 20.0, -34.0),  # in an official's hand
+            (1, 100, 140, 110, 150, 20.0, -34.0),  # the same place when nobody is there
+            (0, 700, 500, 710, 510, 0.0, 0.0),
+        ],
+        columns=columns,
+    )
+    official = pd.DataFrame([(0, 90, 100, 120, 200, 20.0, -34.0)], columns=columns)
+    assert not_the_ball(balls, official).tolist() == [True, True, False, False]
+
+
+def test_weak_sightings_do_not_add_up():
+    weak = [(f, 100 + 9 * f, 100, 0.12, 30.0, 30.0) for f in range(100)]
+    real = [(f, 1000 + 9 * f, 300, 0.6, 0.2 * f, 0.0) for f in range(40, 50)]
+    balls = pd.DataFrame(weak + real, columns=["frame", "left", "top", "confidence", "x", "y"])
+    assert find_ball(balls, 25).frame.tolist() == list(range(40, 50))
 
 
 def test_shirt_colour_ignores_grass():
@@ -198,22 +249,11 @@ def test_teams_goalkeepers_and_referee():
     assert names.role[5] == names.role[8] == "referee"  # 8 stands outside the lines
 
 
-@pytest.mark.parametrize(
-    ("other_at", "other_changes", "pieces"),
-    [(1.0, True, 4), (1.0, False, 2), (20.0, True, 2)],
-    ids=["swapped", "only shade", "too far apart"],
-)
-def test_tracks_are_cut_only_where_two_people_swap(other_at, other_changes, pieces):
-    # Track 1 turns from blue to white. Track 2 starts white, and may turn blue at the same time.
-    tracks = pd.concat([track(1, 0, 120, 0), track(2, 0, 120, other_at)], ignore_index=True)
-    looks = tracks[tracks.frame % 3 == 0]
-    blue = np.where(looks.track == 1, looks.frame < 45, (looks.frame >= 45) & other_changes)
-    colours = np.where(blue[:, None], SHIRTS.loc[1], SHIRTS.loc[3])
-    looks = looks[["track", "frame"]].join(pd.DataFrame(colours, index=looks.index, columns=COLOUR))
-    cut = split_at_shirt_changes(tracks, looks, pd.Series({1: "one", 2: "two"}))
-    assert cut.track.nunique() == pieces
-    if pieces == 4:
-        assert cut[cut.track == 1].frame.max() == pytest.approx(45, abs=6)
+def test_a_referee_is_not_taken_for_a_goalkeeper_in_the_teams_shirt():
+    group = pd.Series({1: "one", 2: "one", 3: "two", 4: "other", 5: "other"})
+    places = {1: -40, 2: -10, 3: 10, 4: -5, 5: 45}
+    names = name_teams(pd.concat([track(n, 0, 100, x) for n, x in places.items()]), group)
+    assert names.role.tolist() == ["goalkeeper", "player", "player", "referee", "goalkeeper"]
 
 
 def people():

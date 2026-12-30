@@ -21,20 +21,12 @@ names:
   A9: A47
   A10: A15
   A11: A50
-  A12: A8
   H5: H51
   H7: H49
   H8: H27
   H9: H18
   H10: H12
   H11: H7
-  H12: H7
-
-# The white player A8 runs in front of the blue player H7, and the tracker mixes them up
-# until they separate. The frames were first found with the labels, then seen in the video.
-moves:
-  - {id: A4, first: 36, last: 45, to: H7}
-  - {id: H11, first: 36, last: 39, to: A8}
 
 # Not the ball, seen in the video: a white mark on the grass, a boot, and a shirt number.
 ball_drop:
@@ -61,9 +53,10 @@ ball:
   # At H15's feet.
   604: [1008, 370]
   612: [1018, 367]
+  624: [1032, 366]
 
 # Straight lines between the frames above and the detections at each end.
 ball_lines:
-  - [0, 18]
-  - [138, 232]
-  - [598, 619]
+  - [0, 19]
+  - [137, 232]
+  - [598, 624]

@@ -1,0 +1,14 @@
+{
+  "match_id": "128057",
+  "half": 1,
+  "start_time_s": 609.0,
+  "fps": 25,
+  "pitch_length": 105.0,
+  "pitch_width": 68.0,
+  "home_side": "left",
+  "credit": "SoccerTrack v2 (Scott et al., arXiv:2508.01802), CC BY 4.0",
+  "model_versions": {
+    "detector": "onnx-community/rfdetr_medium-ONNX@8553cef",
+    "tracker": "ByteTrack"
+  }
+}
