@@ -54,7 +54,7 @@ you paused, and the page says so when the two differ.
 Safety says how likely the ball is to be kept, not where it would be lost. That is part of Worth.
 
 ## Pitch control on the pitch
-A switch in the side menu colours the pitch by who would probably win the ball if it were played there now: blue for Home,
+A switch above the pitch, also in the side menu, colours the pitch by who would probably win the ball if it were played there now: blue for Home,
 orange for Away, plain grass where it is even. It is off at first, shows only while paused, and is redrawn when you move a
 player.
 

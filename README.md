@@ -19,7 +19,7 @@ for how it works.
   the real one, and with a safer one if there was one.
 - **Correct several players' positions.** Pause and drag as many players as you like, as a coach would when going through a
   clip. Dashed lines show where they came from. Undo one move at a time, or reset them all.
-- **See who controls the pitch.** Switch on pitch control in the menu: blue areas favour Home and orange ones Away. It is redrawn
+- **See who controls the pitch.** Switch on pitch control above the pitch or in the menu: blue areas favour Home and orange ones Away. It is redrawn
   every time you move a player.
 
 ![Dragging three blue players: the pitch control changes, and the pass to #6 becomes much riskier](docs/images/move_players.gif)
