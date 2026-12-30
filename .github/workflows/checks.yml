@@ -47,3 +47,26 @@ jobs:
       - run: npm run check
       - run: npm test
       - run: npm run build
+
+  # The image that Render runs, on a server as small as its free plan.
+  image:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - run: docker build -t scenarios .
+      - run: docker run -d --name site --memory 512m --cpus 0.1 -e PORT=10000 -p 10000:10000 scenarios
+      - name: The page, the video and an answer all arrive
+        run: |
+          site=http://localhost:10000
+          time curl -sSf --retry 60 --retry-delay 2 --retry-all-errors -o /dev/null $site/clips/sample
+          curl -sSf $site/ | grep "Football Alternative Scenarios"
+          curl -sSf -o /dev/null -w "video: %{size_download} bytes\n" $site/clips/sample/video
+          for path in tracking passes/6/estimate passes/6/safer passes/3/estimate; do
+            curl -sSf -o /dev/null -w "$path: %{time_total} s\n" $site/clips/sample/$path
+          done
+          curl -sSf -w "\nwhat-if: %{time_total} s\n" -H "Content-Type: application/json" \
+            -d '{"frame": 441, "passer_id": "A8", "receiver_id": "A6"}' $site/clips/sample/what-if
+          docker stats --no-stream site
+      - if: failure()
+        run: docker logs site

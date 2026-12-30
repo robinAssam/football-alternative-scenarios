@@ -1,0 +1,16 @@
+# Only what the Dockerfile copies.
+*
+!pyproject.toml
+!README.md
+!requirements-server.txt
+!src
+!data/sample
+!data/tracked
+!web
+**/__pycache__
+**/*.egg-info
+web/node_modules
+web/dist
+data/sample/detections*.csv
+data/sample/video.mp4
+data/tracked/annotated.mp4

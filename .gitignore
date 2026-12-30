@@ -14,12 +14,13 @@ __pycache__/
 # Secrets
 .env
 
-# Downloaded or generated, never committed: match video, labels and full clips
+# Downloaded or generated, never committed: full match video, labels and full clips
 data/raw/
 data/clips/
 data/models/
 detections*.csv
 *.mp4
+!data/sample/web.mp4
 
 # Page: packages and build output
 node_modules/

@@ -1,0 +1,9 @@
+# How Render runs the live site: https://render.com/docs/blueprint-spec
+services:
+  - type: web
+    name: football-alternative-scenarios
+    runtime: docker
+    plan: free
+    region: frankfurt
+    healthCheckPath: /clips/sample
+    autoDeployTrigger: checksPass # a new version goes live only after the GitHub checks pass
