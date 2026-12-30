@@ -86,6 +86,8 @@ The range uses 0.2 m/s and 0.15 m. The labels may have other errors that this do
 
 ## Checks
 - An answer takes about 0.2 seconds on the laptop, with the 50 repeats. The target was under 1 second.
+- The real and safer passes of the three clips never change, so they are scored once by `scripts/score_passes.py` and saved
+  in `passes.json`. The free server took 5 seconds or more for each of them. A test checks that they are up to date.
 - In headless Edge: clicking a teammate and a spot, dragging, clearing, the keyboard, and a narrow window all worked,
   with no errors. The video and pitch still showed the same frame.
 
@@ -100,5 +102,6 @@ The range uses 0.2 m/s and 0.15 m. The labels may have other errors that this do
 ```bash
 python scripts/build_threat.py       # remakes the threat grid from StatsBomb (about a minute)
 python scripts/build_safety.py       # remakes the safety table; needs the Metrica data
+python scripts/score_passes.py       # scores the clips' real passes again, after a change to a clip or the model
 python scripts/tune_smoothing.py     # the smoothing table; needs the Metrica data
 ```

@@ -167,7 +167,9 @@ function Player({ id, versions, shown, onChoose, onClip }: Props) {
                 ? "Pause to see pitch control."
                 : control.error
                   ? `No pitch control here. ${control.error}`
-                  : "Pitch control: blue where Home would probably win the ball if it were played there now, orange where Away would. Plain grass is even."}
+                  : !control.image
+                    ? "Calculating pitch control…"
+                    : "Pitch control: blue where Home would probably win the ball if it were played there now, orange where Away would. Plain grass is even."}
             </p>
           )}
           <Explanation />

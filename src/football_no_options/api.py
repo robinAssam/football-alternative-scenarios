@@ -24,6 +24,7 @@ ROOT = Path(__file__).resolve().parents[2]
 DATA = ROOT / "data"
 PAGE = ROOT / "web" / "dist"
 VIDEO = "web.mp4"  # the small copy: scripts/make_web_video.py
+SCORES = "passes.json"  # the real passes, scored in advance: scripts/score_passes.py
 
 
 @dataclass(frozen=True)
@@ -120,6 +121,13 @@ class Answer(BaseModel):
     threat_gap: float | None
 
 
+class Scores(BaseModel):
+    """What the model says about every real pass of a clip, in order."""
+
+    real: list[Answer]
+    safer: list[Answer | None]
+
+
 class ControlQuestion(BaseModel):
     """Who would win the ball where, if `team` played it now? One player may be moved first."""
 
@@ -202,11 +210,20 @@ def create_app(clips: dict[str, Source], page: Path) -> FastAPI:
         return Control(columns=columns, rows=rows, home=(home * 100).round().astype(int).ravel().tolist())
 
     @cache
+    def saved(clip_id: str) -> Scores | None:
+        path = source(clip_id).folder / SCORES
+        return Scores.model_validate_json(path.read_text(encoding="utf-8")) if path.exists() else None
+
+    @cache
     def real_pass(clip_id: str, index: int) -> Answer:
+        if scores := saved(clip_id):
+            return scores.real[index]
         return Answer.model_validate(engine(clip_id).real(index))
 
     @cache
     def safer_pass(clip_id: str, index: int) -> Answer | None:
+        if scores := saved(clip_id):
+            return scores.safer[index]
         found = engine(clip_id).safer(index)
         return found and Answer.model_validate(found)
 
@@ -234,6 +251,20 @@ def create_app(clips: dict[str, Source], page: Path) -> FastAPI:
     if page.exists():
         app.mount("/", StaticFiles(directory=page, html=True))
     return app
+
+
+def save_scores(folder: Path) -> int:
+    """Score all real passes of the clip in `folder` and save them there. Gives their number."""
+    engine = WhatIf(load_clip(folder))
+    passes = range(len(engine.clip.events))
+    safer = [engine.safer(i) for i in passes]
+    scores = Scores(
+        real=[Answer.model_validate(engine.real(i)) for i in passes],
+        safer=[found and Answer.model_validate(found) for found in safer],
+    )
+    text = scores.model_dump_json(indent=1)
+    (folder / SCORES).write_text(text + "\n", encoding="utf-8", newline="\n")
+    return len(passes)
 
 
 def frame_count(clip: Clip) -> int:

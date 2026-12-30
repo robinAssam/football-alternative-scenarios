@@ -1,8 +1,9 @@
 import pytest
 from fastapi.testclient import TestClient
 
-from football_no_options.api import CLIPS, PAGE, Source, create_app
-from football_no_options.schema import save_clip
+from football_no_options.api import CLIPS, PAGE, SCORES, Scores, Source, create_app
+from football_no_options.schema import load_clip, save_clip
+from football_no_options.what_if import WhatIf
 
 
 @pytest.fixture
@@ -83,3 +84,25 @@ def test_page_is_served_once_built(folder, tmp_path):
     client = TestClient(create_app({"test": Source(folder, folder / "video.mp4")}, page=tmp_path / "dist"))
     assert "page" in client.get("/").text
     assert client.get("/clips/test").status_code == 200
+
+
+@pytest.mark.parametrize("name", CLIPS)
+def test_saved_scores_match_the_clip_and_the_model(name):
+    """If this fails after a change to a clip or the model, run scripts/score_passes.py."""
+    folder = CLIPS[name].folder
+    saved = Scores.model_validate_json((folder / SCORES).read_text(encoding="utf-8"))
+    engine = WhatIf(load_clip(folder))
+    assert len(saved.real) == len(saved.safer) == len(engine.clip.events)
+    for index, real in enumerate(saved.real):
+        assert flat(real) == pytest.approx(flat(engine.real(index)), abs=1e-6)
+    index = next((i for i, safer in enumerate(saved.safer) if safer), 0)
+    assert flat(saved.safer[index]) == pytest.approx(flat(engine.safer(index)), abs=1e-6)
+
+
+def flat(answer) -> dict:
+    """An answer without lists inside, which `approx` cannot compare."""
+    if answer is None:
+        return {}
+    values = dict(vars(answer))
+    values["x"], values["y"] = values.pop("target")
+    return values
