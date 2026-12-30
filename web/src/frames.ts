@@ -1,4 +1,4 @@
-import type { Estimate, Pass, Track } from "./api";
+import type { Estimate, Pass, Team, Track } from "./api";
 
 export const clampFrame = (frame: number, frames: number) => Math.min(Math.max(frame, 0), frames - 1);
 
@@ -41,6 +41,14 @@ export function holderAt(passes: Pass[], tracks: Track[], frame: number): string
   );
   if (!id || !player || !ball) return undefined;
   return Math.hypot(player.x - ball.x, player.y - ball.y) <= REACH ? id : undefined;
+}
+
+/** The team on the ball: the one whose pass is on its way, or who plays the next. */
+export function attackingAt(passes: Pass[], frame: number): Team | undefined {
+  const pass = passAt(passes, frame) ?? passes.find(({ start_frame }) => start_frame >= frame);
+  const last = passes.at(-1);
+  if (pass || !last) return pass?.team;
+  return last.completed === (last.team === "Home") ? "Home" : "Away"; // a lost last pass changes the team
 }
 
 /** Index of the next pass this player really played. */

@@ -2,7 +2,7 @@ import { expect, test } from "vitest";
 import { DEFAULTS, readSettings } from "./settings";
 
 test("saved settings are read back", () => {
-  const saved = { theme: "light", speed: 0.5, passLines: false, officials: false };
+  const saved = { theme: "light", speed: 0.5, passLines: false, officials: false, pitchControl: true };
   expect(readSettings(JSON.stringify(saved))).toEqual(saved);
 });
 

@@ -230,6 +230,29 @@ button:hover {
   gap: 14px;
 }
 
+/* Two lines high even with a short text, so that pausing does not move the page. */
+.control-key {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 2.9em;
+  color: var(--muted);
+  font-size: 0.85rem;
+  line-height: 1.45;
+}
+
+.control-key .scale {
+  flex: 0 0 90px;
+  height: 12px;
+  background: linear-gradient(
+    90deg,
+    color-mix(in srgb, var(--home) 70%, var(--turf)),
+    var(--turf),
+    color-mix(in srgb, var(--away) 70%, var(--turf))
+  );
+  border-radius: 3px;
+}
+
 .explanation {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -673,6 +696,10 @@ header .key.Away {
   /* On a phone the explanation comes after the options table. */
   .field {
     display: contents;
+  }
+
+  .control-key {
+    min-height: 4.4em;
   }
 
   .explanation {

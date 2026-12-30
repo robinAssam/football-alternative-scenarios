@@ -113,6 +113,14 @@ export function Menu({ settings, onChange }: Props) {
               />
               Referees and others (dark dots)
             </label>
+            <label className="choice">
+              <input
+                type="checkbox"
+                checked={settings.pitchControl}
+                onChange={(event) => onChange({ pitchControl: event.target.checked })}
+              />
+              Pitch control (while paused)
+            </label>
           </fieldset>
         </div>
       </dialog>

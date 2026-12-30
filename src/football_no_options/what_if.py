@@ -14,6 +14,8 @@ from dataclasses import dataclass
 
 import numpy as np
 import pandas as pd
+from pitch_control.config import PitchDimensions
+from pitch_control.model import make_grid, pitch_control_at_frame
 from scipy.signal import savgol_filter
 
 from .metrica import intended_receiver
@@ -107,12 +109,10 @@ class WhatIf:
 
         With no repeats it is much faster, and the ranges have no width.
         """
-        table = self._frame(frame, passer_id)
-        for track_id, (x, y) in (moved or {}).items():
-            self._must_be_there(table, track_id)
-            if track_id == passer_id:
-                raise WhatIfError("The player on the ball cannot be moved.")
-            table[f"{column(track_id)}_x"], table[f"{column(track_id)}_y"] = float(x), float(y)
+        table = self._frame(frame, moved)
+        self._must_be_there(table, passer_id)
+        if passer_id in (moved or {}):
+            raise WhatIfError("The player on the ball cannot be moved.")
         if receiver_id is not None:
             if receiver_id == passer_id or receiver_id[0] != passer_id[0]:
                 raise WhatIfError("Choose a teammate of the player on the ball.")
@@ -136,7 +136,7 @@ class WhatIf:
         frame = int(event.start_frame)
         receiver_id = event.to_id or None
         if receiver_id is None:
-            row = self._frame(frame, event.from_id).iloc[0]
+            row = self._frame(frame).iloc[0]
             start = row[["ball_x", "ball_y"]].to_numpy(dtype=float)
             end = np.array([event.end_x, event.end_y])
             name, _ = intended_receiver(row, column(event.from_id), start, end, DEFAULT.control.ball_speed)
@@ -161,13 +161,26 @@ class WhatIf:
         best = max(safer, key=lambda option: option.value)
         return self.ask(real.frame, event.from_id, receiver_id=best.receiver_id)
 
-    def _frame(self, frame: int, passer_id: str) -> pd.DataFrame:
+    def control(
+        self, frame: int, team: str, moved: dict[str, tuple[float, float]] | None = None
+    ) -> np.ndarray:
+        """Home's chance of winning the ball if `team` plays it to each cell. The first row is the bottom."""
+        size = PitchDimensions(self.clip.info.pitch_length, self.clip.info.pitch_width)
+        surface = pitch_control_at_frame(
+            self._frame(frame, moved), frame, team, self.goalkeepers, make_grid(size), DEFAULT.control
+        )
+        home = surface.attack if team == "Home" else surface.defence
+        return home / (surface.attack + surface.defence)  # the model stops at 99% shared out
+
+    def _frame(self, frame: int, moved: dict[str, tuple[float, float]] | None = None) -> pd.DataFrame:
         if frame not in self.table.index:
             raise WhatIfError(f"The clip has no frame {frame}.")
         table = self.table.loc[[frame]].copy()
-        self._must_be_there(table, passer_id)
         if table[["ball_x", "ball_y"]].isna().any(axis=None):
             raise WhatIfError("The ball's position is unknown here.")
+        for track_id, (x, y) in (moved or {}).items():
+            self._must_be_there(table, track_id)
+            table[f"{column(track_id)}_x"], table[f"{column(track_id)}_y"] = float(x), float(y)
         return table
 
     @staticmethod
