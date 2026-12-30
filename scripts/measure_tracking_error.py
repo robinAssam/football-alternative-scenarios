@@ -6,6 +6,9 @@ alone. `what_if.py` uses the speed and the part of the position that varies. The
 is mostly a shift that players near each other share, so it hardly changes a pass.
 """
 
+import argparse
+from pathlib import Path
+
 import numpy as np
 import pandas as pd
 
@@ -19,7 +22,11 @@ def smoothed(clip, window: int) -> pd.DataFrame:
 
 
 def main() -> None:
-    ours, labels = load_clip("data/tracked"), load_clip("data/sample")
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--ours", type=Path, default=Path("data/tracked"))
+    parser.add_argument("--labels", type=Path, default=Path("data/sample"))
+    args = parser.parse_args()
+    ours, labels = load_clip(args.ours), load_clip(args.labels)
     truth = smoothed(labels, what_if.WINDOW)
     names = [c[:-2] for c in truth if c.endswith("_x") and c != "ball_x"]
     print("window   speed (m/s)   position (m)   of which steady   varying     (typical error per axis)")

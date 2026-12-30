@@ -1,0 +1,62 @@
+# Changes made to the automatic tracks of data/clips/128057. See docs/methodology/08_more_clips.md.
+# To list the automatic ids: python scripts/build_tracks.py --clip data/clips/128057 --ids
+
+# Shirt numbers: taken from the dataset's label at the same place. Those of A9, A11, A38, H30, H45,
+# H57, H68, H76 and H77 can also be read in the video, and agree.
+names:
+  A1: A9
+  A2: A17
+  A3: A11
+  A4: A99
+  A5: A14
+  A6: A24
+  A7: A13
+  A8: A38
+  A9: A43
+  A10: A15
+  A11: A8
+  A12: A24
+  H1: H57
+  H2: H45
+  H3: H77
+  H4: H98
+  H5: H1
+  H6: H68
+  H7: H30
+  H8: H76
+  H9: H26
+  H10: H99
+  H11: H64
+
+# Seen in the video.
+moves:
+  # H30 and H76 wear the same shirt and swap while challenging for the ball.
+  - {id: H7, first: 583, last: 624, to: H76}
+  - {id: H8, first: 583, last: 624, to: H30}
+  # A15 hides H64, and the track goes on with the wrong one.
+  - {id: A10, first: 599, last: 624, to: H64}
+
+# Not the ball: shirts, shoes, and a mark that is seen in the same place four times.
+ball_drop:
+  - [387, 422]
+  - [437, 437]
+  - [522, 525]
+
+# Where the ball is on the ground, in pixels of the video, read from the picture by eye.
+ball:
+  61: [1381, 415]
+  268: [1894, 185]
+  276: [1920, 183]
+  387: [2379, 187]
+  412: [2365, 200]
+  445: [2355, 220]
+  466: [2289, 226]
+  593: [2664, 264]
+
+# Straight lines between the frames above and the detections around them.
+ball_lines:
+  - [54, 78]
+  - [246, 285]
+  - [368, 474]
+  - [516, 532]
+  - [573, 593]

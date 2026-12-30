@@ -1,4 +1,4 @@
-"""Turn the sample's detections into tracks, and score them: python scripts/build_tracks.py
+"""Turn a clip's detections into tracks, and score them: python scripts/build_tracks.py
 
 Run scripts/detect_people.py first. Writes the corrected clip to data/tracked and prints
 the accuracy before and after the corrections.
@@ -23,7 +23,7 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--clip", type=Path, default=Path("data/sample"))
     parser.add_argument("--output", type=Path, default=Path("data/tracked"))
-    parser.add_argument("--corrections", type=Path, default=Path("data/corrections/117093.yaml"))
+    parser.add_argument("--corrections", type=Path, help="default: data/corrections/<match>.yaml")
     parser.add_argument("--botsort", action="store_true", help="compare BoT-SORT instead; saves nothing")
     parser.add_argument("--ids", action="store_true", help="list the automatic ids, to write corrections")
     args = parser.parse_args()
@@ -37,7 +37,11 @@ def main() -> None:
 
     if args.ids:
         _list_ids(tidy(on_flat.rows(), fps, count), labels.tracking)
-    corrections = Corrections() if args.botsort else Corrections.load(args.corrections)
+    corrections = (
+        Corrections()
+        if args.botsort
+        else Corrections.load(args.corrections or Path(f"data/corrections/{match}.yaml"))
+    )
     columns = {}
     for name, rows, by in (("", tracks.rows(), camera), ("flat ", on_flat.rows(), flat)):
         columns[f"{name}before"] = score(tidy(rows, fps, count), labels.tracking)

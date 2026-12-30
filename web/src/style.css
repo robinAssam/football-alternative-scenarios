@@ -269,7 +269,7 @@ button:hover {
   border-radius: 4px;
 }
 
-.positions {
+.choices {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -278,12 +278,12 @@ button:hover {
   font-size: 0.85rem;
 }
 
-.positions button {
+.choices button {
   min-height: 32px;
   padding: 2px 10px;
 }
 
-.positions button[aria-pressed="true"] {
+.choices button[aria-pressed="true"] {
   color: var(--ink);
   background: var(--soft);
   font-weight: 600;

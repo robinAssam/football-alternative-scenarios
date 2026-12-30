@@ -21,7 +21,7 @@ from .schema import Clip, load_clip
 from .what_if import WhatIf, WhatIfError
 
 ROOT = Path(__file__).resolve().parents[2]
-SAMPLE = ROOT / "data" / "sample"
+DATA = ROOT / "data"
 PAGE = ROOT / "web" / "dist"
 VIDEO = "web.mp4"  # the small copy: scripts/make_web_video.py
 
@@ -34,11 +34,15 @@ class Source:
     video: Path
 
 
-# The same clip twice: with our own tracking, and with the dataset's labels to compare.
+# Every clip twice: with our own tracking, and with the dataset's labels to compare.
 CLIPS = {
-    "sample": Source(ROOT / "data" / "tracked", SAMPLE / VIDEO),
-    "sample-labels": Source(SAMPLE, SAMPLE / VIDEO),
+    "sample": Source(DATA / "tracked", DATA / "sample" / VIDEO),
+    "sample-labels": Source(DATA / "sample", DATA / "sample" / VIDEO),
 }
+for _match in ("128057", "132877"):
+    _folder = DATA / "clips" / _match
+    CLIPS[_match] = Source(_folder / "tracked", _folder / VIDEO)
+    CLIPS[f"{_match}-labels"] = Source(_folder, _folder / VIDEO)
 
 
 class Pass(BaseModel):

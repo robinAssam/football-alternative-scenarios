@@ -21,6 +21,7 @@ WORKDIR /app
 COPY --from=server /app /app
 COPY data/sample/ data/sample/
 COPY data/tracked/ data/tracked/
+COPY data/clips/ data/clips/
 COPY --from=page /web/dist web/dist
 RUN useradd --no-create-home app
 USER app
