@@ -3,6 +3,9 @@
 Turn a short football clip into a live tactics-board pause it, and ask what would have happened if the ball had gone
 somewhere else.
 
+**[Try it live](https://football-alternative-scenarios.onrender.com)**. It runs on a free server that sleeps when nobody
+uses it, so the first visit can take about a minute to load.
+
 ![The page: the match video, a 2D pitch, and an imagined pass compared with the real one](docs/images/our_tracking.jpg)
 
 **Status:** **Work in progress** The tracking needs some corrections, some passes still come from dataset and yet to be tried on more clips.
