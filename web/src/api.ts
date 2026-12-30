@@ -51,6 +51,10 @@ export interface Estimate {
   chance: number;
   chance_low: number;
   chance_high: number;
+  /** 1 to 99: the percentage of real passes that were no more likely to arrive. */
+  safety: number;
+  safety_low: number;
+  safety_high: number;
   value: number;
   value_low: number;
   value_high: number;
@@ -73,6 +77,7 @@ export const getTracking = (id: string) => get<Track[]>(`/clips/${id}/tracking`)
 export const videoUrl = (id: string) => `/clips/${id}/video`;
 
 export const getEstimate = (id: string, pass: number) => get<Estimate>(`/clips/${id}/passes/${pass}/estimate`);
+export const getSafer = (id: string, pass: number) => get<Estimate | null>(`/clips/${id}/passes/${pass}/safer`);
 export const askWhatIf = (id: string, frame: number, passer: string, aim: Aim, moved?: Moved) =>
   get<Estimate>(`/clips/${id}/what-if`, {
     method: "POST",

@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { type Aim, askWhatIf, type Clip, type Estimate, getEstimate, type Moved, type Track } from "./api";
+import { type Aim, askWhatIf, type Clip, type Estimate, getEstimate, getSafer, type Moved, type Track } from "./api";
 import { holderAt, nextPassBy } from "./frames";
 
 interface Question {
@@ -16,6 +16,7 @@ export function useWhatIf(clip: Clip, tracks: Track[], frame: number, playing: b
   const [stored, setStored] = useState<Question>({ clip: clip.id, frame });
   const [answer, setAnswer] = useState<Loaded>();
   const [real, setReal] = useState<Loaded>();
+  const [safer, setSafer] = useState<Loaded>();
   const question = stored.clip === clip.id && stored.frame === frame && holder ? stored : undefined;
   const asked = question?.aim && question;
 
@@ -26,7 +27,12 @@ export function useWhatIf(clip: Clip, tracks: Track[], frame: number, playing: b
 
   useEffect(() => {
     if (realIndex === undefined) return;
-    return load(getEstimate(clip.id, realIndex), `${clip.id} ${realIndex}`, setReal);
+    const stopReal = load(getEstimate(clip.id, realIndex), `${clip.id} ${realIndex}`, setReal);
+    const stopSafer = load(getSafer(clip.id, realIndex), `${clip.id} ${realIndex}`, setSafer);
+    return () => {
+      stopReal();
+      stopSafer();
+    };
   }, [clip.id, realIndex]);
 
   const change = (next: Omit<Question, "clip" | "frame">) => setStored({ ...question, ...next, clip: clip.id, frame });
@@ -37,6 +43,8 @@ export function useWhatIf(clip: Clip, tracks: Track[], frame: number, playing: b
     // Answers to an earlier question are never shown for this one.
     answer: asked && answer?.for === asked ? answer : undefined,
     real: real?.for === `${clip.id} ${realIndex}` ? real : undefined,
+    /** A safer pass than the real one. Loaded without an estimate if there was none. */
+    safer: safer?.for === `${clip.id} ${realIndex}` ? safer : undefined,
     asked: Boolean(asked),
     aim: (aim: Aim) => change({ aim }),
     move: (moved: Moved) => change({ moved }),
@@ -50,10 +58,10 @@ interface Loaded {
   error?: string;
 }
 
-function load(request: Promise<Estimate>, question: unknown, done: (result: Loaded) => void) {
+function load(request: Promise<Estimate | null>, question: unknown, done: (result: Loaded) => void) {
   let current = true;
   request.then(
-    (estimate) => current && done({ for: question, estimate }),
+    (estimate) => current && done({ for: question, estimate: estimate ?? undefined }),
     (reason: Error) => current && done({ for: question, error: reason.message }),
   );
   return () => {

@@ -55,6 +55,9 @@ def test_the_sample_has_our_tracking_and_the_labels():
     for clip_id in ("sample", "sample-labels"):
         answer = client.get(f"/clips/{clip_id}/passes/1/estimate").json()
         assert answer["receiver_id"] == "A18"
+        assert client.get(f"/clips/{clip_id}/passes/6/safer").json()["receiver_id"] == "A6"
+    assert client.get("/clips/sample/passes/0/safer").json() is None
+    assert client.get("/clips/sample/passes/99/safer").status_code == 404
 
 
 @pytest.mark.parametrize("path", ["", "/tracking", "/video"])

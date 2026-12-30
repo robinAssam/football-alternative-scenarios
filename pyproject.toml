@@ -26,7 +26,7 @@ vision = ["onnxruntime>=1.20", "opencv-python>=4.10", "pyyaml>=6", "supervision>
 where = ["src"]
 
 [tool.setuptools.package-data]
-football_no_options = ["threat.csv"]
+football_no_options = ["safety.csv", "threat.csv"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

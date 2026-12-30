@@ -1,4 +1,4 @@
-import type { Pass, Track } from "./api";
+import type { Estimate, Pass, Track } from "./api";
 
 export const clampFrame = (frame: number, frames: number) => Math.min(Math.max(frame, 0), frames - 1);
 
@@ -59,4 +59,13 @@ export function formatWorth(value: number) {
   const text = Math.abs(value * 100).toFixed(1);
   if (text === "0.0") return text;
   return (value < 0 ? "−" : "+") + text;
+}
+
+/** One sentence on the safer pass, saying what it would have given up. */
+export function compareSafer(real: Estimate, safer?: Estimate) {
+  if (!safer?.receiver_id) return "No teammate offered a clearly safer pass.";
+  const [before, after] = [real.value, safer.value].map(formatWorth);
+  const worth =
+    before === after ? "worth the same" : `worth ${safer.value > real.value ? "more" : "less"} (${after} against ${before})`;
+  return `A pass to ${shirt(safer.receiver_id)} was safer (${safer.safety} against ${real.safety}) and ${worth}.`;
 }

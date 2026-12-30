@@ -3,6 +3,7 @@ import pytest
 from fastapi.testclient import TestClient
 
 from football_no_options.api import Source, create_app
+from football_no_options.safety import percentiles, safety
 from football_no_options.schema import load_clip, save_clip
 from football_no_options.threat import grid, solve, threat
 from football_no_options.what_if import WhatIf, WhatIfError, smooth, wide_table
@@ -135,3 +136,25 @@ def test_api(clip, tmp_path):
 
     assert client.get("/clips/test/passes/0/estimate").json()["receiver_id"] == "H7"
     assert client.get("/clips/test/passes/2/estimate").status_code == 404
+
+
+def test_safety_is_a_percentile_of_real_passes():
+    assert len(percentiles()) == 101
+    scores = [safety(chance) for chance in np.linspace(0, 1, 201)]
+    assert scores == sorted(scores)
+    assert (scores[0], scores[-1]) == (1, 99)
+    assert safety(percentiles()[50]) == pytest.approx(50, abs=1)
+
+
+def test_the_safer_pass_at_the_lost_pass(engine):
+    lost = list(engine.clip.events.completed).index(False)
+    real, safer = engine.real(lost), engine.safer(lost)
+    assert (real.receiver_id, safer.receiver_id) == ("A18", "A6")
+    assert safer.safety >= real.safety + 10
+    assert safer.value < real.value
+    assert safer.safety_low <= safer.safety <= safer.safety_high
+
+
+def test_no_safer_pass_than_the_safest(engine):
+    index = next(i for i in range(len(engine.clip.events)) if engine.real(i).safety > 89)
+    assert engine.safer(index) is None

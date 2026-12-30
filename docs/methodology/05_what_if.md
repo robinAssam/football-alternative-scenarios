@@ -17,6 +17,7 @@ positions. The page now uses our own tracking, with a wider range: see [step 7](
 | Row | Meaning |
 |---|---|
 | Arrives | The [pass model's](04_pass_model.md) chance, with a range |
+| Safety | 1 to 99: the percentage of real passes that were no more likely to arrive |
 | Worth | `chance × own threat there − (1 − chance) × opponent's threat there`, in goals per 100 such passes |
 
 **Threat** is how likely a team is to score soon with the ball in a part of the pitch
@@ -26,6 +27,27 @@ positions. The page now uses our own tracking, with a wider range: see [step 7](
 
 **The range** comes from repeating the calculation 50 times with every position and speed shifted by a typical error, and
 keeping the middle 80%. It covers those errors only. It does not cover the model being wrong.
+
+## Safety
+Most passes arrive, so chances bunch together: 93% and 99% look alike, but the first is lost seven times as often. The
+safety score compares a pass with the 3,016 usable passes in Metrica's three sample matches. 50 is a typical pass. In
+those matches:
+
+| Safety | Passes that arrived |
+|---|---|
+| Under 20 | 65% |
+| 20–40 | 90% |
+| 40–60 | 96% |
+| 60–80 | 99% |
+| 80 and over | 99% |
+
+So above 60 a higher score hardly matters. Code: [`safety.py`](../../src/football_no_options/safety.py).
+
+**The safer pass** next to the real one is the most valuable pass to a teammate that gains at least 10 points of safety. Offside
+teammates are left out, and so are passes with a defender within 1 m of the line, because the model is too kind to those.
+At 17.6 s, #8's lost pass to #18 scores 41 and is worth +0.9. A pass to #6 scores 81 and is worth +0.6.
+
+Safety says how likely the ball is to be kept, not where it would be lost. That is part of Worth.
 
 ## Fair comparison
 The real pass is scored by the same model at the moment it was played, and the model is not told its result. A lost pass
@@ -61,5 +83,6 @@ The range uses 0.2 m/s and 0.15 m. The labels may have other errors that this do
 ## Run it
 ```bash
 python scripts/build_threat.py       # remakes the threat grid from StatsBomb (about a minute)
+python scripts/build_safety.py       # remakes the safety table; needs the Metrica data
 python scripts/tune_smoothing.py     # the smoothing table; needs the Metrica data
 ```

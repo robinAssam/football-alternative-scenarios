@@ -1,6 +1,6 @@
 import { expect, test } from "vitest";
-import type { Pass, Track } from "./api";
-import { formatRange, formatWorth, frameAt, holderAt, nextPassBy, passAt, positionAt, seekTime } from "./frames";
+import type { Estimate, Pass, Track } from "./api";
+import { compareSafer, formatRange, formatWorth, frameAt, holderAt, nextPassBy, passAt, positionAt, seekTime } from "./frames";
 
 test("every frame's own time and seek time give that frame", () => {
   for (const fps of [25, 29.97, 50]) {
@@ -59,4 +59,15 @@ test("numbers are written for people", () => {
   expect(formatRange(0.551, 0.704)).toBe("55–70%");
   expect(formatRange(0.981, 0.984)).toBe("about 98%");
   expect([0.0094, -0.0112, -0.0001].map(formatWorth)).toEqual(["+0.9", "−1.1", "0.0"]);
+});
+
+test("the safer pass is compared in words", () => {
+  const pass = (receiver_id: string, safety: number, value: number) => ({ receiver_id, safety, value }) as Estimate;
+  const real = pass("A18", 42, 0.009);
+  expect(compareSafer(real, pass("A6", 80, 0.0064))).toBe(
+    "A pass to #6 was safer (80 against 42) and worth less (+0.6 against +0.9).",
+  );
+  expect(compareSafer(real, pass("A6", 80, 0.012))).toContain("worth more (+1.2 against +0.9)");
+  expect(compareSafer(real, pass("A6", 80, 0.00901))).toContain("worth the same");
+  expect(compareSafer(real)).toBe("No teammate offered a clearly safer pass.");
 });

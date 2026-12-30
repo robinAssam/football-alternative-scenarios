@@ -18,6 +18,7 @@ from scipy.signal import savgol_filter
 
 from .metrica import intended_receiver
 from .pass_model import DEFAULT, pass_chance
+from .safety import safety
 from .schema import BALL_ID, Clip
 from .threat import threat
 
@@ -40,6 +41,9 @@ TRACKING_ERRORS = Errors(0.6, 0.3)
 REPEATS = 50
 RANGE = (10, 90)  # percentiles: 8 of 10 repeats fall inside
 
+SAFER = 10  # points of safety a pass must gain to be called safer
+ON_THE_LINE = 1.0  # metres: with a defender this near the ball's path, the model is too kind
+
 
 class WhatIfError(ValueError):
     """The question cannot be answered, with a reason that can be shown to the user."""
@@ -54,6 +58,9 @@ class Estimate:
     chance: float
     chance_low: float
     chance_high: float
+    safety: int  # 1 to 99, compared with real passes
+    safety_low: int
+    safety_high: int
     value: float
     value_low: float
     value_high: float
@@ -94,8 +101,12 @@ class WhatIf:
         target: tuple[float, float] | None = None,
         receiver_id: str | None = None,
         moved: dict[str, tuple[float, float]] | None = None,
+        repeats: int = REPEATS,
     ) -> Estimate:
-        """Score a pass to a point, or to a teammate (then aimed where the ball would meet them)."""
+        """Score a pass to a point, or to a teammate (then aimed where the ball would meet them).
+
+        With no repeats it is much faster, and the ranges have no width.
+        """
         table = self._frame(frame, passer_id)
         for track_id, (x, y) in (moved or {}).items():
             self._must_be_there(table, track_id)
@@ -117,7 +128,7 @@ class WhatIf:
             float(np.clip(target[0], -length / 2, length / 2)),
             float(np.clip(target[1], -width / 2, width / 2)),
         )
-        return self._estimate(table, frame, passer_id, target, receiver_id)
+        return self._estimate(table, frame, passer_id, target, receiver_id, repeats)
 
     def real(self, index: int) -> Estimate:
         """Score a pass of the clip at the moment it was played, aimed at who it was meant for."""
@@ -131,6 +142,24 @@ class WhatIf:
             name, _ = intended_receiver(row, column(event.from_id), start, end, DEFAULT.control.ball_speed)
             receiver_id = track(name)
         return self.ask(frame, event.from_id, receiver_id=receiver_id)
+
+    def safer(self, index: int) -> Estimate | None:
+        """The most valuable of the clearly safer passes to a teammate, instead of a pass of the clip."""
+        event, real = self.clip.events.iloc[index], self.real(index)
+        now = self.clip.tracking[self.clip.tracking.frame == real.frame]
+        mates = now[(now.team == event.team) & (now.track_id != event.from_id)].track_id
+        options = [self.ask(real.frame, event.from_id, receiver_id=mate, repeats=0) for mate in mates]
+        safer = [
+            option
+            for option in options
+            if option.safety >= real.safety + SAFER
+            and not option.offside
+            and (option.threat_gap is None or option.threat_gap >= ON_THE_LINE)
+        ]
+        if not safer:
+            return None
+        best = max(safer, key=lambda option: option.value)
+        return self.ask(real.frame, event.from_id, receiver_id=best.receiver_id)
 
     def _frame(self, frame: int, passer_id: str) -> pd.DataFrame:
         if frame not in self.table.index:
@@ -147,7 +176,7 @@ class WhatIf:
         if name not in table or table[name].isna().any():
             raise WhatIfError(f"Player {track_id} is not on the pitch here.")
 
-    def _estimate(self, table, frame, passer_id, target, receiver_id) -> Estimate:
+    def _estimate(self, table, frame, passer_id, target, receiver_id, repeats) -> Estimate:
         def score(row: pd.DataFrame):
             result = pass_chance(row, frame, column(passer_id), target, self.goalkeepers)
             return result, result.chance * own - (1 - result.chance) * opponents
@@ -155,9 +184,9 @@ class WhatIf:
         size = self.clip.info.pitch_length, self.clip.info.pitch_width
         own, opponents = (threat(target, team, *size) for team in self._teams(passer_id))
         result, value = score(table)
-        repeats = [score(row) for row in shifted(table, self.errors)]
-        chance_low, chance_high = np.percentile([r.chance for r, _ in repeats], RANGE)
-        value_low, value_high = np.percentile([v for _, v in repeats], RANGE)
+        scores = [score(row) for row in shifted(table, self.errors, repeats)] or [(result, value)]
+        chance_low, chance_high = np.percentile([r.chance for r, _ in scores], RANGE)
+        value_low, value_high = np.percentile([v for _, v in scores], RANGE)
         return Estimate(
             frame=frame,
             target=target,
@@ -166,6 +195,9 @@ class WhatIf:
             chance=result.chance,
             chance_low=float(chance_low),
             chance_high=float(chance_high),
+            safety=safety(result.chance),
+            safety_low=safety(chance_low),
+            safety_high=safety(chance_high),
             value=value,
             value_low=float(value_low),
             value_high=float(value_high),
@@ -215,11 +247,11 @@ def meeting_point(row: pd.Series, receiver_id: str) -> tuple[float, float]:
     return float(x), float(y)
 
 
-def shifted(table: pd.DataFrame, errors: Errors) -> list[pd.DataFrame]:
+def shifted(table: pd.DataFrame, errors: Errors, repeats: int = REPEATS) -> list[pd.DataFrame]:
     """Copies of one frame with every position and velocity off by a typical error.
 
     The same shifts every time, so asking the same question twice gives the same answer.
     """
     error = np.array([errors.velocity if c.endswith(("_vx", "_vy")) else errors.position for c in table])
-    shifts = np.random.default_rng(0).normal(size=(REPEATS, len(error))) * error
+    shifts = np.random.default_rng(0).normal(size=(repeats, len(error))) * error
     return [table + shift for shift in shifts]

@@ -1,5 +1,5 @@
 import type { Estimate } from "./api";
-import { formatRange, formatTime, formatWorth, shirt } from "./frames";
+import { compareSafer, formatRange, formatTime, formatWorth, shirt } from "./frames";
 import type { useWhatIf } from "./useWhatIf";
 
 const ON_THE_LINE = 1; // metres: a defender this near the ball's path is in the way
@@ -11,8 +11,9 @@ interface Props {
 }
 
 export function WhatIfPanel({ whatIf, playing, fps }: Props) {
-  const { holder, realPass, answer, real, asked, moved, clear } = whatIf;
+  const { holder, realPass, answer, real, safer, asked, moved, clear } = whatIf;
   const yours = answer?.estimate;
+  const passes = realPass ? [yours, real?.estimate, safer?.estimate] : [yours, undefined];
 
   return (
     <section className="what-if" aria-labelledby="what-if-title">
@@ -36,18 +37,24 @@ export function WhatIfPanel({ whatIf, playing, fps }: Props) {
                   <td />
                   <th scope="col">Your pass</th>
                   <th scope="col">Real pass</th>
+                  {realPass && <th scope="col">Safer pass</th>}
                 </tr>
               </thead>
               <tbody>
-                <Row label="To" yours={yours} real={real?.estimate} show={(e) => (e.receiver_id ? shirt(e.receiver_id) : "–")} />
+                <Row label="To" passes={passes} show={(e) => (e.receiver_id ? shirt(e.receiver_id) : "–")} />
                 <Row
                   label="Arrives"
-                  yours={yours}
-                  real={real?.estimate}
+                  passes={passes}
                   show={(e) => `${Math.round(e.chance * 100)}%`}
                   range={(e) => formatRange(e.chance_low, e.chance_high)}
                 />
-                <Row label="Worth*" yours={yours} real={real?.estimate} show={(e) => formatWorth(e.value)} />
+                <Row
+                  label="Safety*"
+                  passes={passes}
+                  show={(e) => String(e.safety)}
+                  range={(e) => (e.safety_low === e.safety_high ? "" : `${e.safety_low}–${e.safety_high}`)}
+                />
+                <Row label="Worth*" passes={passes} show={(e) => formatWorth(e.value)} />
               </tbody>
             </table>
           )}
@@ -60,6 +67,9 @@ export function WhatIfPanel({ whatIf, playing, fps }: Props) {
             <Blocked name="your pass" estimate={yours} />
             <Blocked name="the real pass" estimate={real?.estimate} />
           </div>
+          {real?.estimate && safer && !safer.error && (
+            <p>{compareSafer(real.estimate, safer.estimate)}</p>
+          )}
           {realPass && (
             <p className="note">
               Real pass: played at {formatTime(realPass.start_frame, fps)}
@@ -72,7 +82,8 @@ export function WhatIfPanel({ whatIf, playing, fps }: Props) {
             </button>
           )}
           <p className="note">
-            *Goals per 100 passes like this, after taking off the risk of losing the ball there. These are model
+            *Safety runs from 1 to 99 and compares the pass with 3,016 real ones: 80 means at least as safe as 80% of
+            them. Worth is goals per 100 passes like this, after taking off the risk of losing the ball there. These are model
             estimates, not predictions of what would have happened. The range covers errors in the positions only.
           </p>
         </>
@@ -94,17 +105,16 @@ function Blocked({ name, estimate }: { name: string; estimate?: Estimate }) {
 
 interface RowProps {
   label: string;
-  yours?: Estimate;
-  real?: Estimate;
+  passes: (Estimate | undefined)[];
   show: (estimate: Estimate) => string;
   range?: (estimate: Estimate) => string;
 }
 
-function Row({ label, yours, real, show, range }: RowProps) {
+function Row({ label, passes, show, range }: RowProps) {
   return (
     <tr>
       <th scope="row">{label}</th>
-      {[yours, real].map((estimate, i) => (
+      {passes.map((estimate, i) => (
         <td key={i}>
           {estimate ? show(estimate) : "–"}
           {estimate && range && <small>{range(estimate)}</small>}

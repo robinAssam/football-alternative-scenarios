@@ -92,7 +92,10 @@ class Question(BaseModel):
 
 
 class Answer(BaseModel):
-    """`value` is in goals: chance x own threat there, minus the risk of giving the ball away there."""
+    """`value` is in goals: chance x own threat there, minus the risk of giving the ball away there.
+
+    `safety` runs from 1 to 99: the percentage of real passes that were no more likely to arrive.
+    """
 
     model_config = ConfigDict(from_attributes=True)
 
@@ -103,6 +106,9 @@ class Answer(BaseModel):
     chance: float
     chance_low: float
     chance_high: float
+    safety: int
+    safety_low: int
+    safety_high: int
     value: float
     value_low: float
     value_high: float
@@ -167,12 +173,24 @@ def create_app(clips: dict[str, Source], page: Path) -> FastAPI:
     def real_pass(clip_id: str, index: int) -> Answer:
         return Answer.model_validate(engine(clip_id).real(index))
 
+    @cache
+    def safer_pass(clip_id: str, index: int) -> Answer | None:
+        found = engine(clip_id).safer(index)
+        return found and Answer.model_validate(found)
+
     @app.get("/clips/{clip_id}/passes/{index}/estimate")
     def estimate(clip_id: str, index: int) -> Answer:
         """The same estimate for a pass that was really played, without using its result."""
         if not 0 <= index < len(clip(clip_id).events):
             raise HTTPException(404, f"The clip has no pass {index}")
         return real_pass(clip_id, index)
+
+    @app.get("/clips/{clip_id}/passes/{index}/safer")
+    def safer(clip_id: str, index: int) -> Answer | None:
+        """The best of the clearly safer passes that could have been played instead, if there is one."""
+        if not 0 <= index < len(clip(clip_id).events):
+            raise HTTPException(404, f"The clip has no pass {index}")
+        return safer_pass(clip_id, index)
 
     @app.get("/clips/{clip_id}/video")
     def video(clip_id: str) -> FileResponse:
