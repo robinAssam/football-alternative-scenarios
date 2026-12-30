@@ -249,6 +249,13 @@ def test_teams_goalkeepers_and_referee():
     assert names.role[5] == names.role[8] == "referee"  # 8 stands outside the lines
 
 
+def test_a_referee_is_not_taken_for_a_goalkeeper_in_the_teams_shirt():
+    group = pd.Series({1: "one", 2: "one", 3: "two", 4: "other", 5: "other"})
+    places = {1: -40, 2: -10, 3: 10, 4: -5, 5: 45}
+    names = name_teams(pd.concat([track(n, 0, 100, x) for n, x in places.items()]), group)
+    assert names.role.tolist() == ["goalkeeper", "player", "player", "referee", "goalkeeper"]
+
+
 def people():
     tracks = pd.concat([track(1, 0, 50, 0, 5), track(2, 0, 30, 20), track(2, 38, 12, 20)])
     return tracks.assign(confidence=0.9, role="player", team=tracks.track.map({1: "Home", 2: "Away"}))

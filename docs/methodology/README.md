@@ -11,3 +11,4 @@ One short note per part of the project.
 | 5 | [What-if](05_what_if.md) |
 | 6 | [Video to positions](06_tracking.md) |
 | 7 | [The page on our own tracking](07_our_tracking.md) |
+| 8 | [Two more clips](08_more_clips.md) |

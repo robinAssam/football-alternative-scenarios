@@ -30,9 +30,9 @@ names:
 
 # Seen in the video.
 moves:
-  # H30 and H76 wear the same shirt and swap while challenging for the ball.
-  - {id: H7, first: 583, last: 624, to: H76}
-  - {id: H8, first: 583, last: 624, to: H30}
+  # H68 and H77 wear the same shirt and swap while challenging for the ball.
+  - {id: H3, first: 515, last: 624, to: H68}
+  - {id: H6, first: 515, last: 624, to: H77}
   # A15 hides H64, and the track goes on with the wrong one.
   - {id: A10, first: 599, last: 624, to: H64}
 

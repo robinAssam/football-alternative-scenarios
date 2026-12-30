@@ -1,0 +1,47 @@
+# Changes made to the automatic tracks of data/clips/132877. See docs/methodology/08_more_clips.md.
+# To list the automatic ids: python scripts/build_tracks.py --clip data/clips/132877 --ids
+
+# Shirt numbers: taken from the dataset's label at the same place. Those of A13, A28, A32, A44, A49,
+# A56, H9, H14 and H91 can also be read in the video, and agree.
+names:
+  A1: A32
+  A2: A6
+  A3: A56
+  A4: A40
+  A5: A44
+  A6: A49
+  A7: A28
+  A8: A13
+  A9: A1
+  A10: A22
+  A11: A43
+  H1: H14
+  H2: H35
+  H3: H45
+  H4: H12
+  H5: H80
+  H6: H29
+  H7: H26
+  H8: H3
+  H9: H91
+  H10: H6
+  H11: H9
+
+# Not the ball: a mark on the grass.
+ball_drop:
+  - [521, 521]
+
+# Where the ball is on the ground, in pixels of the video, read from the picture by eye.
+ball:
+  # Hidden, so placed at the feet of the player who is about to pass it.
+  395: [1674, 288]
+  534: [2312, 230]
+  # At H91's feet.
+  430: [2111, 274]
+  436: [2114, 275]
+
+# Straight lines between the frames above and the detections around them.
+ball_lines:
+  - [375, 401]
+  - [425, 442]
+  - [534, 546]

@@ -10,9 +10,9 @@ detector runs through ONNX Runtime. Windows Smart App Control blocks PyTorch, an
 ## The steps
 1. **Find people and the ball.** RF-DETR medium, as trained on everyday photos (COCO), on eight overlapping tiles per
    frame. About 4.5 seconds per frame: 46 minutes for the 25-second clip.
-2. **Follow them.** ByteTrack. BoT-SORT gave the same positions but 4 id swaps instead of 2.
+2. **Follow them.** ByteTrack, then every track is cut where its player overlaps someone, and the pieces are joined again
+   by movement and shirt colour together ([step 8](08_more_clips.md)).
 3. **Teams.** The middle shirt colour over a whole track, grouped by likeness. The two most common shirts are the teams.
-   A track is cut where two people swap shirts, because then the tracker has mixed them up.
 4. **To metres.** A camera model fitted to the dataset's 65 marked points. Feet are the bottom centre of each box, or
    worked out from the player's height when someone hides them ([step 7](07_our_tracking.md)).
 5. **Clean up.** Positions are smoothed over 0.36 s. Gaps up to 0.5 s are filled and marked `interpolated`.
@@ -28,15 +28,16 @@ smaller error on marks held out of the fit:
 | **Domed pitch (used)** | **0.18 m** | **0.45 m** | **0.96 m** |
 
 ## Accuracy
-Compared with the dataset's labels, on all 625 frames. "Before" is fully automatic.
+For the first clip, compared with the dataset's labels on all 625 frames. "Before" is fully automatic. The other clips are in
+[step 8](08_more_clips.md).
 
 | | Target | Before | After | Before, flat pitch | After, flat pitch |
 |---|---|---|---|---|---|
-| Players within 2 m of their label | 95% | **61.5%** | 61.4% | 91.2% | 91.2% |
-| Players within 4 m | | 99.2% | 99.2% | 99.9% | 99.9% |
+| Players within 2 m of their label | 95% | **61.5%** | 61.5% | 91.1% | 91.1% |
+| Players within 4 m | | 99.2% | 99.2% | 99.8% | 99.8% |
 | Median distance | 1.0 m | **1.61 m** | 1.61 m | 0.83 m | 0.83 m |
-| 95% within | 2.5 m | **3.23 m** | 3.23 m | 2.37 m | 2.36 m |
-| Id swaps | 0 after | 2 | 0 | 2 | 0 |
+| 95% within | 2.5 m | **3.23 m** | 3.23 m | 2.36 m | 2.36 m |
+| Id swaps | 0 after | 0 | 0 | 0 | 0 |
 | Tracks on the right team | 100% after | 100% | 100% | 100% | 100% |
 
 **The position targets are missed** with the positions we save (the first columns). The last two columns place the *same
@@ -54,24 +55,22 @@ The detector itself does not miss people: 99.2% have a match within 4 m. So it w
 ## What was corrected by hand
 - **Names.** Automatic ids are H1, H2 and so on. Nine shirt numbers can be read in the video. The other 13 were **taken from
   the labels**, so a video without labels would not have them.
-- **One mix-up.** A8 runs in front of H7 and their tracks break into pieces. The frames were found with the labels.
-- **The ball.** Six detections that were a mark on the grass, a boot or a shirt number were removed. Thirteen positions were
-  placed by hand, and the frames between them filled with straight lines.
+- **The ball.** Wrong detections were removed, some positions were placed by hand, and the frames between them were filled
+  with straight lines.
 
 ## The ball
-Detection alone gives a position in 93% of frames. Of 28 random ones checked by eye, 27 were the ball. After the corrections
+Detection alone gives a position in 87% of frames. After the corrections
 it has a position in every frame. The labels' ball is only a straight line between events, so the distance to it is not
 a measure of accuracy.
 
 ## Limits
-- **One clip, and the rules were adjusted while looking at it.** Shirt limits, the swap rule and the ball rules were changed
-  until this clip came out right. Expect worse on another match.
+- **The rules were adjusted while looking at this clip.** Expect worse on another match: see [step 8](08_more_clips.md).
 - **A ball in the air is placed as if on the ground**, so it appears too far from the camera until it lands. The one long
   kick was corrected by hand.
 - **A few positions still jump** when someone runs in front of a player and hides part of their legs.
 - **Marked points are needed** for each camera. The dataset has them; a new video would need them clicked by hand.
-- **Goalkeepers and referees** are found by standing furthest left or right, and by wearing neither shirt. A
-  goalkeeper dressed like either team would be missed.
+- **Goalkeepers** are whoever stands nearest their own goal, and referees wear neither shirt. A defender who stays behind their
+  goalkeeper for most of a clip would be mistaken for them.
 - **Passes are not detected.** They still come from the dataset.
 
 ## Run it

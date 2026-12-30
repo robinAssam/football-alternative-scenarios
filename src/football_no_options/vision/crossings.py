@@ -19,6 +19,7 @@ SLACK = 2.5  # metres: position error allowed when joining
 OTHER_SHIRT = 38.0  # shirt colours further apart than this are different shirts
 SHIRT_COST = 8.0  # metres that a difference of `OTHER_SHIRT` counts for
 SAME_TRACK = 5.0  # metres that the tracker's own opinion counts for
+FORGET = 1.0  # seconds: after a longer touch the tracker's opinion counts for nothing
 LEAVE = 10.0  # metres: joins that cost more are not made
 LEAVE_WHOLE = 14.0  # the same, once the pieces have grown into people
 REACH = 3.0  # metres from a person's path to a box that can be theirs
@@ -96,7 +97,8 @@ def join(
             miss = np.hypot(*(ends[a][1] + ends[a][2] * half - starts[b][1] + starts[b][2] * half))
             if same:
                 miss = min(miss, SAME_TRACK)  # far away, a few pixels are metres
-            cost[i, j] = miss + SHIRT_COST * shirts + (-SAME_TRACK if same else min(2 * seconds, leave / 2))
+            trust = SAME_TRACK * max(0, 1 - seconds / FORGET) if same else 0
+            cost[i, j] = miss + SHIRT_COST * shirts - trust + min(2 * seconds, leave / 2)
     # Every piece may also be left alone, at a fixed cost.
     size = len(numbers)
     both = np.full((2 * size, 2 * size), 0.0)

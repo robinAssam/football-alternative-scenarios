@@ -1,5 +1,7 @@
 # 7. The page on our own tracking
 
+Written for the first clip. [Step 8](08_more_clips.md) has the other two.
+
 The page now goes from video to what-if with positions we measured ourselves.
 
 ![#8 passes to #50 instead of #18, on our own tracking](../images/our_tracking.jpg)
@@ -35,7 +37,7 @@ The nine real passes, scored from both sets of positions:
 
 | Pass | Our tracking | Labels |
 |---|---|---|
-| #99 → #18, the long kick | 66% (52–77%) | 73% (69–77%) |
+| #99 → #18, the long kick | 68% (52–78%) | 73% (69–77%) |
 | The other eight | 93–99% | 94–99% |
 
 Those eight differ by one point at most. So on this clip the page gives nearly the same answers without the labels'
@@ -46,8 +48,8 @@ positions. Nine passes, most of them easy, are too few to say so in general.
   have someone passing in front.
 - #7 is missing in the first 9 frames and the last 2, hidden behind another player.
 - Dark dots without a number include people on the touchline who may not be officials.
-- The limits of [step 6](06_tracking.md#limits) still hold: one clip, rules adjusted on it, passes and 13 shirt numbers from
-  the dataset.
+- The limits of [step 6](06_tracking.md#limits) still hold: rules adjusted on this clip, passes and 13 shirt numbers from the
+  dataset.
 
 ## Checks
 In headless Edge: clicking a teammate and a spot, dragging, the keyboard, a narrow window, and switching positions both

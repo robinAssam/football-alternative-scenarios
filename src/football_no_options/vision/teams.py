@@ -63,8 +63,8 @@ def group_shirts(colours: pd.DataFrame, frames: pd.Series) -> pd.Series:
 def name_teams(tracks: pd.DataFrame, group: pd.Series, pitch=(105.0, 68.0)) -> pd.DataFrame:
     """Team and role per track. Home is the team that stands more to the left, which defends that goal.
 
-    Among the other shirts, the ones furthest left and right are the goalkeepers.
-    The rest are referees, as is anyone who is mostly outside the lines.
+    The goalkeeper is whoever stands nearest their own goal. The other shirts that are
+    left are referees, as is anyone who is mostly outside the lines.
     """
     middle, across = tracks.groupby("track").x.median(), tracks.groupby("track").y.median()
     outside = (middle.abs() > pitch[0] / 2) | (across.abs() > pitch[1] / 2)
@@ -77,9 +77,11 @@ def name_teams(tracks: pd.DataFrame, group: pd.Series, pitch=(105.0, 68.0)) -> p
 
     lasting = tracks.groupby("track").size()
     inside = across.abs() < 30  # not the officials on the touchlines
-    others = [t for t in result.index[result.team == ""] if inside[t] and lasting[t] >= lasting.max() / 10]
-    if others:
-        for track, team in ((middle[others].idxmin(), "Home"), (middle[others].idxmax(), "Away")):
-            if (middle[track] < 0) == (team == "Home"):
-                result.loc[track] = [team, "goalkeeper"]
+    lasts = inside & (lasting >= lasting.max() / 10)
+    others = [t for t in result.index[result.team == ""] if lasts[t]]
+    for team, way in (("Home", -1), ("Away", 1)):
+        # The keeper is the last of the team, in a shirt of their own or one like the team's.
+        near = middle[[t for t in result.index[result.team == team] if lasts[t]] + others] * way
+        if len(near) and near.max() > 0:
+            result.loc[near.idxmax()] = [team, "goalkeeper"]
     return result
