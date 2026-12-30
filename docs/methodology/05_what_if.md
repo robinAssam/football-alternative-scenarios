@@ -52,6 +52,20 @@ you paused, and the page says so when the two differ.
 
 Safety says how likely the ball is to be kept, not where it would be lost. That is part of Worth.
 
+## Pitch control on the pitch
+A switch in the side menu colours the pitch by who would probably win the ball if it were played there now: blue for Home,
+orange for Away, plain grass where it is even. It is off at first, shows only while paused, and is redrawn when you move a
+player.
+
+It is the same [pitch control model](https://github.com/robinAssam/spearman-pitch-control) (Spearman, 2018) that scores the
+end of a pass, worked out for 50 × 32 cells. Three differences and limits matter when reading it:
+- **It is not the chance of a pass.** It ignores defenders on the way there, which the pass scores include.
+- **Attackers who are offside count for nothing**, as they may not receive the ball.
+- **It has no range.** Edges between the colours can move with small errors in the positions.
+
+The team on the ball comes from the pass list. Without a ball position there is no map, and the page says so. One takes
+20 to 35 ms on the laptop.
+
 ## Fair comparison
 The real pass is scored by the same model at the moment it was played, and the model is not told its result. A lost pass
 is recorded only up to where it was cut out, so it is aimed at the teammate it was most likely meant for. The page warns
@@ -80,7 +94,6 @@ The range uses 0.2 m/s and 0.15 m. The labels may have other errors that this do
 - **Threat looks only at where the ball is.** It does not know how many defenders are in front of the receiver.
 - **A Premier League grid** is used for a university match.
 - **A moved player keeps their speed**, and nobody else reacts to the move.
-- **Not built:** the optional control map.
 - **Who has the ball** comes from the pass list. While the ball is on its way, no question can be asked.
 
 ## Run it

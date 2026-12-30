@@ -21,6 +21,7 @@ The code is in [`usePlayback.ts`](../../web/src/usePlayback.ts).
 | `GET /clips/{id}` | Frame rate, number of frames, pitch size, credit, passes |
 | `GET /clips/{id}/tracking` | One series of positions per person and the ball, null where missing |
 | `GET /clips/{id}/video` | The clip's video, readable in parts so the browser can seek |
+| `POST /clips/{id}/pitch-control` | Home's chance of winning the ball in each cell of the pitch |
 
 The clips are `sample`, `128057` and `132877` (our tracking). Add `-labels` to an id for the same clip with the dataset's labels. Interactive API documentation is at `/docs` while the server runs.
 
@@ -37,7 +38,8 @@ The three-line button opens a side menu. The browser remembers the choices.
 - **Theme:** four dark themes and a light one. Navy and blue is the default. The dark colours follow the websites of
   Hudl StatsBomb, SkillCorner and Metrica Sports. Text has a contrast of at least 5 to 1 in all five.
 - **Playback speed:** 0.25×, 0.5× or 1×.
-- **Show on the pitch:** the lines of real passes, and the dark dots for referees and others.
+- **Show on the pitch:** the lines of real passes, and the dark dots for referees and others, and
+  [pitch control](05_what_if.md#pitch-control-on-the-pitch).
 
 The colours are in [`style.css`](../../web/src/style.css) and the rest in [`settings.ts`](../../web/src/settings.ts) and
 [`Menu.tsx`](../../web/src/Menu.tsx).

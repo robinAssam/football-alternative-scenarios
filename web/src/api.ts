@@ -62,6 +62,13 @@ export interface Estimate {
   threat_gap: number | null;
 }
 
+/** Home's chance in percent of winning the ball in each cell, row by row from the bottom of the pitch. */
+export interface Control {
+  columns: number;
+  rows: number;
+  home: number[];
+}
+
 async function get<T>(path: string, options?: RequestInit): Promise<T> {
   const response = await fetch(path, options);
   if (response.ok) return response.json();
@@ -78,9 +85,13 @@ export const videoUrl = (id: string) => `/clips/${id}/video`;
 
 export const getEstimate = (id: string, pass: number) => get<Estimate>(`/clips/${id}/passes/${pass}/estimate`);
 export const getSafer = (id: string, pass: number) => get<Estimate | null>(`/clips/${id}/passes/${pass}/safer`);
+
+const post = (body: unknown): RequestInit => ({
+  method: "POST",
+  headers: { "Content-Type": "application/json" },
+  body: JSON.stringify(body),
+});
 export const askWhatIf = (id: string, frame: number, passer: string, aim: Aim, moved?: Moved) =>
-  get<Estimate>(`/clips/${id}/what-if`, {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ frame, passer_id: passer, ...aim, moved_player: moved ?? null }),
-  });
+  get<Estimate>(`/clips/${id}/what-if`, post({ frame, passer_id: passer, ...aim, moved_player: moved ?? null }));
+export const getControl = (id: string, frame: number, team: Team, moved: Moved | null) =>
+  get<Control>(`/clips/${id}/pitch-control`, post({ frame, team, moved_player: moved }));

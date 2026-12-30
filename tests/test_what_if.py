@@ -1,6 +1,9 @@
+from dataclasses import replace
+
 import numpy as np
 import pytest
 from fastapi.testclient import TestClient
+from pitch_control.model import pitch_control_at_points
 
 from football_no_options.api import Source, create_app
 from football_no_options.safety import percentiles, safety
@@ -134,6 +137,12 @@ def test_api(clip, tmp_path):
     assert client.post("/clips/test/what-if", json=question | {"passer_id": "nobody"}).status_code == 422
     assert client.post("/clips/other/what-if", json=question).status_code == 404
 
+    control = client.post("/clips/test/pitch-control", json={"frame": 5, "team": "Home"}).json()
+    assert len(control["home"]) == control["columns"] * control["rows"]
+    assert client.post("/clips/test/pitch-control", json={"frame": 999, "team": "Home"}).status_code == 422
+    strange = {"frame": 5, "team": "Home", "moved_player": {"id": "?", "x": 0, "y": 0}}
+    assert client.post("/clips/test/pitch-control", json=strange).status_code == 422
+
     assert client.get("/clips/test/passes/0/estimate").json()["receiver_id"] == "H7"
     assert client.get("/clips/test/passes/2/estimate").status_code == 404
 
@@ -158,3 +167,33 @@ def test_the_safer_pass_at_the_lost_pass(engine):
 def test_no_safer_pass_than_the_safest(engine):
     index = next(i for i in range(len(engine.clip.events)) if engine.real(i).safety > 89)
     assert engine.safer(index) is None
+
+
+def test_pitch_control_follows_the_players(engine):
+    before = engine.control(LOST_PASS, "Away")
+    assert before.shape == (32, 50)  # rows from the bottom, columns from Home's goal
+    assert before.min() >= 0 and before.max() <= 1
+    keepers = engine.clip.tracking[
+        (engine.clip.tracking.frame == LOST_PASS) & (engine.clip.tracking.role == "goalkeeper")
+    ]
+    for keeper in keepers.itertuples():
+        there = before[int((keeper.y + 34) / 68 * 32), int((keeper.x + 52.5) / 105 * 50)]
+        assert there > 0.9 if keeper.team == "Home" else there < 0.1
+
+    corner = before[-1, -1]  # top right, far from Home
+    after = engine.control(LOST_PASS, "Away", {"H7": (52, 33)})
+    assert after[-1, -1] > corner + 0.3
+    assert (engine.control(LOST_PASS, "Away") == before).all()
+
+
+def test_pitch_control_agrees_with_the_model_behind_the_passes(engine):
+    row = engine.table.loc[[LOST_PASS]]
+    centre = np.array([[1.05, 1.0625]])  # the middle of the cell just right of and above the centre spot
+    point = pitch_control_at_points(row, LOST_PASS, "Away", engine.goalkeepers, centre)
+    assert engine.control(LOST_PASS, "Away")[16, 25] == pytest.approx(point.defence[0], abs=0.011)
+
+
+def test_pitch_control_needs_the_ball(clip):
+    tracking = clip.tracking[~((clip.tracking.frame == 5) & (clip.tracking.role == "ball"))]
+    with pytest.raises(WhatIfError, match="ball's position is unknown"):
+        WhatIf(replace(clip, tracking=tracking)).control(5, "Home")

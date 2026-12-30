@@ -6,6 +6,7 @@ import { formatTime, passAt, shirt } from "./frames";
 import { Menu } from "./Menu";
 import { Pitch } from "./Pitch";
 import { useSettings } from "./settings";
+import { usePitchControl } from "./usePitchControl";
 import { usePlayback } from "./usePlayback";
 import { useWhatIf } from "./useWhatIf";
 import { WhatIfPanel } from "./WhatIfPanel";
@@ -62,6 +63,7 @@ function Player({ id, versions, shown, onChoose, onClip }: Props) {
   const hasVideo = clip.has_video && !videoFailed;
   const { frame, playing, seek, step, toggle } = usePlayback(video, hasVideo, clip.fps, clip.frames, settings.speed);
   const whatIf = useWhatIf(clip, tracks, frame, playing);
+  const control = usePitchControl(clip, frame, whatIf.moved, settings.pitchControl && !playing);
 
   useEffect(() => {
     const onKey = (event: KeyboardEvent) => {
@@ -157,7 +159,17 @@ function Player({ id, versions, shown, onChoose, onClip }: Props) {
 
       <div className="below">
         <div className="field">
-          <Pitch clip={clip} tracks={tracks} frame={frame} whatIf={whatIf} settings={settings} />
+          <Pitch clip={clip} tracks={tracks} frame={frame} whatIf={whatIf} settings={settings} control={control.image} />
+          {settings.pitchControl && (
+            <p className="control-key">
+              <span className="scale" aria-hidden="true" />
+              {playing
+                ? "Pause to see pitch control."
+                : control.error
+                  ? `No pitch control here. ${control.error}`
+                  : "Pitch control: blue where Home would probably win the ball if it were played there now, orange where Away would. Plain grass is even."}
+            </p>
+          )}
           <Explanation />
         </div>
         <div className="side">

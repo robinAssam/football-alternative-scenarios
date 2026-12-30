@@ -1,6 +1,6 @@
 import { expect, test } from "vitest";
 import type { Estimate, Pass, Track } from "./api";
-import { compareSafer, formatRange, formatWorth, frameAt, holderAt, nextPassBy, passAt, positionAt, seekTime } from "./frames";
+import { attackingAt, compareSafer, formatRange, formatWorth, frameAt, holderAt, nextPassBy, passAt, positionAt, seekTime } from "./frames";
 
 test("every frame's own time and seek time give that frame", () => {
   for (const fps of [25, 29.97, 50]) {
@@ -23,6 +23,15 @@ test("when one pass ends as the next begins, only the next is shown", () => {
   expect(passAt(passes, 19)).toBe(passes[0]);
   expect(passAt(passes, 20)).toBe(passes[1]);
   expect(passAt(passes, 30)).toBeUndefined();
+});
+
+test("the attacking team keeps a pass on its way, and a lost last pass changes it", () => {
+  const pass = (start_frame: number, team: string, completed: boolean) =>
+    ({ start_frame, end_frame: start_frame + 10, team, completed }) as Pass;
+  const passes = [pass(10, "Home", false), pass(30, "Away", false)];
+  expect([0, 15, 20, 35, 50].map((frame) => attackingAt(passes, frame))).toEqual(["Home", "Home", "Away", "Away", "Home"]);
+  expect(attackingAt([pass(10, "Away", true)], 50)).toBe("Away");
+  expect(attackingAt([], 0)).toBeUndefined();
 });
 
 test("a missing position is null, and zero is a position", () => {

@@ -80,7 +80,7 @@ class Track(BaseModel):
 
 
 class Moved(BaseModel):
-    id: str
+    id: str = Field(pattern=r"^[HA]\d+$")
     x: FiniteFloat
     y: FiniteFloat
 
@@ -118,6 +118,22 @@ class Answer(BaseModel):
     value_high: float
     threat_id: str | None
     threat_gap: float | None
+
+
+class ControlQuestion(BaseModel):
+    """Who would win the ball where, if `team` played it now? One player may be moved first."""
+
+    frame: int
+    team: Literal["Home", "Away"]
+    moved_player: Moved | None = None
+
+
+class Control(BaseModel):
+    """Home's chance in percent for each cell, row by row. The first row is the bottom of the pitch."""
+
+    columns: int
+    rows: int
+    home: list[int]
 
 
 def create_app(clips: dict[str, Source], page: Path) -> FastAPI:
@@ -172,6 +188,18 @@ def create_app(clips: dict[str, Source], page: Path) -> FastAPI:
             )
         except WhatIfError as reason:
             raise HTTPException(422, str(reason)) from reason
+
+    @app.post("/clips/{clip_id}/pitch-control")
+    def pitch_control(clip_id: str, question: ControlQuestion) -> Control:
+        moved = question.moved_player
+        try:
+            home = engine(clip_id).control(
+                question.frame, question.team, {moved.id: (moved.x, moved.y)} if moved else None
+            )
+        except WhatIfError as reason:
+            raise HTTPException(422, str(reason)) from reason
+        rows, columns = home.shape
+        return Control(columns=columns, rows=rows, home=(home * 100).round().astype(int).ravel().tolist())
 
     @cache
     def real_pass(clip_id: str, index: int) -> Answer:

@@ -13,10 +13,12 @@ interface Props {
   frame: number;
   whatIf: ReturnType<typeof useWhatIf>;
   settings: Settings;
+  /** Pitch control as a picture, if it is shown. */
+  control: string | undefined;
 }
 
 /** The bird's-eye view. SVG's y axis points down and ours up, hence the minus signs. */
-export function Pitch({ clip, tracks, frame, whatIf, settings }: Props) {
+export function Pitch({ clip, tracks, frame, whatIf, settings, control }: Props) {
   const { pitch_length: length, pitch_width: width } = clip;
   const { holder, answer, aim, move } = whatIf;
   const { dragged, handlers } = usePointer({ holder, length, width, onAim: aim, onMove: move });
@@ -38,7 +40,7 @@ export function Pitch({ clip, tracks, frame, whatIf, settings }: Props) {
       aria-label="Bird's-eye view of the pitch"
       {...handlers}
     >
-      <Markings length={length} width={width} />
+      <Markings length={length} width={width} control={control} />
       {pass &&
         passer &&
         ["edge", pass.team].map((layer) => (
@@ -94,7 +96,7 @@ function Ball({ track, frame }: { track: Track | undefined; frame: number }) {
   return at && <circle className="ball" cx={at.x} cy={-at.y} r={0.7} />;
 }
 
-function Markings({ length, width }: { length: number; width: number }) {
+function Markings({ length, width, control }: { length: number; width: number; control: string | undefined }) {
   const goalLine = length / 2;
   // Where the penalty arc meets the area: 5.5 m past the spot on a 9.15 m circle.
   const arc = Math.sqrt(9.15 ** 2 - 5.5 ** 2);
@@ -119,6 +121,16 @@ function Markings({ length, width }: { length: number; width: number }) {
           height={width}
         />
       ))}
+      {control && (
+        <image
+          href={control}
+          x={-goalLine}
+          y={-width / 2}
+          width={length}
+          height={width}
+          preserveAspectRatio="none"
+        />
+      )}
       <rect x={-goalLine} y={-width / 2} width={length} height={width} />
       <line x1={0} y1={-width / 2} x2={0} y2={width / 2} />
       <circle r={9.15} />

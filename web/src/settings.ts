@@ -15,9 +15,10 @@ export interface Settings {
   speed: number;
   passLines: boolean;
   officials: boolean;
+  pitchControl: boolean;
 }
 
-export const DEFAULTS: Settings = { theme: "navy", speed: 1, passLines: true, officials: true };
+export const DEFAULTS: Settings = { theme: "navy", speed: 1, passLines: true, officials: true, pitchControl: false };
 const KEY = "settings";
 
 /** Saved settings, with the default for anything missing or no longer known. */
@@ -28,12 +29,13 @@ export function readSettings(saved: string | null): Settings {
   } catch {
     return DEFAULTS;
   }
-  const { theme, speed, passLines, officials } = found;
+  const { theme, speed, passLines, officials, pitchControl } = found;
   return {
     theme: typeof theme === "string" && Object.hasOwn(THEMES, theme) ? (theme as Settings["theme"]) : DEFAULTS.theme,
     speed: SPEEDS.find((known) => known === speed) ?? DEFAULTS.speed,
     passLines: typeof passLines === "boolean" ? passLines : DEFAULTS.passLines,
     officials: typeof officials === "boolean" ? officials : DEFAULTS.officials,
+    pitchControl: typeof pitchControl === "boolean" ? pitchControl : DEFAULTS.pitchControl,
   };
 }
 
