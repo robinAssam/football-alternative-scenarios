@@ -12,8 +12,8 @@ The code is in [`usePlayback.ts`](../../web/src/usePlayback.ts).
 
 - **Seeking** aims for the middle of a frame, so rounding cannot land on its neighbour.
 - **Pausing** settles both on the frame the video stopped at.
-- **Without a video**, a timer takes over and the pitch plays alone. The video is not in the repository, so this is
-  what a fresh clone shows.
+- **Without a video**, a timer takes over and the pitch plays alone. The repository has a small copy of the
+  sample's video, so this only happens if it cannot be played.
 
 ## API
 | Endpoint | Returns |

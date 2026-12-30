@@ -23,7 +23,7 @@ from .what_if import WhatIf, WhatIfError
 ROOT = Path(__file__).resolve().parents[2]
 SAMPLE = ROOT / "data" / "sample"
 PAGE = ROOT / "web" / "dist"
-VIDEO = "video.mp4"
+VIDEO = "web.mp4"  # the small copy: scripts/make_web_video.py
 
 
 @dataclass(frozen=True)
@@ -197,7 +197,7 @@ def create_app(clips: dict[str, Source], page: Path) -> FastAPI:
         path = source(clip_id).video
         if not path.exists():
             raise HTTPException(404, "This clip has no video. See README.md for how to cut it.")
-        return FileResponse(path, media_type="video/mp4")
+        return FileResponse(path, media_type="video/mp4", headers={"Cache-Control": "public, max-age=86400"})
 
     if page.exists():
         app.mount("/", StaticFiles(directory=page, html=True))

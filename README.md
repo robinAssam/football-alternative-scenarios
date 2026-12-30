@@ -27,8 +27,8 @@ npm --prefix web run build
 python -m uvicorn football_no_options.api:app
 ```
 
-Space plays and pauses, and the arrow keys move one frame. The sample's positions are included but its video is not,
-so the pitch plays alone until you cut the video (below).
+Space plays and pauses, and the arrow keys move one frame. The sample's positions and a small copy of its video
+are included.
 
 Other commands:
 
@@ -37,7 +37,7 @@ python scripts/validate_clip.py data/sample   # check it against the shared form
 python scripts/plot_clip.py --frame 441       # draw one moment
 ```
 
-To cut the sample's video or build other clips, accept the [dataset's terms](https://huggingface.co/datasets/atomscott/soccertrack-v2), run
+To cut the full-size video or build other clips, accept the [dataset's terms](https://huggingface.co/datasets/atomscott/soccertrack-v2), run
 `hf auth login`, run `python scripts/build_clip.py --video`, and see the [clip note](docs/methodology/02_clip_and_labels.md).
 
 To track the video yourself, follow the [tracking note](docs/methodology/06_tracking.md#run-it).
@@ -45,6 +45,11 @@ To track the video yourself, follow the [tracking note](docs/methodology/06_trac
 Before pushing, run what GitHub runs: `python -m ruff check .`, `python -m ruff format --check .` and
 `python -m pytest`; for the page, `npm run check`, `npm test` and `npm run build` in `web/`. To work on the page, run
 `npm run dev` there next to the API.
+
+## Hosting
+The [`Dockerfile`](Dockerfile) puts the page and its API in one image, and [`render.yaml`](render.yaml) tells
+[Render](https://render.com) how to run it. GitHub builds and tests that image, with the free plan's memory limit, on every
+pull request.
 
 ## Project structure
 ```
@@ -60,8 +65,8 @@ docs/                      how it works, one short note per part, in methodology
 ```
 
 ## Licence
-MIT, see [LICENSE](LICENSE). The sample clip is from SoccerTrack v2, CC BY 4.0: see
+MIT, see [LICENSE](LICENSE). The sample clip and its video are from SoccerTrack v2, CC BY 4.0: see
 [data/sample](data/sample/README.md). The detector is
 [RF-DETR medium](https://huggingface.co/onnx-community/rfdetr_medium-ONNX) (Apache 2.0), downloaded when first used. The pass model is tuned and tested on
 [Metrica Sports' sample data](https://github.com/metrica-sports/sample-data), which is not included. The threat grid is
-calculated from [StatsBomb open data](https://github.com/statsbomb/open-data).
+calculated from [StatsBomb open data](https://github.com/statsbomb/open-data). StatsBomb's logo belongs to StatsBomb.

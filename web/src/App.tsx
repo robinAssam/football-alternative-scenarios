@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { type Clip, getClip, getTracking, type Track, videoUrl } from "./api";
+import { Credits } from "./Credits";
 import { Explanation } from "./Explanation";
 import { formatTime, passAt, shirt } from "./frames";
 import { Menu } from "./Menu";
@@ -162,11 +163,7 @@ function Player({ versions, shown, onChoose }: Props) {
         </div>
       </div>
 
-      <footer>Data: {clip.credit}. {clip.positions === "labels"
-          ? "The ball's path is estimated between passes."
-          : "Positions are our own tracking of the video, corrected by hand. The passes are the dataset's."}{" "}
-        Threat: StatsBomb open
-        data.</footer>
+      <Credits clip={clip} />
     </main>
   );
 }
