@@ -1,14 +1,12 @@
 # Football Alternative Scenarios
 
-Turn a short football clip into a bird's-eye view, pause it, and ask what would have happened if the pass had gone
+Turn a short football clip into a live tactics-board pause it, and ask what would have happened if the ball had gone
 somewhere else.
 
 ![The page: the match video, a 2D pitch, and an imagined pass compared with the real one](docs/images/our_tracking.jpg)
 
-**Status:** one 25-second clip goes from video to our own
-[tracking](docs/methodology/06_tracking.md), to a 2D pitch, to a what-if. The tracking needed some corrections by hand, it
-missed its position targets against the dataset's labels, and it has only been tried on this clip. The passes and 13 of the shirt
-numbers still come from the dataset. See the [notes](docs/methodology/README.md)
+**Status:** **Work in progress** The tracking needs some corrections, some passes still come from dataset and yet to be tried on more clips.
+See the [notes](docs/methodology/README.md)
 for how it works.
 
 ## Quick start
