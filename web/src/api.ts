@@ -85,7 +85,8 @@ export const getTracking = (id: string) => get<Track[]>(`/clips/${id}/tracking`)
 export const videoUrl = (id: string) => `/clips/${id}/video`;
 
 export const getEstimate = (id: string, pass: number) => get<Estimate>(`/clips/${id}/passes/${pass}/estimate`);
-export const getSafer = (id: string, pass: number) => get<Estimate | null>(`/clips/${id}/passes/${pass}/safer`);
+/** The clearly safer passes that could have been played instead. The safest is first. */
+export const getSuggested = (id: string, pass: number) => get<Estimate[]>(`/clips/${id}/passes/${pass}/suggested`);
 
 const post = (body: unknown): RequestInit => ({
   method: "POST",

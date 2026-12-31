@@ -1,6 +1,6 @@
 import { expect, test } from "vitest";
 import type { Estimate, Pass, Track } from "./api";
-import { attackingAt, compareSafer, formatRange, formatWorth, frameAt, holderAt, latest, nextPassBy, passAt, positionAt, seekTime } from "./frames";
+import { attackingAt, compareSafer, formatRange, formatWorth, frameAt, holderAt, labelSuggested, latest, nextPassBy, passAt, positionAt, seekTime, turn } from "./frames";
 
 test("every frame's own time and seek time give that frame", () => {
   for (const fps of [25, 29.97, 50]) {
@@ -91,4 +91,16 @@ test("the safer pass is compared in words", () => {
   expect(compareSafer(real)).toBe(
     "No teammate offered a clearly safer pass, which means at least 10 safety points more than the real one.",
   );
+});
+
+test("the safest and the most valuable suggestions are labelled", () => {
+  const values = (...all: number[]) => all.map((value) => ({ value }) as Estimate);
+  expect(labelSuggested(values(0.008, 0.004, 0.012))).toEqual([["Safest"], [], ["Highest value"]]);
+  expect(labelSuggested(values(0.008, 0.004))).toEqual([["Safest", "Highest value"], []]);
+  expect(labelSuggested([])).toEqual([]);
+});
+
+test("the arrows go round the suggestions", () => {
+  expect([turn(undefined, 1, 4), turn(0, 1, 4), turn(3, 1, 4)]).toEqual([0, 1, 0]);
+  expect([turn(undefined, -1, 4), turn(3, -1, 4), turn(0, -1, 4)]).toEqual([3, 2, 3]);
 });

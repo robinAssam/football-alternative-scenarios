@@ -62,7 +62,7 @@ function Player({ id, versions, shown, onChoose, onClip }: Props) {
   const [videoFailed, setVideoFailed] = useState(false);
   const hasVideo = clip.has_video && !videoFailed;
   const { frame, playing, seek, step, toggle } = usePlayback(video, hasVideo, clip.fps, clip.frames, settings.speed);
-  const whatIf = useWhatIf(clip, tracks, frame, playing);
+  const whatIf = useWhatIf(clip, tracks, frame, playing, seek);
   const control = usePitchControl(clip, frame, whatIf.moved, settings.pitchControl && !playing);
 
   useEffect(() => {

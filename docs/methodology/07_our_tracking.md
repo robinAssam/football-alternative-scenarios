@@ -4,7 +4,7 @@ Written for the first clip. [Step 8](08_more_clips.md) has the other two.
 
 The page now goes from video to what-if with positions we measured ourselves.
 
-![#8 passes to #50 instead of #18, on our own tracking](../images/our_tracking.jpg)
+![The page on our own tracking: the safest suggested pass, from #99 to #64 in clip 2](../images/our_tracking.jpg)
 
 A switch under the video shows the dataset's labels instead, for the same moment. The passes (who, when, to whom) still
 come from the dataset in both.

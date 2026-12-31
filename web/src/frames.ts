@@ -76,7 +76,19 @@ export function formatWorth(value: number) {
 
 const SAFER = 10; // points of safety, the same as SAFER in what_if.py
 
-/** One sentence on the safer pass, saying what it would have given up. */
+/** The labels of each suggested pass. They come with the safest first. */
+export function labelSuggested(passes: Estimate[]) {
+  const highest = Math.max(...passes.map((pass) => pass.value));
+  return passes.map((pass, i) => [i === 0 && "Safest", pass.value === highest && "Highest value"].filter((label) => label !== false));
+}
+
+/** The suggestion an arrow leads to. Before one is chosen, they start at either end. */
+export function turn(chosen: number | undefined, by: 1 | -1, count: number) {
+  if (chosen === undefined) return by === 1 ? 0 : count - 1;
+  return (chosen + by + count) % count;
+}
+
+/** One sentence on a safer pass, saying what it would have given up. */
 export function compareSafer(real: Estimate, safer?: Estimate) {
   if (!safer?.receiver_id) {
     return `No teammate offered a clearly safer pass, which means at least ${SAFER} safety points more than the real one.`;

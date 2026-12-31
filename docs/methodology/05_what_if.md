@@ -44,11 +44,14 @@ those matches:
 
 So above 60 a higher score hardly matters. Code: [`safety.py`](../../src/football_no_options/safety.py).
 
-**The safer pass** next to the real one is the most valuable pass to a teammate that gains at least 10 points of safety. Offside
-teammates are left out, and so are passes with a defender within 1 m of the line, because the model is too kind to those.
+**The suggested passes** are all passes to a teammate that gain at least 10 points of safety on the real one. The one with the
+highest safety is labelled *Safest*, and the one worth the most *Highest value*; they are often different. Offside teammates
+are left out, and so are passes with a defender within 1 m of the line, because the model is too kind to those. Choosing one
+shows it on the pitch at the moment the real pass was played.
+
 At 17.6 s, #8's lost pass to #18 scores 41 and is worth +0.9. A pass to #6 scores 81 and is worth +0.6.
 
-The real and safer passes are always scored at the moment the real one was played. A pass you try is scored at the moment
+The real and suggested passes are always scored at the moment the real one was played. A pass you try is scored at the moment
 you paused, and the page says so when the two differ.
 
 Safety says how likely the ball is to be kept, not where it would be lost. That is part of Worth.
@@ -88,7 +91,7 @@ The range uses 0.2 m/s and 0.15 m. The labels may have other errors that this do
 
 ## Checks
 - An answer takes about 0.2 seconds on the laptop, with the 50 repeats. The target was under 1 second.
-- The real and safer passes of the three clips never change, so they are scored once by `scripts/score_passes.py` and saved
+- The real and suggested passes of the three clips never change, so they are scored once by `scripts/score_passes.py` and saved
   in `passes.json`. The free server took 5 seconds or more for each of them. A test checks that they are up to date.
 - In headless Edge: clicking a teammate and a spot, dragging, clearing, the keyboard, and a narrow window all worked,
   with no errors. The video and pitch still showed the same frame.
@@ -97,7 +100,7 @@ The range uses 0.2 m/s and 0.15 m. The labels may have other errors that this do
 - **It is an estimate, not a prediction** of what would have happened. Nothing here can prove an alternative right.
 - **Threat looks only at where the ball is.** It does not know how many defenders are in front of the receiver.
 - **A Premier League grid** is used for a university match.
-- **A moved player keeps their speed**, and nobody else reacts to the move. The real and safer passes keep the original
+- **A moved player keeps their speed**, and nobody else reacts to the move. The real and suggested passes keep the original
   positions.
 - **Who has the ball** comes from the pass list. While the ball is on its way, no question can be asked.
 

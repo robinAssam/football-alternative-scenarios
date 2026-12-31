@@ -6,7 +6,7 @@ somewhere else.
 **[Try it live](https://football-alternative-scenarios.onrender.com)**. It runs on a free server that sleeps when nobody
 uses it, so the first visit can take about a minute to load. Runs smoother locally.
 
-![The page: the match video, a 2D pitch, and an imagined pass compared with the real one](docs/images/our_tracking.jpg)
+![The page: the match video, a 2D pitch, and the safest suggested pass compared with the real one](docs/images/our_tracking.jpg)
 
 **Status:** **Work in progress** The tracking needs some corrections, passes still come from dataset and it has only been tried on three clips from the same ground.
 See the [notes](docs/methodology/README.md)
@@ -16,7 +16,9 @@ for how it works.
 - **Video and tactics board together.** The match video and a bird's-eye view of the pitch show the same moment, on three
   clips.
 - **Try a different pass.** Pause when a player has the ball and click a teammate or a spot. The page compares your pass with
-  the real one, and with a safer one if there was one.
+  the real one.
+- **Step through suggested passes.** Every clearly safer pass is listed, with the safest and the highest value one labelled.
+  Click one, or use the arrows, to see it on the tactics board.
 - **Correct several players' positions.** Pause and drag as many players as you like, as a coach would when going through a
   clip. Dashed lines show where they came from. Undo one move at a time, or reset them all.
 - **See who controls the pitch.** Switch on pitch control above the pitch or in the menu: blue areas favour Home and orange ones Away. It is redrawn

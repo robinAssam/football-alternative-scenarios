@@ -56,9 +56,9 @@ def test_the_sample_has_our_tracking_and_the_labels():
     for clip_id in ("sample", "sample-labels"):
         answer = client.get(f"/clips/{clip_id}/passes/1/estimate").json()
         assert answer["receiver_id"] == "A18"
-        assert client.get(f"/clips/{clip_id}/passes/6/safer").json()["receiver_id"] == "A6"
-    assert client.get("/clips/sample/passes/0/safer").json() is None
-    assert client.get("/clips/sample/passes/99/safer").status_code == 404
+        assert client.get(f"/clips/{clip_id}/passes/6/suggested").json()[0]["receiver_id"] == "A6"
+    assert client.get("/clips/sample/passes/0/suggested").json() == []
+    assert client.get("/clips/sample/passes/99/suggested").status_code == 404
 
 
 @pytest.mark.parametrize("name", [name for name in CLIPS if not name.endswith("-labels")])
@@ -92,11 +92,12 @@ def test_saved_scores_match_the_clip_and_the_model(name):
     folder = CLIPS[name].folder
     saved = Scores.model_validate_json((folder / SCORES).read_text(encoding="utf-8"))
     engine = WhatIf(load_clip(folder))
-    assert len(saved.real) == len(saved.safer) == len(engine.clip.events)
+    assert len(saved.real) == len(saved.suggested) == len(engine.clip.events)
     for index, real in enumerate(saved.real):
         assert flat(real) == pytest.approx(flat(engine.real(index)), abs=1e-6)
-    index = next((i for i, safer in enumerate(saved.safer) if safer), 0)
-    assert flat(saved.safer[index]) == pytest.approx(flat(engine.safer(index)), abs=1e-6)
+    index = next((i for i, found in enumerate(saved.suggested) if found), 0)
+    for ours, theirs in zip(saved.suggested[index], engine.suggested(index), strict=True):
+        assert flat(ours) == pytest.approx(flat(theirs), abs=1e-6)
 
 
 def flat(answer) -> dict:
