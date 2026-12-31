@@ -32,6 +32,7 @@ export function Pitch({ clip, tracks, frame, whatIf, settings, control, offside 
     frame,
   );
   const target = answer?.estimate?.target;
+  const preview = whatIf.preview?.target;
   const box = [-length / 2 - MARGIN, -width / 2 - MARGIN, length + 2 * MARGIN, width + 2 * MARGIN];
 
   return (
@@ -55,6 +56,12 @@ export function Pitch({ clip, tracks, frame, whatIf, settings, control, offside 
             y2={-pass.end_y}
           />
         ))}
+      {ball && preview && !dragged && (
+        <g className="suggested">
+          <line x1={ball.x} y1={-ball.y} x2={preview[0]} y2={-preview[1]} />
+          <circle cx={preview[0]} cy={-preview[1]} r={2.3} />
+        </g>
+      )}
       {ball && target && !dragged && (
         <g className="imagined">
           <line x1={ball.x} y1={-ball.y} x2={target[0]} y2={-target[1]} />

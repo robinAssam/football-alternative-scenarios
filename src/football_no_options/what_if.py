@@ -143,23 +143,21 @@ class WhatIf:
             receiver_id = track(name)
         return self.ask(frame, event.from_id, receiver_id=receiver_id)
 
-    def safer(self, index: int) -> Estimate | None:
-        """The most valuable of the clearly safer passes to a teammate, instead of a pass of the clip."""
+    def suggested(self, index: int) -> list[Estimate]:
+        """The clearly safer passes to a teammate, instead of a pass of the clip. The safest is first."""
         event, real = self.clip.events.iloc[index], self.real(index)
         now = self.clip.tracking[self.clip.tracking.frame == real.frame]
         mates = now[(now.team == event.team) & (now.track_id != event.from_id)].track_id
         options = [self.ask(real.frame, event.from_id, receiver_id=mate, repeats=0) for mate in mates]
+        options.sort(key=lambda option: option.chance, reverse=True)
         safer = [
-            option
+            option.receiver_id
             for option in options
             if option.safety >= real.safety + SAFER
             and not option.offside
             and (option.threat_gap is None or option.threat_gap >= ON_THE_LINE)
         ]
-        if not safer:
-            return None
-        best = max(safer, key=lambda option: option.value)
-        return self.ask(real.frame, event.from_id, receiver_id=best.receiver_id)
+        return [self.ask(real.frame, event.from_id, receiver_id=mate) for mate in safer]
 
     def control(
         self, frame: int, team: str, moved: dict[str, tuple[float, float]] | None = None

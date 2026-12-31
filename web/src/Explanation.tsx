@@ -16,8 +16,9 @@ export function Explanation() {
             them.
           </li>
           <li>
-            Another pass is called clearly safer if it scores at least 10 points more, as smaller gaps can come from errors
-            in the positions. The teammate must be onside, with no defender within 1 m of the ball's path.
+            A pass is suggested if it is clearly safer than the real one: it scores at least 10 points more, as smaller gaps can come from errors
+            in the positions. The teammate must be onside, with no defender within 1 m of the ball's path. The safest
+            suggestion has the highest safety; the highest value one is worth the most.
           </li>
         </ol>
       </div>

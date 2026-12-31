@@ -125,7 +125,7 @@ class Scores(BaseModel):
     """What the model says about every real pass of a clip, in order."""
 
     real: list[Answer]
-    safer: list[Answer | None]
+    suggested: list[list[Answer]]
 
 
 class ControlQuestion(BaseModel):
@@ -219,11 +219,10 @@ def create_app(clips: dict[str, Source], page: Path) -> FastAPI:
         return Answer.model_validate(engine(clip_id).real(index))
 
     @cache
-    def safer_pass(clip_id: str, index: int) -> Answer | None:
+    def suggested_passes(clip_id: str, index: int) -> list[Answer]:
         if scores := saved(clip_id):
-            return scores.safer[index]
-        found = engine(clip_id).safer(index)
-        return found and Answer.model_validate(found)
+            return scores.suggested[index]
+        return [Answer.model_validate(found) for found in engine(clip_id).suggested(index)]
 
     @app.get("/clips/{clip_id}/passes/{index}/estimate")
     def estimate(clip_id: str, index: int) -> Answer:
@@ -232,12 +231,12 @@ def create_app(clips: dict[str, Source], page: Path) -> FastAPI:
             raise HTTPException(404, f"The clip has no pass {index}")
         return real_pass(clip_id, index)
 
-    @app.get("/clips/{clip_id}/passes/{index}/safer")
-    def safer(clip_id: str, index: int) -> Answer | None:
-        """The best of the clearly safer passes that could have been played instead, if there is one."""
+    @app.get("/clips/{clip_id}/passes/{index}/suggested")
+    def suggested(clip_id: str, index: int) -> list[Answer]:
+        """The clearly safer passes that could have been played instead. The safest is first."""
         if not 0 <= index < len(clip(clip_id).events):
             raise HTTPException(404, f"The clip has no pass {index}")
-        return safer_pass(clip_id, index)
+        return suggested_passes(clip_id, index)
 
     @app.get("/clips/{clip_id}/video")
     def video(clip_id: str) -> FileResponse:
@@ -259,10 +258,9 @@ def save_scores(folder: Path) -> int:
     """Score all real passes of the clip in `folder` and save them there. Gives their number."""
     engine = WhatIf(load_clip(folder))
     passes = range(len(engine.clip.events))
-    safer = [engine.safer(i) for i in passes]
     scores = Scores(
         real=[Answer.model_validate(engine.real(i)) for i in passes],
-        safer=[found and Answer.model_validate(found) for found in safer],
+        suggested=[[Answer.model_validate(found) for found in engine.suggested(i)] for i in passes],
     )
     text = scores.model_dump_json(indent=1)
     (folder / SCORES).write_text(text + "\n", encoding="utf-8", newline="\n")

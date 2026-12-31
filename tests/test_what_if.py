@@ -155,18 +155,21 @@ def test_safety_is_a_percentile_of_real_passes():
     assert safety(percentiles()[50]) == pytest.approx(50, abs=1)
 
 
-def test_the_safer_pass_at_the_lost_pass(engine):
+def test_the_suggested_passes_at_the_lost_pass(engine):
     lost = list(engine.clip.events.completed).index(False)
-    real, safer = engine.real(lost), engine.safer(lost)
-    assert (real.receiver_id, safer.receiver_id) == ("A18", "A6")
-    assert safer.safety >= real.safety + 10
-    assert safer.value < real.value
-    assert safer.safety_low <= safer.safety <= safer.safety_high
+    real, suggested = engine.real(lost), engine.suggested(lost)
+    assert (real.receiver_id, suggested[0].receiver_id) == ("A18", "A6")
+    chances = [option.chance for option in suggested]
+    assert chances == sorted(chances, reverse=True)
+    for option in suggested:
+        assert option.safety >= real.safety + 10
+        assert not option.offside
+        assert option.safety_low <= option.safety <= option.safety_high
 
 
-def test_no_safer_pass_than_the_safest(engine):
+def test_nothing_is_suggested_for_the_safest_pass(engine):
     index = next(i for i in range(len(engine.clip.events)) if engine.real(i).safety > 89)
-    assert engine.safer(index) is None
+    assert engine.suggested(index) == []
 
 
 def test_pitch_control_follows_the_players(engine):

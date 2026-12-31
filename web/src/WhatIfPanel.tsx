@@ -1,5 +1,5 @@
 import type { Estimate } from "./api";
-import { compareSafer, fullName, formatRange, formatTime, formatWorth, shirt } from "./frames";
+import { compareSafer, fullName, formatRange, formatTime, formatWorth, labelSuggested, shirt, turn } from "./frames";
 import type { useWhatIf } from "./useWhatIf";
 
 const ON_THE_LINE = 1; // metres: a defender this near the ball's path is in the way
@@ -12,9 +12,10 @@ interface Props {
 }
 
 export function WhatIfPanel({ whatIf, playing, frame, fps }: Props) {
-  const { holder, realPass, answer, real, safer, asked, moved, undo, clear } = whatIf;
+  const { holder, realPass, answer, real, suggested, chosenIndex, preview, asked, moved, undo, clear } = whatIf;
   const yours = answer?.estimate;
-  const passes = realPass ? [yours, real?.estimate, safer?.estimate] : [yours, undefined];
+  const shown = preview ?? suggested?.estimate?.[0]; // the safest until one is chosen
+  const passes = realPass ? [yours, real?.estimate, shown] : [yours, undefined];
 
   return (
     <section className="what-if" aria-labelledby="what-if-title">
@@ -31,14 +32,21 @@ export function WhatIfPanel({ whatIf, playing, frame, fps }: Props) {
             <strong>{shirt(holder)}</strong> has the ball. Click a teammate or a spot to pass there. Drag any other player
             to move them first, as many as you like.
           </p>
+          {realPass && <Suggestions whatIf={whatIf} />}
           {(yours || real?.estimate) && (
             <table>
               <thead>
                 <tr>
                   <td />
-                  <th scope="col">Your pass</th>
+                  <th scope="col">
+                    <span className="line yours" /> Your pass
+                  </th>
                   <th scope="col">Real pass</th>
-                  {realPass && <th scope="col">Safer pass</th>}
+                  {realPass && (
+                    <th scope="col">
+                      <span className="line" /> Suggested
+                    </th>
+                  )}
                 </tr>
               </thead>
               <tbody>
@@ -61,20 +69,19 @@ export function WhatIfPanel({ whatIf, playing, frame, fps }: Props) {
           )}
           <div aria-live="polite">
             {answer?.error && <p className="warning">{answer.error}</p>}
-            {((asked && !answer) || (realPass && !(real && safer))) && <p>Calculating…</p>}
+            {((asked && !answer) || (realPass && !(real && suggested))) && <p>Calculating…</p>}
             {yours?.offside && yours.receiver_id && (
               <p className="warning">{shirt(yours.receiver_id)} is offside, so they may not receive this pass.</p>
             )}
             <Blocked name="your pass" estimate={yours} />
+            {suggested?.error && <p className="warning">{suggested.error}</p>}
             <Blocked name="the real pass" estimate={real?.estimate} />
           </div>
-          {real?.estimate && safer && !safer.error && (
-            <p>{compareSafer(real.estimate, safer.estimate)}</p>
-          )}
+          {real?.estimate && suggested && !suggested.error && <p>{compareSafer(real.estimate, shown)}</p>}
           {realPass && realPass.start_frame !== frame && (
             <p>
-              You are paused at {formatTime(frame, fps)}, and your pass is scored at this moment. The real and safer passes
-              are scored at {formatTime(realPass.start_frame, fps)}, when the real one was played. To compare them at the same
+              You are paused at {formatTime(frame, fps)}, and your pass is scored at this moment. The real and suggested
+              passes are scored at {formatTime(realPass.start_frame, fps)}, when the real one was played. To compare them at the same
               moment, choose the pass in the list.
             </p>
           )}
@@ -93,10 +100,10 @@ export function WhatIfPanel({ whatIf, playing, frame, fps }: Props) {
       {moved.length > 0 && (
         <p>
           Moved: {moved.map(({ id }) => fullName(id)).join(", ")}.
-          {holder && " Your pass uses the new positions. The real and safer passes use the original ones."}
+          {holder && " Your pass uses the new positions. The real and suggested passes use the original ones."}
         </p>
       )}
-      {(asked || moved.length > 0) && (
+      {(asked || chosenIndex !== undefined || moved.length > 0) && (
         <div className="actions">
           {moved.length > 0 && (
             <button type="button" onClick={undo}>
@@ -109,6 +116,50 @@ export function WhatIfPanel({ whatIf, playing, frame, fps }: Props) {
         </div>
       )}
     </section>
+  );
+}
+
+/** The safer passes, to click or step through. The chosen one is drawn on the pitch. */
+function Suggestions({ whatIf }: { whatIf: Props["whatIf"] }) {
+  const { suggested, chosenIndex, choose } = whatIf;
+  const passes = suggested?.estimate ?? [];
+  if (passes.length === 0) return null;
+  const labels = labelSuggested(passes);
+  return (
+    <div className="suggestions" role="group" aria-labelledby="suggestions-title">
+      <div className="steps">
+        <h3 id="suggestions-title">Suggested passes</h3>
+        <button type="button" onClick={() => choose(turn(chosenIndex, -1, passes.length))} aria-label="Previous suggested pass">
+          ‹
+        </button>
+        <output>{chosenIndex === undefined ? passes.length : `${chosenIndex + 1} of ${passes.length}`}</output>
+        <button type="button" onClick={() => choose(turn(chosenIndex, 1, passes.length))} aria-label="Next suggested pass">
+          ›
+        </button>
+      </div>
+      <ol>
+        {passes.map((pass, i) => (
+          <li key={pass.receiver_id}>
+            <button
+              type="button"
+              className={i === 0 ? "safest" : ""}
+              aria-pressed={i === chosenIndex}
+              onClick={() => choose(i === chosenIndex ? undefined : i)}
+            >
+              <strong>{pass.receiver_id && shirt(pass.receiver_id)}</strong>
+              <span>
+                Safety {pass.safety} · Worth {formatWorth(pass.value)}
+              </span>
+              {labels[i]?.map((label) => (
+                <span key={label} className={label === "Safest" ? "tag safest" : "tag"}>
+                  {label}
+                </span>
+              ))}
+            </button>
+          </li>
+        ))}
+      </ol>
+    </div>
   );
 }
 

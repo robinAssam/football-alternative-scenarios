@@ -68,6 +68,7 @@
   --turf: #3f8f46;
   --turf-dark: #37833e;
   --imagined: #ffe45c;
+  --suggested: #ff8ae2;
   color-scheme: var(--scheme);
   font-family: system-ui, sans-serif;
   color: var(--ink);
@@ -395,6 +396,10 @@ button:hover {
   vertical-align: top;
 }
 
+.what-if thead th {
+  font-size: 0.8rem;
+}
+
 .what-if thead th,
 .what-if tbody th {
   color: var(--muted);
@@ -436,6 +441,89 @@ button:hover {
   padding: 0 12px;
 }
 
+.suggestions {
+  display: grid;
+  gap: 6px;
+}
+
+.suggestions .steps {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.suggestions h3 {
+  flex: 1;
+  margin: 0;
+  font-size: inherit;
+}
+
+.suggestions output {
+  min-width: 3.4em;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+
+.suggestions ol {
+  display: grid;
+  gap: 4px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.suggestions li button {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2px 6px;
+  width: 100%;
+  padding: 4px 8px;
+  text-align: left;
+  font-size: 0.85rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.suggestions li strong {
+  min-width: 2.2em;
+}
+
+.suggestions li button.safest {
+  border-color: var(--accent);
+}
+
+.suggestions li button[aria-pressed="true"] {
+  background: var(--soft);
+  box-shadow: inset 4px 0 var(--suggested);
+}
+
+.suggestions .tag {
+  padding: 0 6px;
+  border: 1px solid var(--accent);
+  border-radius: 4px;
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+.suggestions .tag.safest {
+  color: var(--on-accent);
+  background: var(--accent);
+}
+
+/* The colour of a pass's line on the pitch. */
+.what-if .line {
+  display: inline-block;
+  width: 0.9em;
+  height: 0.3em;
+  vertical-align: middle;
+  background: var(--suggested);
+  outline: 1px solid var(--muted);
+}
+
+.what-if .line.yours {
+  background: var(--imagined);
+}
+
 .asking {
   cursor: crosshair;
 }
@@ -465,6 +553,17 @@ button:hover {
 
 .imagined line {
   stroke: var(--imagined);
+  stroke-width: 0.4;
+}
+
+.suggested line {
+  stroke: var(--suggested);
+  stroke-width: 0.6;
+}
+
+.suggested circle {
+  fill: none;
+  stroke: var(--suggested);
   stroke-width: 0.4;
 }
 

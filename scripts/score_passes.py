@@ -1,4 +1,4 @@
-"""Score every clip's real passes, and the safer ones, once: python scripts/score_passes.py
+"""Score every clip's real passes, and the suggested ones, once: python scripts/score_passes.py
 
 They never change, so the page reads them from `passes.json` next to the clip instead of
 making a small server work them out again. Run this after changing a clip or the model;

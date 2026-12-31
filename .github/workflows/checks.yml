@@ -62,7 +62,7 @@ jobs:
           time curl -sSf --retry 60 --retry-delay 2 --retry-all-errors -o /dev/null $site/clips/sample
           curl -sSf $site/ | grep "Football Alternative Scenarios"
           curl -sSf -o /dev/null -w "video: %{size_download} bytes\n" $site/clips/sample/video
-          for path in tracking passes/6/estimate passes/6/safer passes/3/estimate; do
+          for path in tracking passes/6/estimate passes/6/suggested passes/3/estimate; do
             curl -sSf -o /dev/null -w "$path: %{time_total} s\n" $site/clips/sample/$path
           done
           curl -sSf -w "\nwhat-if: %{time_total} s\n" -H "Content-Type: application/json" \
