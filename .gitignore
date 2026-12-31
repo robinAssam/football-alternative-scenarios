@@ -18,6 +18,7 @@ __pycache__/
 data/raw/
 data/models/
 detections*.csv
+detections.json
 *.mp4
 !web.mp4
 

@@ -8,11 +8,15 @@ from football_no_options.vision.camera import Camera, fit, held_out_errors, read
 from football_no_options.vision.clean import Corrections, automatic_ids, correct, person_rows, tidy
 from football_no_options.vision.crossings import separate
 from football_no_options.vision.detect import (
+    BALL_SURE,
     COLUMNS,
     OVERLAP,
     TILE,
+    TOP,
     as_table,
+    detect_frame,
     drop_repeats,
+    model_names,
     overlap,
     tile_starts,
 )
@@ -78,6 +82,49 @@ def test_repeated_boxes_are_dropped_but_neighbours_stay():
     assert drop_repeats(boxes)[:, 4].tolist() == [0.9, 0.8]
     assert overlap(boxes[0], boxes[0]) == 1
     assert overlap([0, 0, 1, 1], [2, 2, 3, 3]) == 0
+
+
+def _finds(tile):
+    """A stand-in for the pretrained model: one person and one ball in every tile."""
+    scores = np.zeros((2, 91))
+    scores[0, 1], scores[1, 37] = 0.9, 0.4
+    return np.array([[100, 50, 120, 100], [300, 200, 310, 210]]), scores
+
+
+def test_without_a_ball_model_one_model_finds_everything():
+    found = detect_frame(np.zeros((1080, TILE, 3), np.uint8), _finds)
+    assert found == [
+        ("person", 100, 50 + TOP, 120, 100 + TOP, 0.9),
+        ("ball", 300, 200 + TOP, 310, 210 + TOP, 0.4),
+    ]
+
+
+def test_with_a_ball_model_the_ball_comes_from_it_alone():
+    def ball(tile):
+        return np.array([[400, 300, 410, 310], [500, 300, 510, 310]]), np.array([0.8, BALL_SURE - 0.01])
+
+    found = detect_frame(np.zeros((1080, TILE, 3), np.uint8), _finds, ball)
+    assert [row[0] for row in found] == ["person", "ball"]
+    assert found[1][1:] == (400, 300 + TOP, 410, 310 + TOP, 0.8)
+
+
+def test_a_ball_in_two_tiles_is_one_ball():
+    width = 2 * TILE - OVERLAP
+
+    def ball(tile):
+        left = 600 if tile[0, 0, 0] == 0 else 600 - (TILE - OVERLAP)
+        return np.array([[left, 300, left + 10, 310]]), np.array([0.8])
+
+    picture = np.zeros((1080, width, 3), np.uint8)
+    picture[:, TILE - OVERLAP :] = 1
+    found = [row for row in detect_frame(picture, _finds, ball) if row[0] == "ball"]
+    assert found == [("ball", 600, 300 + TOP, 610, 310 + TOP, 0.8)]
+
+
+def test_models_are_named_with_the_clip(tmp_path):
+    (tmp_path / "ball.onnx").write_bytes(b"a model")
+    assert list(model_names(None)) == ["detector"]
+    assert model_names(tmp_path / "ball.onnx")["ball_detector"].startswith("ball.onnx@")
 
 
 def test_a_table_can_be_empty():

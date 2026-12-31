@@ -88,6 +88,7 @@ docs/                      how it works, one short note per part, in methodology
 ## Licence
 MIT, see [LICENSE](LICENSE). The clips and their videos are from SoccerTrack v2, CC BY 4.0: see
 [data/sample](data/sample/README.md) and [data/clips](data/clips/README.md). The detector is
-[RF-DETR medium](https://huggingface.co/onnx-community/rfdetr_medium-ONNX) (Apache 2.0), downloaded when first used. The pass model is tuned and tested on
+[RF-DETR medium](https://huggingface.co/onnx-community/rfdetr_medium-ONNX) (Apache 2.0), downloaded when first used. The optional
+[ball model](docs/methodology/06_tracking.md#a-model-for-the-ball) is the same model trained further on SoccerTrack v2 pictures. The pass model is tuned and tested on
 [Metrica Sports' sample data](https://github.com/metrica-sports/sample-data), which is not included. The threat grid is
 calculated from [StatsBomb open data](https://github.com/statsbomb/open-data). StatsBomb's logo belongs to StatsBomb.

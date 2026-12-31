@@ -70,7 +70,8 @@ there, so it says little.
 ## Limits
 - **Three clips, one ground, one camera position, blue against white.** Nothing here shows how it does elsewhere.
 - **Players in the same shirt can still swap** when they challenge for the ball together. Shirt colour cannot help.
-- **The ball is still the weakest part.** It is lost when hidden or in the air. Gaps over half a second are left empty, because
+- **The ball is still the weakest part.** It is lost when hidden or in the air. A [separate ball
+  model](06_tracking.md#a-model-for-the-ball) finds it more often, but these clips do not use it. Gaps over half a second are left empty, because
   guesses there were mostly wrong. The one lofted pass that left a gap, in clip 2, was put right by hand: straight lines from
   the kick to the bounce, and on to where it landed.
 - **The domed pitch is less certain than step 6 suggests.** On clip 2 the marked points fit a flat pitch better at the median

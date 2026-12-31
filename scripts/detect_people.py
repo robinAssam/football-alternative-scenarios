@@ -1,16 +1,28 @@
 """Find people and the ball in the sample's video: python scripts/detect_people.py
 
-Takes about 45 minutes without a graphics card. It saves as it goes: stop it with
-Ctrl+C and run it again to continue. Writes data/sample/detections.csv.
+Takes about 45 minutes without a graphics card, and about twice that with the ball model
+in data/models/ball. It saves as it goes: stop it with
+Ctrl+C and run it again to continue. Writes data/sample/detections.csv, and the models' names in
+detections.json.
 """
 
 import argparse
+import json
 import time
 from pathlib import Path
 
 import pandas as pd
 
-from football_no_options.vision.detect import COLUMNS, as_table, detect_frame, detector, frames
+from football_no_options.vision.detect import (
+    BALL_MODEL,
+    COLUMNS,
+    as_table,
+    ball_detector,
+    detect_frame,
+    detector,
+    frames,
+    model_names,
+)
 
 SAVE_EVERY = 25
 
@@ -19,17 +31,29 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--clip", type=Path, default=Path("data/sample"))
     parser.add_argument("--threads", type=int, default=4, help="more is faster but slows the computer")
+    parser.add_argument("--ball", type=Path, default=BALL_MODEL, help="the ball model's .onnx file")
     args = parser.parse_args()
 
+    ball = args.ball if args.ball.exists() else None
+    if ball is None and args.ball != BALL_MODEL:
+        parser.error(f"{args.ball} not found")
+    if ball is None:
+        print(f"{BALL_MODEL} not found: the pretrained model finds the ball too, less well")
+    models = model_names(ball)
+
     output, unfinished = args.clip / "detections.csv", args.clip / "detections.part.csv"
-    done = -1
+    names, done = args.clip / "detections.json", -1
     if unfinished.exists():
+        if names.exists() and json.loads(names.read_text()) != models:
+            parser.error(f"{unfinished} was made with other models: delete it to start again")
         done = int(pd.read_csv(unfinished).frame.max())
         print(f"continuing after frame {done}")
     else:
         pd.DataFrame(columns=COLUMNS).to_csv(unfinished, index=False)
+        names.write_text(json.dumps(models, indent=2) + "\n")
 
-    run, rows, start = detector(args.threads), [], time.time()
+    run, run_ball = detector(args.threads), ball_detector(args.threads, ball) if ball else None
+    rows, start = [], time.time()
 
     def save() -> None:
         as_table(rows).to_csv(unfinished, mode="a", header=False, index=False, lineterminator="\n")
@@ -38,7 +62,7 @@ def main() -> None:
     for number, picture in frames(args.clip / "video.mp4"):
         if number <= done:
             continue
-        rows += [(number, *found) for found in detect_frame(picture, run)]
+        rows += [(number, *found) for found in detect_frame(picture, run, run_ball)]
         if (number + 1) % SAVE_EVERY == 0:
             save()
             print(f"frame {number}, {(time.time() - start) / (number - done):.1f} s each", flush=True)
