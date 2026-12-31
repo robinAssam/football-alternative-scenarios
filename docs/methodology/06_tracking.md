@@ -10,6 +10,7 @@ detector runs through ONNX Runtime. Windows Smart App Control blocks PyTorch, an
 ## The steps
 1. **Find people and the ball.** RF-DETR medium, as trained on everyday photos (COCO), on eight overlapping tiles per
    frame. About 4.5 seconds per frame: 46 minutes for the 25-second clip.
+   A second model can find the ball instead ([below](#a-model-for-the-ball)).
 2. **Follow them.** ByteTrack, then every track is cut where its player overlaps someone, and the pieces are joined again
    by movement and shirt colour together ([step 8](08_more_clips.md)).
 3. **Teams.** The middle shirt colour over a whole track, grouped by likeness. The two most common shirts are the teams.
@@ -63,6 +64,36 @@ Detection alone gives a position in 87% of frames. After the corrections
 it has a position in every frame. The labels' ball is only a straight line between events, so the distance to it is not
 a measure of accuracy.
 
+## A model for the ball
+The pretrained model finds the ball, but also marks many shoes and spare balls. So a second RF-DETR medium was trained
+further to find only the ball, on 707 pictures from five other SoccerTrack v2 matches, with the ball marked by eye. It keeps
+finds it is at least 50% sure of, and the pretrained model still finds the people.
+
+On 221 pictures from two matches used for neither training nor tuning:
+
+| | Ball found | Wrong finds per picture |
+|---|---|---|
+| Pretrained model | 78% | 12.9 |
+| **Ball model** | **85%** | **0.9** |
+
+On the three clips, before any correction by hand:
+
+| | Clip 1 | Clip 2 | Clip 3 |
+|---|---|---|---|
+| Frames with a ball, pretrained → ball model | 87% → 95% | 66% → 82% | 86% → 89% |
+| Within 2 m of the corrected path | 82% → 87% | 61% → 75% | 91% → 94% |
+
+- **The clips on the page do not use it.** Their ball was found by the pretrained model and corrected by hand.
+- **The clips are not a fair test.** Their matches helped choose when to stop training. The corrected path also leans towards
+  the pretrained model, which it was built from.
+- **It does not help with a ball in the air.** Clip 1's long kick is still placed too far away, in more frames than before,
+  because the ball is now seen for longer.
+- **It is slower.** The two models together take about 11 seconds per frame, or 2 hours for a 25-second clip.
+- **Not tried** at night or on another ground. In one of the two test matches it finds only 75%.
+
+The model's file (127 MB) is not in this repository. With it at `data/models/ball/ball.onnx`, `detect_people.py` uses it.
+Without it, the pretrained model finds the ball too. Each clip records which models were used.
+
 ## Limits
 - **The rules were adjusted while looking at this clip.** Expect worse on another match: see [step 8](08_more_clips.md).
 - **A ball in the air is placed as if on the ground**, so it appears too far from the camera until it lands. The one long
@@ -76,7 +107,7 @@ a measure of accuracy.
 ## Run it
 ```bash
 python scripts/fit_camera.py        # the camera, from the marked points
-python scripts/detect_people.py     # about 46 minutes; can be stopped and continued
+python scripts/detect_people.py     # 46 minutes, or 2 hours with the ball model; can be stopped and continued
 python scripts/build_tracks.py      # tracks and the accuracy table
 python scripts/annotate_video.py    # data/tracked/annotated.mp4
 ```

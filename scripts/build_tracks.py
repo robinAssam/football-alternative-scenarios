@@ -5,6 +5,7 @@ the accuracy before and after the corrections.
 """
 
 import argparse
+import json
 from dataclasses import replace
 from pathlib import Path
 
@@ -15,7 +16,7 @@ from football_no_options.schema import Clip, load_clip, save_clip
 from football_no_options.vision.build import build
 from football_no_options.vision.camera import Camera
 from football_no_options.vision.clean import Corrections, correct, tidy
-from football_no_options.vision.detect import MODEL, MODEL_REVISION, frames
+from football_no_options.vision.detect import frames, model_names
 from football_no_options.vision.score import pair_up, score
 
 
@@ -50,9 +51,9 @@ def main() -> None:
     if args.botsort:
         return
 
-    info = replace(
-        labels.info, model_versions={"detector": f"{MODEL}@{MODEL_REVISION[:7]}", "tracker": "ByteTrack"}
-    )
+    names = args.clip / "detections.json"  # older detections have none: one model found everything
+    models = json.loads(names.read_text()) if names.exists() else model_names(None)
+    info = replace(labels.info, model_versions={**models, "tracker": "ByteTrack"})
     table = tidy(correct(tracks.rows(), corrections, camera), fps, count)
     save_clip(Clip(info, table, labels.events), args.output)
     print(f"saved {args.output}")
