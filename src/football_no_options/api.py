@@ -145,6 +145,15 @@ class Control(BaseModel):
     offside: list[str]  # left out, because they may not receive the ball
 
 
+class Page(StaticFiles):
+    """The built page. Browsers must ask if it changed, or they may show an old one after an update."""
+
+    async def get_response(self, path, scope):
+        response = await super().get_response(path, scope)
+        response.headers["Cache-Control"] = "no-cache"
+        return response
+
+
 def create_app(clips: dict[str, Source], page: Path) -> FastAPI:
     app = FastAPI(title="Football Alternative Scenarios")
     app.add_middleware(GZipMiddleware, minimum_size=1000)
@@ -246,7 +255,7 @@ def create_app(clips: dict[str, Source], page: Path) -> FastAPI:
         return FileResponse(path, media_type="video/mp4", headers={"Cache-Control": "public, max-age=86400"})
 
     if page.exists():
-        app.mount("/", StaticFiles(directory=page, html=True))
+        app.mount("/", Page(directory=page, html=True))
     return app
 
 

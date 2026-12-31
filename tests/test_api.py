@@ -82,7 +82,11 @@ def test_page_is_served_once_built(folder, tmp_path):
     (tmp_path / "dist").mkdir()
     (tmp_path / "dist" / "index.html").write_text("<p>page</p>")
     client = TestClient(create_app({"test": Source(folder, folder / "video.mp4")}, page=tmp_path / "dist"))
-    assert "page" in client.get("/").text
+    first = client.get("/")
+    assert "page" in first.text
+    # The browser asks every time, and is only sent the page again if it changed.
+    assert first.headers["cache-control"] == "no-cache"
+    assert client.get("/", headers={"If-None-Match": first.headers["etag"]}).status_code == 304
     assert client.get("/clips/test").status_code == 200
 
 
