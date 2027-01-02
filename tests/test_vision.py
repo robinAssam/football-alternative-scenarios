@@ -11,8 +11,8 @@ from football_no_options.vision.detect import (
     BALL_SURE,
     COLUMNS,
     OVERLAP,
+    ROWS,
     TILE,
-    TOP,
     as_table,
     detect_frame,
     drop_repeats,
@@ -94,8 +94,8 @@ def _finds(tile):
 def test_without_a_ball_model_one_model_finds_everything():
     found = detect_frame(np.zeros((1080, TILE, 3), np.uint8), _finds)
     assert found == [
-        ("person", 100, 50 + TOP, 120, 100 + TOP, 0.9),
-        ("ball", 300, 200 + TOP, 310, 210 + TOP, 0.4),
+        ("person", 100, 50 + ROWS[0][0], 120, 100 + ROWS[0][0], 0.9),
+        ("ball", 300, 200 + ROWS[0][0], 310, 210 + ROWS[0][0], 0.4),
     ]
 
 
@@ -105,7 +105,7 @@ def test_with_a_ball_model_the_ball_comes_from_it_alone():
 
     found = detect_frame(np.zeros((1080, TILE, 3), np.uint8), _finds, ball)
     assert [row[0] for row in found] == ["person", "ball"]
-    assert found[1][1:] == (400, 300 + TOP, 410, 310 + TOP, 0.8)
+    assert found[1][1:] == (400, 300 + ROWS[0][0], 410, 310 + ROWS[0][0], 0.8)
 
 
 def test_a_ball_in_two_tiles_is_one_ball():
@@ -118,7 +118,7 @@ def test_a_ball_in_two_tiles_is_one_ball():
     picture = np.zeros((1080, width, 3), np.uint8)
     picture[:, TILE - OVERLAP :] = 1
     found = [row for row in detect_frame(picture, _finds, ball) if row[0] == "ball"]
-    assert found == [("ball", 600, 300 + TOP, 610, 310 + TOP, 0.8)]
+    assert found == [("ball", 600, 300 + ROWS[0][0], 610, 310 + ROWS[0][0], 0.8)]
 
 
 def test_models_are_named_with_the_clip(tmp_path):
@@ -301,6 +301,20 @@ def test_a_referee_is_not_taken_for_a_goalkeeper_in_the_teams_shirt():
     places = {1: -40, 2: -10, 3: 10, 4: -5, 5: 45}
     names = name_teams(pd.concat([track(n, 0, 100, x) for n, x in places.items()]), group)
     assert names.role.tolist() == ["goalkeeper", "player", "player", "referee", "goalkeeper"]
+
+
+def test_someone_behind_the_goal_is_not_the_goalkeeper():
+    group = pd.Series({1: "one", 2: "one", 3: "two", 4: "other", 5: "other", 6: "one"})
+    places = {1: -37, 2: -10, 3: 10, 4: 43, 5: 53.5, 6: -53}
+    names = name_teams(pd.concat([track(n, 0, 100, x) for n, x in places.items()]), group)
+    assert names.role.tolist() == ["goalkeeper", "player", "player", "goalkeeper", "referee", "referee"]
+
+
+def test_nobody_is_goalkeeper_when_the_goal_is_out_of_view():
+    group = pd.Series({1: "one", 2: "one", 3: "two", 4: "other"})
+    places = {1: -37, 2: -10, 3: 10, 4: 15}
+    names = name_teams(pd.concat([track(n, 0, 100, x) for n, x in places.items()]), group)
+    assert names.role.tolist() == ["goalkeeper", "player", "player", "referee"]
 
 
 def people():

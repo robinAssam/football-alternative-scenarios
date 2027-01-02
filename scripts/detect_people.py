@@ -16,12 +16,14 @@ import pandas as pd
 from football_no_options.vision.detect import (
     BALL_MODEL,
     COLUMNS,
+    SEEN,
     as_table,
     ball_detector,
     detect_frame,
     detector,
     frames,
     model_names,
+    rows_for,
 )
 
 SAVE_EVERY = 25
@@ -32,6 +34,9 @@ def main() -> None:
     parser.add_argument("--clip", type=Path, default=Path("data/sample"))
     parser.add_argument("--threads", type=int, default=4, help="more is faster but slows the computer")
     parser.add_argument("--ball", type=Path, default=BALL_MODEL, help="the ball model's .onnx file")
+    parser.add_argument(
+        "--person", type=float, help="height of small players, in pixels; default: from shot.json"
+    )
     args = parser.parse_args()
 
     ball = args.ball if args.ball.exists() else None
@@ -59,10 +64,13 @@ def main() -> None:
         as_table(rows).to_csv(unfinished, mode="a", header=False, index=False, lineterminator="\n")
         rows.clear()
 
+    shot, tiles = args.clip / "shot.json", None
+    person = args.person or (json.loads(shot.read_text())["person"] if shot.exists() else SEEN)
     for number, picture in frames(args.clip / "video.mp4"):
         if number <= done:
             continue
-        rows += [(number, *found) for found in detect_frame(picture, run, run_ball)]
+        tiles = tiles or rows_for(picture.shape[1], picture.shape[0], person)
+        rows += [(number, *found) for found in detect_frame(picture, run, run_ball, tiles)]
         if (number + 1) % SAVE_EVERY == 0:
             save()
             print(f"frame {number}, {(time.time() - start) / (number - done):.1f} s each", flush=True)

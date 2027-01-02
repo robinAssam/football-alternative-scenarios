@@ -60,7 +60,8 @@ python scripts/plot_clip.py --frame 441       # draw one moment
 To cut the full-size video or build other clips, accept the [dataset's terms](https://huggingface.co/datasets/atomscott/soccertrack-v2), run
 `hf auth login`, run `python scripts/build_clip.py --video`, and see the [clip note](docs/methodology/02_clip_and_labels.md).
 
-To track the video yourself, follow the [tracking note](docs/methodology/06_tracking.md#run-it).
+To track the video yourself, follow the [tracking note](docs/methodology/06_tracking.md#run-it). To cut a
+video from another camera into usable shots, see [videos from other cameras](docs/methodology/09_any_video.md).
 
 Before pushing, run what GitHub runs: `python -m ruff check .`, `python -m ruff format --check .` and
 `python -m pytest`; for the page, `npm run check`, `npm test` and `npm run build` in `web/`. To work on the page, run
@@ -75,7 +76,7 @@ pull request.
 ```
 src/football_no_options/   schema (format and validator), dataset (download), truth (labels), plotting, api,
                            pass_model, metrica (its test data), scoring, threat, what_if
-  vision/                  video to positions: camera, detect, follow, teams, clean, score
+  vision/                  video to positions: shots, camera, detect, follow, teams, clean, score
 web/                       the page (React, TypeScript)
 scripts/                   find, build, validate and plot clips; tune and test the pass model; track the video
 data/sample/               the sample clip, with the dataset's positions

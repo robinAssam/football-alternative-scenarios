@@ -8,6 +8,7 @@ SAME_SHIRT = 38.0  # in weighted units. On the sample, same shirts are within 25
 COLOUR = ["light", "a", "b", "colourful"]  # Lab, and how far from grey
 # Brightness and colourfulness count less: shade changes them more than it changes the hue.
 WEIGHTS = np.array([0.4, 1, 1, 0.5])
+KEEPER_AREA = 30.0  # metres from the goal line: a keeper comes out this far when their team attacks
 
 
 def shirt_colour(picture: np.ndarray, box) -> np.ndarray | None:
@@ -63,8 +64,9 @@ def group_shirts(colours: pd.DataFrame, frames: pd.Series) -> pd.Series:
 def name_teams(tracks: pd.DataFrame, group: pd.Series, pitch=(105.0, 68.0)) -> pd.DataFrame:
     """Team and role per track. Home is the team that stands more to the left, which defends that goal.
 
-    The goalkeeper is whoever stands nearest their own goal. The other shirts that are
-    left are referees, as is anyone who is mostly outside the lines.
+    The goalkeeper is whoever stands nearest their own goal, on the pitch: people wait behind
+    the goal line too. Nobody is, if the camera shows no one near that goal. The other shirts
+    that are left are referees, as is anyone who is mostly outside the lines.
     """
     middle, across = tracks.groupby("track").x.median(), tracks.groupby("track").y.median()
     outside = (middle.abs() > pitch[0] / 2) | (across.abs() > pitch[1] / 2)
@@ -76,12 +78,12 @@ def name_teams(tracks: pd.DataFrame, group: pd.Series, pitch=(105.0, 68.0)) -> p
     result.loc[result.team == "", "role"] = "referee"
 
     lasting = tracks.groupby("track").size()
-    inside = across.abs() < 30  # not the officials on the touchlines
+    inside = ~outside & (across.abs() < 30)  # nor the officials on the touchlines
     lasts = inside & (lasting >= lasting.max() / 10)
     others = [t for t in result.index[result.team == ""] if lasts[t]]
     for team, way in (("Home", -1), ("Away", 1)):
         # The keeper is the last of the team, in a shirt of their own or one like the team's.
         near = middle[[t for t in result.index[result.team == team] if lasts[t]] + others] * way
-        if len(near) and near.max() > 0:
+        if len(near) and near.max() > pitch[0] / 2 - KEEPER_AREA:
             result.loc[near.idxmax()] = [team, "goalkeeper"]
     return result
