@@ -28,7 +28,10 @@ COLUMNS = ["frame", "kind", "left", "top", "right", "bottom", "confidence"]
 
 TILE = 640
 OVERLAP = 96  # wider than any player, so each is whole in at least one tile
-TOP = 125  # one row of tiles from here covers the whole pitch in this camera
+PANORAMA = (4096, 1080)  # the size of SoccerTrack's pictures
+ROWS = ((125, TILE),)  # (top, tile size): one row covers the whole pitch in them
+SEEN = 36  # pixels: how high the model should see a small player
+SMALLEST_TILE = 400  # smaller ones take too long
 LOWEST = 0.1  # the tracker uses weak detections too
 SAME = 0.6  # two boxes that overlap this much are one person
 SAME_BALL = 0.3
@@ -47,7 +50,7 @@ def detector(threads: int):
         boxes, logits = session.run(
             ["pred_boxes", "logits"], {"pixel_values": picture.transpose(2, 0, 1)[None]}
         )
-        return _corners(boxes[0]), _chance(logits[0])
+        return _corners(boxes[0], len(tile)), _chance(logits[0])
 
     return run
 
@@ -63,7 +66,7 @@ def ball_detector(threads: int, path: Path = BALL_MODEL):
         picture = cv2.resize(tile, (BALL_INPUT, BALL_INPUT), interpolation=cv2.INTER_LINEAR)
         picture = (picture.astype(np.float32) / 255 - MEAN) / SPREAD
         boxes, logits = session.run(["dets", "labels"], {name: picture.transpose(2, 0, 1)[None]})
-        return _corners(boxes[0]), _chance(logits[0][:, 0])
+        return _corners(boxes[0], len(tile)), _chance(logits[0][:, 0])
 
     return run
 
@@ -84,9 +87,9 @@ def _session(path: Path | str, threads: int):
     return onnxruntime.InferenceSession(str(path), options, providers=["CPUExecutionProvider"])
 
 
-def _corners(boxes: np.ndarray) -> np.ndarray:
+def _corners(boxes: np.ndarray, size: int) -> np.ndarray:
     """Pixels in the tile, from a centre and a size between 0 and 1."""
-    x, y, w, h = (boxes * TILE).T
+    x, y, w, h = (boxes * size).T
     return np.c_[x - w / 2, y - h / 2, x + w / 2, y + h / 2]
 
 
@@ -94,31 +97,50 @@ def _chance(logits: np.ndarray) -> np.ndarray:
     return 1 / (1 + np.exp(-logits))
 
 
-def tile_starts(width: int) -> list[int]:
-    return sorted({min(x, width - TILE) for x in range(0, width - OVERLAP, TILE - OVERLAP)})
+def tile_starts(length: int, size: int = TILE, overlap: int = OVERLAP) -> list[int]:
+    """Where tiles start, so that together they cover `length` and share at least `overlap`."""
+    return sorted({max(min(x, length - size), 0) for x in range(0, max(length - overlap, 1), size - overlap)})
 
 
-def detect_frame(picture: np.ndarray, run, run_ball=None) -> list[tuple]:
+def rows_for(width: int, height: int, person: float) -> tuple[tuple[int, int], ...]:
+    """Rows of square tiles for any picture, where small players are `person` pixels high.
+
+    Bigger tiles are quicker, but the model shrinks each one to the same size, and the players with it.
+    """
+    if (width, height) == PANORAMA:
+        return ROWS
+    short = min(width, height)
+    size = min(max(int(person * INPUT / SEEN), SMALLEST_TILE), short)
+    if size > 0.85 * short:
+        size = short  # one row instead of two that are nearly the same
+    return tuple((top, size) for top in tile_starts(height, size, min(int(2 * person), size // 2)))
+
+
+def detect_frame(picture: np.ndarray, run, run_ball=None, rows=ROWS) -> list[tuple]:
     """(kind, left, top, right, bottom, confidence) for everything in one RGB frame.
 
-    With `run_ball` the ball comes from that model alone.
+    With `run_ball` the ball comes from that model alone. `rows` are bands of the picture
+    that together cover the pitch.
     """
     width = picture.shape[1]
+    first, last = min(top for top, _ in rows), max(top + size for top, size in rows)
     found = {kind: [] for kind in CLASSES.values()}
-    for start in tile_starts(width):
-        tile, corner = picture[TOP : TOP + TILE, start : start + TILE], [start, TOP, start, TOP]
-        boxes, scores = run(tile)
-        # A box that touches a tile's edge is cut off; the next tile has the whole person.
-        cut = ((boxes[:, 0] < 2) & (start > 0)) | ((boxes[:, 2] > TILE - 2) & (start + TILE < width))
-        for number, kind in CLASSES.items():
-            if kind == "ball" and run_ball:
-                continue
-            keep = (scores[:, number] >= LOWEST) & ~cut
-            found[kind].append(np.c_[boxes[keep] + corner, scores[keep, number]])
-        if run_ball:
-            boxes, scores = run_ball(tile)
-            keep = scores >= BALL_SURE
-            found["ball"].append(np.c_[boxes[keep] + corner, scores[keep]])
+    for top, size in rows:
+        for start in tile_starts(width, size, OVERLAP * size // TILE):
+            tile, corner = picture[top : top + size, start : start + size], [start, top, start, top]
+            boxes, scores = run(tile)
+            # A box that touches a tile's edge is cut off; the next tile has the whole person.
+            cut = ((boxes[:, 0] < 2) & (start > 0)) | ((boxes[:, 2] > size - 2) & (start + size < width))
+            cut |= ((boxes[:, 1] < 2) & (top > first)) | ((boxes[:, 3] > size - 2) & (top + size < last))
+            for number, kind in CLASSES.items():
+                if kind == "ball" and run_ball:
+                    continue
+                keep = (scores[:, number] >= LOWEST) & ~cut
+                found[kind].append(np.c_[boxes[keep] + corner, scores[keep, number]])
+            if run_ball:
+                boxes, scores = run_ball(tile)
+                keep = scores >= BALL_SURE
+                found["ball"].append(np.c_[boxes[keep] + corner, scores[keep]])
     same = {"person": SAME, "ball": SAME_BALL if run_ball else SAME}
     return [
         (kind, *row)
