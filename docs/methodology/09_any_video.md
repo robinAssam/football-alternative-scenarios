@@ -48,7 +48,8 @@ because then the goal is probably out of view. Both goalkeepers on that ground a
 The rule was fixed on that ground, so this is not a test result.
 
 ## Limits
-- **The shots cannot be put on the 2D pitch yet.** That needs the position of the camera, and here it can turn and zoom.
+- **The shots are not on the 2D pitch yet.** [Part 10](10_moving_camera.md) finds the camera, which can turn and zoom here, but
+  the tracking does not use it yet.
 - **Kept does not mean useful.** A line-up before kick-off, seen from above, is kept. So are replays.
 - **Two views from above that blend into each other are kept as one shot.** Only sudden cuts are found. Looking for blends
   was tried, but it also split good shots where the camera turned slowly in the dark.

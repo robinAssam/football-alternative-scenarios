@@ -13,3 +13,4 @@ One short note per part of the project.
 | 7 | [The page on our own tracking](07_our_tracking.md) |
 | 8 | [Two more clips](08_more_clips.md) |
 | 9 | [Videos from other cameras](09_any_video.md) |
+| 10 | [Finding the pitch with a moving camera](10_moving_camera.md) |

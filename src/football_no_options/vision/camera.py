@@ -19,7 +19,7 @@ from scipy.optimize import least_squares
 from scipy.spatial.transform import Rotation
 
 # Camera axes (right, down, forward) in pitch axes (+x along, +y away, +z up).
-_LOOKING_ACROSS = np.array([[1, 0, 0], [0, 0, 1], [0, -1, 0]], dtype=float)
+LOOKING_ACROSS = np.array([[1, 0, 0], [0, 0, 1], [0, -1, 0]], dtype=float)
 START = [1500, 2050, 500, 0, 0, -0.3, 0, 0, 0, -50, 10, 0]
 SCALE = [100, 100, 100, 0.05, 0.05, 0.1, 0.1, 0.1, 3, 3, 3, 0.1]
 HALF_LENGTH, HALF_WIDTH = 52.5, 34.0
@@ -61,7 +61,7 @@ class Camera:
         slope = slope * (1 + self.stretch + self.stretch_edges * angle**2)
         rays = np.c_[np.sin(angle), slope, np.cos(angle)]
         turn = Rotation.from_rotvec([self.turn_x, self.turn_y, self.turn_z]).as_matrix()
-        return rays @ _LOOKING_ACROSS.T @ turn.T
+        return rays @ LOOKING_ACROSS.T @ turn.T
 
     def save(self, path: Path) -> None:
         path.parent.mkdir(parents=True, exist_ok=True)
