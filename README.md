@@ -61,7 +61,8 @@ To cut the full-size video or build other clips, accept the [dataset's terms](ht
 `hf auth login`, run `python scripts/build_clip.py --video`, and see the [clip note](docs/methodology/02_clip_and_labels.md).
 
 To track the video yourself, follow the [tracking note](docs/methodology/06_tracking.md#run-it). To cut a
-video from another camera into usable shots, see [videos from other cameras](docs/methodology/09_any_video.md).
+video from another camera into usable shots, see [videos from other cameras](docs/methodology/09_any_video.md),
+and then [find the pitch in them](docs/methodology/10_moving_camera.md).
 
 Before pushing, run what GitHub runs: `python -m ruff check .`, `python -m ruff format --check .` and
 `python -m pytest`; for the page, `npm run check`, `npm test` and `npm run build` in `web/`. To work on the page, run
@@ -90,6 +91,7 @@ docs/                      how it works, one short note per part, in methodology
 MIT, see [LICENSE](LICENSE). The clips and their videos are from SoccerTrack v2, CC BY 4.0: see
 [data/sample](data/sample/README.md) and [data/clips](data/clips/README.md). The detector is
 [RF-DETR medium](https://huggingface.co/onnx-community/rfdetr_medium-ONNX) (Apache 2.0), downloaded when first used. The optional
-[ball model](docs/methodology/06_tracking.md#a-model-for-the-ball) is the same model trained further on SoccerTrack v2 pictures. The pass model is tuned and tested on
+[ball model](docs/methodology/06_tracking.md#a-model-for-the-ball) is the same model trained further on SoccerTrack v2 pictures. The models that find
+the pitch are [PnLCalib's](docs/methodology/10_moving_camera.md#run-it) (CC BY 4.0), not included. The pass model is tuned and tested on
 [Metrica Sports' sample data](https://github.com/metrica-sports/sample-data), which is not included. The threat grid is
 calculated from [StatsBomb open data](https://github.com/statsbomb/open-data). StatsBomb's logo belongs to StatsBomb.

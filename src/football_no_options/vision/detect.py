@@ -43,7 +43,7 @@ def detector(threads: int):
     from huggingface_hub import hf_hub_download
 
     path = hf_hub_download(MODEL, "onnx/model.onnx", revision=MODEL_REVISION, local_dir="data/models/medium")
-    session = _session(path, threads)
+    session = open_session(path, threads)
 
     def run(tile: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
         picture = cv2.resize(tile, (INPUT, INPUT), interpolation=cv2.INTER_LINEAR).astype(np.float32) / 255
@@ -59,7 +59,7 @@ def ball_detector(threads: int, path: Path = BALL_MODEL):
     """A function from an RGB tile to (boxes in pixels, score per box), for the ball only."""
     import cv2
 
-    session = _session(path, threads)
+    session = open_session(path, threads)
     name = session.get_inputs()[0].name
 
     def run(tile: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
@@ -79,7 +79,7 @@ def model_names(ball: Path | None) -> dict[str, str]:
     return names
 
 
-def _session(path: Path | str, threads: int):
+def open_session(path: Path | str, threads: int):
     import onnxruntime
 
     options = onnxruntime.SessionOptions()
